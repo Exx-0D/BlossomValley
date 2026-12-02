@@ -4,6 +4,16 @@ import java.util.ArrayList;
 
 import src.space.prodsite.ProdSite;
 
-public class Market {
-    private ArrayList<ProdSite> freeProdSites = new ArrayList<>() ;
+import src.farm.Location;
+
+
+public class Market extends Space {
+    private ArrayList<ProdSite> freeProdSites = new ArrayList<>();
+
+    public Market(Location position){
+        super(position);
+    }
+
+    
+
 }
