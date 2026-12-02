@@ -2,13 +2,15 @@ package src.space.prodsite;
 
 import src.space.Space;
 import src.farm.Location;
+import src.product.type.PType;
+import src.product.Stock;
 
-public class ProdSite extends Space {
+public abstract class ProdSite extends Space {
 
     private final int tproduction;
     private final int qproduction;
     private static int price = 100; // Partager entre toutes les instances de ProdSite
-    private boolean collectStatus = false;
+    protected boolean collectStatus = false;
 
     public ProdSite(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe ProdSite - Réalisé par: Théo
         super(p_position); // Appelle le constructeur de la classe mère Space
@@ -27,5 +29,22 @@ public class ProdSite extends Space {
     public int getQproduction() { // Récupère la quantité de production du bâtiment de production - Réalisé par: Théo
         return this.qproduction;
     }
+
+    public abstract void resetStatus(); //Iterai
+
+    public abstract void startProduction(PType type); // Iterai
+
+    public abstract PType getType (); // Théo
+
+    public void collect(Stock dico) { // Théo
+        if (this.collectStatus) {
+            this.collectStatus = false;
+            dico.addStock(this.getType(), this.getQproduction());
+            this.resetStatus();
+        }
+    }
+
+
+    public 
     
 }

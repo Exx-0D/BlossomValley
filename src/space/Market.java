@@ -12,6 +12,14 @@ public class Market extends Space {
         super(p_position); //appel position de location
     }
 
+    public void visuFreeProdSite() {
+
+    }
+
+    public void sellProduct(ProdSite product) {
+
+    }
+
     
 
 }

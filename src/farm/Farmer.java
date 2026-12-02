@@ -31,4 +31,15 @@ public class Farmer {
         this.balance -= amount;
     }
 
+    public boolean checkBalance(p_balance){ // Si le solde n'est pas suffisant retourne
+        if (this.balance < p_balance) {     // retourne false, n'a plus de sous t'es pauvres - ITERAI
+            return false ;
+        }
+        return true;
+    }
+
+    public void move(Location p_position){ // déplacement fermier sur map (Ambre)
+        this.position = p_position;
+    }
+
 }

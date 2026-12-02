@@ -18,5 +18,19 @@ public class Location {//iterai
     //getter qui retourne yposition
     public int getYPos(){
         return this.yPos;
-    }    
+    }
+
+    public void setxPos(int xPos){ // Iterai
+        this.xPos = xPos;
+    }
+
+    public void setyPos(int yPos){// Iterai
+        this.yPos = yPos;
+    }
+
+    public void showLocation() {
+        System.out.println("Location: (" + this.xPos + ", " + this.yPos + ")");
+    }
+
+
 }
