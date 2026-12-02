@@ -1,41 +1,43 @@
 package src.farm;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import src.product.Stock;
 import src.space.Space;
 
-public class Farm {  
+public class Farm {
+    // fait par Séréna
+    private final int size; // taille de la ferme
+    private Farmer farmer;
+    private Stock stock;
+    private ArrayList<Space> spaceList = new ArrayList<>();
 
-    private final int size; //taille de a ferme
-    private Farmer farmer; 
-    private Stock stock; 
-    ArrayList<Space> Spacelist = new ArrayList<>();
+    // fait par Séréna
+    public Farm(int p_size, Farmer p_farmer, Stock p_stock) {
+        this.size = p_size;
+        this.farmer = p_farmer;
+        this.stock = p_stock;
 
+    }
 
-public Farm(int si, Farmer f, Stock st){
-this.size = si; 
-this.farmer = f; 
-this.stock = st; 
+    // fait par Séréna
+    public Farmer getFarmer() {
+        return this.farmer;
+    }
+
+    // fait par Séréna
+    public int getSize() {
+        return this.size;
+    }
+
+    // fait par Séréna
+    public Stock getStock() {
+        return this.stock;
+    }
+
+    // fait par Séréna
+    public void setStock(Stock p_stock) {
+        this.stock = p_stock;
+    }
 
 }
-
-public Farmer getFarmer(){
-    return this.farmer;
-}
-
-public int getSize(){
-    return this.size;
-}
-
-public Stock getStock(){
-    return this.stock;
-}
-
-public void setStock (Stock stock){
-    this.stock = stock;
-}
-
-}
-

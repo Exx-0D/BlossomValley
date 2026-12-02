@@ -1,17 +1,15 @@
 package src.space;
 
 import java.util.ArrayList;
-
 import src.space.prodsite.ProdSite;
-
 import src.farm.Location;
 
 
 public class Market extends Space {
-    private ArrayList<ProdSite> freeProdSites = new ArrayList<>();
+    private ArrayList<ProdSite> freeProdSites = new ArrayList<>(); //Iterai
 
-    public Market(Location position){
-        super(position);
+    public Market(Location p_position){ //constructeur (Ambre)
+        super(p_position); //appel position de location
     }
 
     

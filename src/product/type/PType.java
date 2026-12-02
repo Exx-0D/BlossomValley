@@ -1,5 +1,13 @@
 package src.product.type;
+//fait par Théo et Ite
 
-public interface PType {
-  
+
+//permet de lister que des méthodes. n ajoute IMPLEMENT "Ptype" dans les enumes
+public interface PType
+{
+    
 }
+
+
+
+

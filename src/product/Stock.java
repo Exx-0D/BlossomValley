@@ -12,7 +12,7 @@ public class Stock {
 
     private final static Map<PType, Product> dico = new HashMap<>();
 
-    public Stock() {
+    public Stock() { // Constructeur de la classe Stock - Réalisé par: Théo
         for (PType type : BuType.values()) { // Pour chaque BuType
             dico.put(type, new Product(0, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
         }
@@ -24,25 +24,25 @@ public class Stock {
         }
     }
 
-    public void addStock(PType type, int quantity) {
+    public void addStock(PType type, int quantity) { // Ajoute quantity à l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
         if (product != null) { // Vérifie si le Product existe
             product.addQuantity(quantity); // Ajoute quantity à l'attribut quantity de product
         }
     }
 
-    public void subStock(PType type, int quantity) {
+    public void subStock(PType type, int quantity) { // Soustrait quantity de l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
         if (product != null) { // Vérifie si le Product existe
             product.subQuantity(quantity); // Soustrait quantity de l'attribut quantity de product
         }
     }
 
-    public void visuStock() {
+    public void visuStock() { // Affiche les informations sur l'ensemble des stocks - Réalisé par: Théo
         for (Map.Entry<PType, Product> entry : dico.entrySet()) { // Pour chaque pair clé-valeur du dictionnaire
-            PType type = entry.getKey();  // 
-            Product product = entry.getValue();
-            System.out.println("Type: " + type + ", Quantity: " + product.getQuantity() + ", Price: " + product.getPrice());
+            PType type = entry.getKey();  // Récupère la clé (type) 
+            Product product = entry.getValue(); // Récupère la valeur (product) associée à la clé
+            System.out.println("Type: " + type + ", Quantity: " + product.getQuantity() + ", Price: " + product.getPrice()); // Affiche le type, la quantité et le prix
         }
     }
     

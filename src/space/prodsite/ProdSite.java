@@ -7,25 +7,24 @@ public class ProdSite extends Space {
 
     private final int tproduction;
     private final int qproduction;
-    private static int price = 100;
-    private boolean collectStatus;
+    private static int price = 100; // Partager entre toutes les instances de ProdSite
+    private boolean collectStatus = false;
 
-    public ProdSite(Location position, int tproduction, int qproduction, boolean collectStatus) {
-        super(position);
-        this.tproduction = tproduction;
-        this.qproduction = qproduction;
-        this.collectStatus = collectStatus;
+    public ProdSite(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe ProdSite - Réalisé par: Théo
+        super(p_position); // Appelle le constructeur de la classe mère Space
+        this.tproduction = p_tproduction; 
+        this.qproduction = p_qproduction;
     }
 
-    public int getPrice() {
+    public int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
         return price;
     }
 
-    public int getTproduction() {
+    public int getTproduction() { // Récupère le temps de production du bâtiment de production - Réalisé par: Théo
         return this.tproduction;
     }
 
-    public int getQproduction() {
+    public int getQproduction() { // Récupère la quantité de production du bâtiment de production - Réalisé par: Théo
         return this.qproduction;
     }
     
