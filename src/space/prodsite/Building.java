@@ -3,6 +3,10 @@ package src.space.prodsite;
 import src.product.type.BuType;
 import src.product.type.PType;
 import src.space.prodsite.ProdSite;
+
+import java.util.Scanner;
+import java.util.TimerTask;
+
 import src.farm.Location;
 
 public class Building extends ProdSite { // Emilie
@@ -41,6 +45,36 @@ public class Building extends ProdSite { // Emilie
 
 
     //Menu intéraction fait par séréna et émilie
+
+    public void menuBuilding() {
+    Scanner scanner = new Scanner(System.in);
+    int choice = 0;
+
+    while (choice != 2) {
+        // Affiche le menu Building
+        System.out.println(" --- Building --- ");
+        System.out.println("1. Lancer la production");
+        System.out.println("2. Quitter");
+        System.out.print("Votre choix : ");
+        choice = scanner.nextInt();
+
+        switch (choice) {
+            case 1:
+                if (this.startStatus) {
+                    this.startProduction(this.type);
+                    System.out.println("Production lancée : " + this.type);
+                } else {
+                    System.out.println("Production déjà en cours.");
+                }
+                break;
+            case 2:
+                System.out.println("Retour au menu précédent.");
+                break;
+            default:
+                System.out.println("Choix invalide, réessayez.");
+        }
+    }
+}
 
     
     
