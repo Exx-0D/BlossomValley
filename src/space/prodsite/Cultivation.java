@@ -5,6 +5,7 @@ import src.product.type.PType;
 import src.space.prodsite.ProdSite;
 import src.farm.Location;
 
+import java.util.Scanner;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -45,11 +46,31 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     }
 
     
-    public void plant(PType p_type){  //Fait par Séréna
-    if (!this.plantStatus) {
+    public void plant(Scanner scanner) { // Serena 
+        System.out.println("Que voulez-vous planter ?");
+        System.out.println("1. Maïs");
+        System.out.println("2. Carottes");
+        System.out.println("3. Blé");
+        System.out.print("Votre choix : ");
+
+        String choix = scanner.nextLine();
+
+        switch (choix) {
+            case "1":
+                this.type = CrType.CORN;
+                break;
+            case "2":
+                this.type = CrType.CARROTS;
+                break;
+            case "3":
+                this.type = CrType.WHEAT;
+                break;
+            default:
+                System.out.println("Choix invalide.");
+                return;
+        }
+
         this.plantStatus = true;
-    }
-    System.out.print("Que voulez-vous planter ? ");
     }
 
     //Menu intéraction fait par séréna et émilie

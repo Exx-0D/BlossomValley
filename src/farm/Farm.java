@@ -80,6 +80,21 @@ public class Farm {
         return true; // Sinon, retourne true (la case est libre)
     }
     
-
-    
+    public void printGrid (){ //fait par Iterai
+        int ligne = 1;
+        int colonne = 1;
+        for (ligne = 1; ligne < this.size; ligne++){ // boucle pour les lignes
+            ligne ++;
+            System.out.println("\n");  // pour passer a la ligne suivante
+            System.out.println("|");   // pour facilité la lisibilité de la grille 
+            for (colonne = 1; colonne < this.size; colonne++){ // permet de repérer les colonnes
+                if (isFree(ligne,colonne)){    // si la case de la grille est libre, on affiche un B pour "Building" sinon on affiche un espace vide
+                    System.out.println("B|");
+                }
+                else{
+                    System.out.println(" |");
+                }
+            }
+        }
+    }
 }
