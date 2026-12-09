@@ -24,7 +24,7 @@ public class Building extends ProdSite { // Emilie
     }
 
     @Override 
-    public void startProduction(BuType buType){ //(serena)
+    public void startProduction(BuType buType){ // Fait par Séréna
         if (resetStatus== true){
             Timer timer = new Timer(); //création object timer
             TimerTask task = new TimerTask(){ // task a faire a la fin du timer
@@ -37,5 +37,11 @@ public class Building extends ProdSite { // Emilie
             timer.schedule(task, getTproduction(buType)*1000); // donne un temps au timer (seconde convertion en milisecondes)
 
         } 
+
+
+    //Menu intéraction fait par séréna et émilie
+
+    
+    
   
 }

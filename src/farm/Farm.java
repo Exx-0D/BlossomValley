@@ -2,6 +2,8 @@ package src.farm;
 
 import java.util.ArrayList;
 
+import java.util.Scanner;
+
 import src.product.Stock;
 import src.space.Structure;
 import src.farm.Location;
@@ -14,11 +16,8 @@ public class Farm {
     private final int size; // taille de la ferme
     private Farmer farmer;
     private Stock stock;
-    private Set<Structure> structureSet = new HashSet<>();
-    //importer java.util.HashSet;
-    //private ArrayList<Structure> spaceList = new ArrayList<>();
-    // prend un objet space et l’ajoute dans l’arrayliste de space * = Malak
-     //ajouter a l’array 
+    private ArrayList<Structure> structureList = new ArrayList<>(); // fait par Malak
+    
 
 
     // fait par Séréna
@@ -77,7 +76,32 @@ public class Farm {
     }
     
 
-    
+    public void mainMenu(){ //menu générale
+        // Affichage du menu principal
+        System.out.println("Bienvenue dans votre ferme ! Que voulez-vous faire ?");
+        System.out.println("1. Afficher le résumé de la ferme"); //stat farm, argent, fermier, ferme
+        System.out.println("2. Afficher les produits disponibles dans le stock"); // affiche stock
+        System.out.println("3. Aller au Marché");
+        for (int i = 0; i < structureList.size(); i++) {
+            System.out.println((i + 4) + ". Se rendre à l'emplacement suivant: " + structureList.get(i));
+        }
+        System.out.println("0. Quitter le jeu");
+
+        System.out.print("Votre choix : "); 
+
+        // Gestion de l'entrée utilisateur
+        Scanner scanner = new Scanner(System.in);
+        int choice = scanner.nextInt();
+        
+        if (choice == 0) {
+            return;
+        } else if (choice <= 3) {
+            sw
+        }
+
+        
+        
+    }
 
     
 }

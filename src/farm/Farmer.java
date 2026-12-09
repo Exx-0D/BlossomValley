@@ -42,4 +42,6 @@ public class Farmer {
         this.position = p_position;
     }
 
+    public void verif
+
 }

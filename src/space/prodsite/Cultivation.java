@@ -42,5 +42,62 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
         }
     }
 
+    
+    public void plant(PType p_type){  //Fait par Séréna
+    if (!this.plantStatus) {
+        this.plantStatus = true;
+    }
+    }
+
+       //Menu intéraction fait par séréna et émilie
+
+    public void showMenu(Scanner scanner) {
+    while (true) {
+        System.out.println("\n--- Cultivation ---");
+        System.out.println("1. Planter");
+        System.out.println("2. Lancer la production");
+        System.out.print("Votre choix : ");
+
+        switch (scanner.nextLine().trim()) {
+            case "1":
+                if (this.plantStatus) {
+                    System.out.println("C'est déja planté !");
+                    break;
+                }
+
+                PType[] types = PType.values();
+                for (int i = 0; i < types.length; i++) {
+                    System.out.println((i + 1) + ". " + types[i]);
+                }
+
+                System.out.print("Quel type voulez-vous planter ? ");
+                String saisie = scanner.nextLine().trim();
+
+                try {
+                    int numero = Integer.parseInt(saisie);
+                    if (numero >= 1 && numero <= types.length) {
+                        this.plant(types[numero - 1]);
+                    } else {
+                        System.out.println("Choisissez un numéro de la liste.");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Entrez un numéro.");
+                }
+                break;
+
+            case "2":
+                System.out.println("Plantée : " + (this.plantStatus ? "oui" : "non"));
+                System.out.println("Arrosée : " + (this.waterStatus ? "oui" : "non"));
+                break;
+
+
+            default:
+                System.out.println("Choix invalide.");
+        }
+    }
+} 
+  
+
+
 
 }

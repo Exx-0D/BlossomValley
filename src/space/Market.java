@@ -13,7 +13,9 @@ public class Market extends Structure {
     }
 
     public void visuFreeProdSite() {
-
+        if () {
+            
+        }
     }
 
     public void sellProduct(ProdSite product) {
