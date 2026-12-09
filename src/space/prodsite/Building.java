@@ -45,7 +45,6 @@ public class Building extends ProdSite { // Emilie
 
 
     //Menu intéraction fait par séréna et émilie
-
     public void menuBuilding() {
     Scanner scanner = new Scanner(System.in);
     int choice = 0;

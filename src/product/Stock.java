@@ -45,5 +45,15 @@ public class Stock {
             System.out.println("Type: " + type + ", Quantity: " + product.getQuantity() + ", Price: " + product.getPrice()); // Affiche le type, la quantité et le prix
         }
     }
+
+    public int getQuantity(PType type) { // fait par Séréna 
+        Product product = dico.get(type);
+
+        if (product == null) {
+            return 0;
+        }
+
+        return product.getQuantity();
+    }
     
 }
