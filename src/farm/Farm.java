@@ -43,18 +43,23 @@ public class Farm {
         return this.stock;
     }
 
+    // fait par Théo
+    public ArrayList<Structure> getStructureList() {
+        return this.structureList;
+    }
+
     // fait par Séréna
     public void setStock(Stock p_stock) {
         this.stock = p_stock;
     }
     
     public void addSpace (Structure p_space){
-        this.spaceList.add(p_space);
+        this.structureList.add(p_space);
     }// fait par Malak pour ajouter une space dans l'arraylist
 
 
     public void subSpace (Structure p_space) {
-        this.spaceList.remove(p_space);
+        this.structureList.remove(p_space);
     }// fait par Malak pour supprimer une space dans l'arraylist
 
 
@@ -67,7 +72,7 @@ public class Farm {
     }
 
     public boolean isFree(int x, int y) { // Vérifie si une case est libre - Réalisé par: Théo
-        for (Structure space : spaceList) { // Pour chaque espace dans la liste spaceList
+        for (Structure space : structureList) { // Pour chaque espace dans la liste structureList
             if (space.getPosition().getXPos() == x && space.getPosition().getYPos() == y) { // Vérifie si ses coordonnées correspondent à celles passées en paramètre
                 return false; // Si c'est le cas, retourne false (la case n'est pas libre)
             }
@@ -75,41 +80,6 @@ public class Farm {
         return true; // Sinon, retourne true (la case est libre)
     }
     
-
-    public void mainMenu(){ //menu générale
-        // Affichage du menu principal
-        System.out.println("Bienvenue dans votre ferme ! Que voulez-vous faire ?");
-        System.out.println("1. Afficher le résumé de la ferme"); //stat farm, argent, fermier, ferme
-        System.out.println("2. Afficher les produits disponibles dans le stock"); // affiche stock
-        for (int i = 0; i < structureList.size(); i++) {
-            System.out.println((i + 3) + ". Se rendre à l'emplacement suivant: " + structureList.get(i));
-        }
-        System.out.println("0. Quitter le jeu");
-
-        System.out.print("Votre choix : "); 
-
-        // Gestion de l'entrée utilisateur
-        Scanner scanner = new Scanner(System.in);
-        int choice = scanner.nextInt();
-        
-        if (choice == 0) {
-            return;
-        } else if (choice <= 2) {
-            switch (choice) {
-                case 1:
-                    printSummary();
-                    break;
-                case 2:
-                    stock.visuStock();
-                    break;
-            }
-        } else {
-            
-        }
-
-        
-        
-    }
 
     
 }

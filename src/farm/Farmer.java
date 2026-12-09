@@ -23,6 +23,11 @@ public class Farmer {
         return (this.balance);
     }
 
+    // Getter qui retourne position - Théo
+    public Location getPosition() {
+        return (this.position);
+    }    
+
     public void addBalance(int amount) {
         this.balance += amount;
     }
@@ -31,7 +36,7 @@ public class Farmer {
         this.balance -= amount;
     }
 
-    public boolean checkBalance(p_balance){ // Si le solde n'est pas suffisant retourne
+    public boolean verifBalance(int p_balance){ // Si le solde n'est pas suffisant 
         if (this.balance < p_balance) {     // retourne false, n'a plus de sous t'es pauvres - ITERAI
             return false ;
         }
@@ -41,7 +46,5 @@ public class Farmer {
     public void move(Location p_position){ // déplacement fermier sur map (Ambre)
         this.position = p_position;
     }
-
-    public void verif
 
 }

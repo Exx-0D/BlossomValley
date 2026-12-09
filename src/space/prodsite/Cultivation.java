@@ -47,11 +47,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     if (!this.plantStatus) {
         this.plantStatus = true;
     }
+    System.out.print("Que voulez-vous planter ? ");
     }
 
        //Menu intéraction fait par séréna et émilie
 
-    public void showMenu(Scanner scanner) {
+    public void MenuCultivation() {
     while (true) {
         System.out.println("\n--- Cultivation ---");
         System.out.println("1. Planter");
