@@ -1,7 +1,9 @@
 package src.main;
 
 import java.util.Scanner;
+
 import src.farm.Farm;
+import src.space.Structure;
 
 class Main {
 
@@ -21,9 +23,10 @@ class Main {
         // Gestion de l'entrée utilisateur
         Scanner scanner = new Scanner(System.in);
         int choice = scanner.nextInt();
+        scanner.close();
         
         if (choice == 0) {
-            System.out.print("Aurevoir !"); 
+            System.out.print("Au revoir !"); 
 
             return;
         } else if (choice <= 2) {
@@ -36,7 +39,7 @@ class Main {
         } else if (choice >= farm.getStructureList().size() + 2) {
             System.out.println("Choix invalide. Veuillez réessayer.");
         } else {
-            farm.getStructureList().get(choice - 3).menu(); // Interaction avec la structure choisie
+            farm.getStructureList().get(choice - 3).menuProdsite(); // Interaction avec la structure choisie
         }
 
         

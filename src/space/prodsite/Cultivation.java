@@ -1,6 +1,7 @@
 package src.space.prodsite;
 
 import src.product.type.CrType;
+import src.product.type.PType;
 import src.space.prodsite.ProdSite;
 import src.farm.Location;
 
@@ -29,14 +30,15 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     @Override
     public void startProduction(PType p_type) { // fait par Iterai
-        if (plantStatus && waterStatus) { // vérifie que les plantes sois planté et arosé
+        if (this.plantStatus && !this.waterStatus) { // vérifie que les plantes sois planté et arosé
+            this.waterStatus = true;
             Timer timer = new Timer(); // crée le timer en milisecond
             timer.schedule(new TimerTask() { //instacie la tach a faire a la fin du timer
                 @Override                                               //
                 public void run() {                                     //
                     System.out.println("Vos récoltes sont prêtes !!");  //
-                    setCollectStatus(true);                             //
-                    timer.cancel();                                     //
+                    collectStatus = true;                       //
+                    timer.cancel();                                  //
                 }
             }, getTproduction() * 1000L);
         }
@@ -50,7 +52,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     System.out.print("Que voulez-vous planter ? ");
     }
 
-       //Menu intéraction fait par séréna et émilie
+    //Menu intéraction fait par séréna et émilie
 
     public void MenuCultivation() {
     while (true) {

@@ -43,6 +43,6 @@ public abstract class ProdSite extends Structure {
             this.resetStatus();
         }
     }
-    public abstract menuProdsite(); //Serena et emilie 
+    public abstract void menuProdsite(); //Serena et emilie 
     
 }

@@ -3,7 +3,7 @@ package src.space;
 import src.farm.Location;
 
 //Fait par Séréna
-public class Structure {
+public abstract class Structure {
     private Location position;
 
     // Fait par Séréna
@@ -15,5 +15,7 @@ public class Structure {
     public Location getPosition() {
         return this.position;
     }
+
+    public abstract void menuProdsite(); //Serena et emilie 
 
 }
