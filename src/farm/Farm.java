@@ -3,7 +3,7 @@ package src.farm;
 import java.util.ArrayList;
 
 import src.product.Stock;
-import src.space.Space;
+import src.space.Structure;
 import src.farm.Location;
 import java.util.Scanner;
 import java.util.HashSet;
@@ -14,9 +14,9 @@ public class Farm {
     private final int size; // taille de la ferme
     private Farmer farmer;
     private Stock stock;
-    private Set<Space> spaceSet = new HashSet<>();
+    private Set<Structure> structureSet = new HashSet<>();
     //importer java.util.HashSet;
-    //private ArrayList<Space> spaceList = new ArrayList<>();
+    //private ArrayList<Structure> spaceList = new ArrayList<>();
     // prend un objet space et l’ajoute dans l’arrayliste de space * = Malak
      //ajouter a l’array 
 
@@ -49,26 +49,26 @@ public class Farm {
         this.stock = p_stock;
     }
     
-    public void addSpace (Space p_space){
+    public void addSpace (Structure p_space){
         this.spaceList.add(p_space);
     }// fait par Malak pour ajouter une space dans l'arraylist
 
 
-    public void subSpace (Space p_space) {
+    public void subSpace (Structure p_space) {
         this.spaceList.remove(p_space);
     }// fait par Malak pour supprimer une space dans l'arraylist
 
 
 
-    // Réalisé par Séréna Affiche les informations du fermier 
-public void printSummary() {
-    System.out.println("Your name is " + this.farmer.getName());
-    System.out.println("Your balance is " + this.farmer.getBalance());
-    System.out.println("Your position is " + this.farmer.getPosition());
-}
+    // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre)
+    public void printSummary() {
+        System.out.println("Votre nom est " + this.farmer.getName());
+        System.out.println("Votre solde est " + this.farmer.getBalance());
+        System.out.println("Votre position est " + this.farmer.getPosition());
+    }
 
     public boolean isFree(int x, int y) { // Vérifie si une case est libre - Réalisé par: Théo
-        for (Space space : spaceList) { // Pour chaque espace dans la liste spaceList
+        for (Structure space : spaceList) { // Pour chaque espace dans la liste spaceList
             if (space.getPosition().getXPos() == x && space.getPosition().getYPos() == y) { // Vérifie si ses coordonnées correspondent à celles passées en paramètre
                 return false; // Si c'est le cas, retourne false (la case n'est pas libre)
             }
@@ -77,7 +77,7 @@ public void printSummary() {
     }
     
 
-
+    
 
     
 }

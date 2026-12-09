@@ -1,11 +1,11 @@
 package src.space.prodsite;
 
-import src.space.Space;
+import src.space.Structure;
 import src.farm.Location;
 import src.product.type.PType;
 import src.product.Stock;
 
-public abstract class ProdSite extends Space {
+public abstract class ProdSite extends Structure {
 
     private final int tproduction;
     private final int qproduction;
@@ -13,7 +13,7 @@ public abstract class ProdSite extends Space {
     protected boolean collectStatus = false;
 
     public ProdSite(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe ProdSite - Réalisé par: Théo
-        super(p_position); // Appelle le constructeur de la classe mère Space
+        super(p_position); // Appelle le constructeur de la classe mère Structure
         this.tproduction = p_tproduction; 
         this.qproduction = p_qproduction;
     }

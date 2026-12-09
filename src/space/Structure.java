@@ -3,11 +3,11 @@ package src.space;
 import src.farm.Location;
 
 //Fait par Séréna
-public class Space {
+public class Structure {
     private Location position;
 
     // Fait par Séréna
-    public Space(Location p_position) {
+    public Structure(Location p_position) {
         this.position = p_position;
     }
 

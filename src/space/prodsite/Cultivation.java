@@ -28,7 +28,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     }
 
     @Override
-    public void startProduction(PType p_type) {
+    public void startProduction(PType p_type) { // fait par Iterai
         if (plantStatus && waterStatus) { // vérifie que les plantes sois planté et arosé
             Timer timer = new Timer(); // crée le timer en milisecond
             timer.schedule(new TimerTask() { //instacie la tach a faire a la fin du timer

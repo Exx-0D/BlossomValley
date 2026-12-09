@@ -5,7 +5,7 @@ import src.space.prodsite.ProdSite;
 import src.farm.Location;
 
 
-public class Market extends Space {
+public class Market extends Structure {
     private ArrayList<ProdSite> freeProdSites = new ArrayList<>(); //Iterai
 
     public Market(Location p_position){ //constructeur (Ambre)
