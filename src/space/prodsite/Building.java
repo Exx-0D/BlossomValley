@@ -1,6 +1,7 @@
 package src.space.prodsite;
 
 import src.product.type.BuType;
+import src.product.type.PType;
 import src.space.prodsite.ProdSite;
 import src.farm.Location;
 
@@ -24,8 +25,8 @@ public class Building extends ProdSite { // Emilie
     }
 
     @Override 
-    public void startProduction(BuType buType){ // Fait par Séréna
-        if (resetStatus== true){
+    public void startProduction(PType buType){ // Fait par Séréna
+        if (Boolean resetStatus== true){
             Timer timer = new Timer(); //création object timer
             TimerTask task = new TimerTask(){ // task a faire a la fin du timer
                 @Override
