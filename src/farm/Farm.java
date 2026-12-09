@@ -81,9 +81,8 @@ public class Farm {
         System.out.println("Bienvenue dans votre ferme ! Que voulez-vous faire ?");
         System.out.println("1. Afficher le résumé de la ferme"); //stat farm, argent, fermier, ferme
         System.out.println("2. Afficher les produits disponibles dans le stock"); // affiche stock
-        System.out.println("3. Aller au Marché");
         for (int i = 0; i < structureList.size(); i++) {
-            System.out.println((i + 4) + ". Se rendre à l'emplacement suivant: " + structureList.get(i));
+            System.out.println((i + 3) + ". Se rendre à l'emplacement suivant: " + structureList.get(i));
         }
         System.out.println("0. Quitter le jeu");
 
@@ -95,8 +94,17 @@ public class Farm {
         
         if (choice == 0) {
             return;
-        } else if (choice <= 3) {
-            sw
+        } else if (choice <= 2) {
+            switch (choice) {
+                case 1:
+                    printSummary();
+                    break;
+                case 2:
+                    stock.visuStock();
+                    break;
+            }
+        } else {
+            
         }
 
         
