@@ -1,7 +1,10 @@
 package src.space;
 
 import java.util.ArrayList;
+import java.util.Scanner;
+
 import src.space.prodsite.ProdSite;
+import src.farm.Farm;
 import src.farm.Location;
 
 
@@ -27,6 +30,36 @@ public class Market extends Structure {
     public void sellProduct(ProdSite product) {
 
     }
+
+    public void menuMarket (Farm farm){
+        System.out.println("Le marché : ");
+        System.out.println("Votre solde : "+ farm.getFarmer().getBalance());
+        System.out.println("1. Acheter un emplacement de production");
+        System.out.println("2. Vendre un emplacement");
+        System.out.println("0. Retour");
+
+        // Gestion de l'entrée utilisateur
+        Scanner scanner = new Scanner(System.in);
+        int choice = scanner.nextInt();
+        scanner.close();
+
+        
+        if (choice <=2){
+        switch (choice) {
+            case 0: System.out.println("Vous quittez le marché");
+            return;
+
+            case 1:
+                catalogueProdSite(); // voir le vrai nom de la méthode
+
+            case 2:
+                sellProduct(farm); // attente de la méthode a faire
+            }
+        }
+        else 
+            System.out.println("Choix invalide. Veuillez réessayer.");
+
+        }
 
     
 

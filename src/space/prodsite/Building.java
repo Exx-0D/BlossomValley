@@ -1,8 +1,11 @@
 package src.space.prodsite;
 
 import src.product.type.BuType;
+import src.product.type.CaType;
+import src.product.type.CrType;
 import src.product.type.PType;
 import src.space.prodsite.ProdSite;
+import src.product.Stock;
 
 import java.util.Scanner;
 import java.util.TimerTask;
@@ -12,6 +15,7 @@ import src.farm.Location;
 public class Building extends ProdSite { // Emilie
     private final BuType type; 
     private boolean startStatus = false; //false = pas de prod
+    private Stock stock;
     
     public Building(Location p_position, int p_tproduction, int p_qproduction, BuType p_function) { // Constructeur de la classe Building - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
@@ -73,9 +77,62 @@ public class Building extends ProdSite { // Emilie
                 System.out.println("Choix invalide, réessayez.");
         }
     }
-}
 
-    
+    public boolean ReadyProd(PType ingredient) { // Faite par Séréna 
+        return stock.getQuantity(ingredient) >= 1; 
+    }
+
+
+    @Override
+    public void startProduction(PType buType, Scanner scanner) { // Faite par Séréna 
+        System.out.println("Quelle production voulez-vous lancer ?");
+        System.out.println("1. Farine");
+        System.out.println("2. Fromage");
+        System.out.println("3. Tissu");
+        System.out.print("Votre choix : ");
+
+        String choix = scanner.nextLine().trim();
+        PType ingredient;
+        String produit;
+
+        switch (choix) {
+            case "1":
+                ingredient = CrType.WHEAT;
+                produit = "Farine";
+                break;
+            case "2":
+                ingredient = CaType.MILK;
+                produit = "Fromage";
+                break;
+            case "3":
+                ingredient = CaType.WOOL;
+                produit = "Tissu";
+                break;
+            default:
+                System.out.println("Choix invalide.");
+                return;
+        }
+
+        if (!ReadyProd(ingredient)) {
+            System.out.println("Ingrédient manquant : " + ingredient);
+            return;
+        }
+
+        long dureeMillis = getTproduction(buType) * 1000L;
+        stock.subStock(ingredient, 1);
+
+        Timer timer = new Timer();
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                Building.this.collectStatus = true;
+                System.out.println(produit + " : la production est prête !");
+                timer.cancel();
+            }
+        };
+
+        timer.schedule(task, dureeMillis);
+    }
     
   
 }

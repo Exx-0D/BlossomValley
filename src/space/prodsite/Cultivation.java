@@ -72,5 +72,33 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
         this.plantStatus = true;
     }
+
+    @Override
+    public void MenuProdsite(Scanner scanner) {
+        System.out.println("--- Cultivation ---");
+        System.out.println("1. Planter");
+        System.out.println("2. Lancer la production");
+        System.out.print("Votre choix : ");
+
+        String choix = scanner.nextLine().trim();
+
+        switch (choix) {
+            case "1":
+                this.plant(scanner);
+                break;
+
+            case "2":
+                if (!this.plantStatus) {
+                    System.out.println("Plantez d'abord une culture.");
+                    return;
+                }
+
+                this.startProduction(this.type);
+                break;
+
+            default:
+                System.out.println("Choix invalide.");
+        }
+    }
     
 }
