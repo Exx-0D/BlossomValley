@@ -22,14 +22,123 @@ public class Market extends Structure {
 
     public void catalogueProdSite() {
         System.out.println("=================================================================");
-        System.out.println("Les batiments de production disponible sont :");
-        System.out.println("1. Moulin");
-        System.out.println("2. Fromagerie");
-        System.out.println("3. Métier à tisser");
-        System.out.println("4. culture");
-        System.out.println("5. Elevage de vaches");
-        System.out.println("6. Elevage de poules");
-        System.out.println("7. Elevage de moutons");
+        System.out.println("The available production sites for sale are :");
+        System.out.println("1. Building : Mill");
+        System.out.println("2. Building : Cheese factory");
+        System.out.println("3. Building : Weaving factory");
+        System.out.println("4. Cultivation site");
+        System.out.println("5. Cattle : Cow farming");
+        System.out.println("6. Cattle : Chicken farming");
+        System.out.println("7. Cattle : Sheep farming ");
+        System.out.println("=================================================================");
+    }//modifié par Malak
+
+    public void BuyFreeProdSite(Farm farm, Scanner scanner){//Fait par Malak
+        //À revoir pr Farm en paramètre/ on peut la mettre en attribut de la classe comme on a qu'une seule ferme non ?
+
+        catalogueProdSite(); //Affichage du catalogue
+
+        int choice; //variable qui contiendra le numéro choisi par le joueur
+
+        do {// do parce qu'qu'on veut obligatoirement demander un choix au joueur au moins une fois
+            System.out.print("Choose a production site (1-7): ");
+
+            //boucle permettant de vérifier que la saisie du joueur est bien un entier
+            while (!scanner.hasNextInt()) {
+                System.out.println("Please enter a number.");
+                scanner.next();//récupère et élimine la saisie incoreccte pr permettre une nouvelle tentaive
+                System.out.print("Your choice: ");
+            }
+
+            choice =scanner.nextInt();//récupère le nombre choisi et le stocker dans la variable choice
+            if (choice<1 || choice > 7) {
+                System.out.println("Invalid choice please try again !!");
+            }
+        } while (choice < 1 || choice > 7);
+        //tant que le choix est invalide, je redemande au joueur de saisir un choix
+        // si le choix est valide, on sort de la boucle et on continue le programme
+
+        //Demande des coordonnées du batîment choisi
+        System.out.print("Enter the X position :");
+        while (!scanner.hasNextInt()) {
+            System.out.println("Please enter a number.");
+            scanner.next();
+            System.out.print("Enter the X position :");
+        }
+        int x = scanner.nextInt();
+        System.out.print("Enter the Y position : ");
+        while (!scanner.hasNextInt()) {
+            System.out.println("Please enter a number.");
+            scanner.next();
+            System.out.print("Enter the Y position : ");
+        }
+        int y = scanner.nextInt();
+        scanner.nextLine();
+
+        //Je vérifie si les coordonnées choisies se trouvent dans la ferme 1) et ensuite si elles sont libres 2)
+
+        if (x<0 || x>= farm.getSize() || y<0 || y>= farm.getSize()){
+            System.out.println("Invalid position!");
+            return; //on quitte la méthode si les coorodnnées de2passe la grille
+        }
+
+        //si la pos est déjà occupe2e par un autre batiment
+        if (!farm.isFree(x, y)){
+            System.out.println("This location is already occupied!");
+            return;
+        }
+
+        //Création du site de prod choisi =>
+        ProdSite building = null;
+
+        switch (choice) {
+            case 1 :
+                building = new Building (new Location(x,y), 10, 5, BuType.FLOUR);
+                break;
+
+            case 2 :
+                building = new Building(new Location(x, y), 15, 3, BuType.CHEESE);
+                break;
+
+            case 3 :
+                building = new Building(new Location(x, y), 20, 2, BuType.FABRIC);
+                break;
+
+            case 4 :
+                building = new Cultivation (new Location(x,y), 10, 5, false );
+                break;
+
+            case 5 :
+                building = new Cattle (new Location(x,y), 10, 5, CaType.MILK);
+                break;
+
+            case 6 :
+                building = new Cattle( new Location(x, y), 10, 5, CaType.EGGS);
+                break;
+
+            case 7 :
+                building = new Cattle(new Location(x, y), 10, 5, CaType.WOOL);
+                break;
+
+        }
+
+        int price = building.getPrice();//on récupère le prix de production et on le stocke dans la var price
+
+
+        //je vérifie s'il a suffisament d'argent
+        if (!farm.getFarmer().verifBalance(price)) {
+            System.out.println("You don't have enough money!");
+            return;
+        }
+
+        //L'achat est fait
+        farm.getFarmer().subBalance(price);
+        farm.addSpace(building); //on ajoute le batiment à la ferme
+
+        System.out.println("Purchase successful!");
+        System.out.println("Your new balance: " + farm.getFarmer().getBalance());//on affiche son solde dispo apre1s l'achat
+
+
     }
 
     public void sellProduct(ProdSite product) {
@@ -79,61 +188,7 @@ public class Market extends Structure {
 
         switch (choix) {
             case "1":
-                // on cherche la première case libre de la ferme
-                Location pos = null;
-                for (int x = 0; x < farm.getSize() && pos == null; x++) {
-                    for (int y = 0; y < farm.getSize() && pos == null; y++) {
-                        if (farm.isFree(x, y)) {
-                            pos = new Location(x, y);
-                        }
-                    }
-                }
-                if (pos == null) {
-                    System.out.println("La ferme est pleine.");
-                    return;
-                }
-
-                catalogueProdSite();
-                System.out.println("0. Annuler");
-                System.out.print("Choix du bâtiment : ");
-
-                ProdSite site;
-
-                switch (scanner.nextLine().trim()) {
-                    case "1":
-                        site = new Building(pos, 30, 1, BuType.FLOUR);
-                        break;
-                    case "2":
-                        site = new Building(pos, 30, 1, BuType.CHEESE);
-                        break;
-                    case "3":
-                        site = new Building(pos, 30, 1, BuType.FABRIC);
-                        break;
-                    case "4":
-                        site = new Cultivation(pos, 30, 1, false);
-                        break;
-                    case "5":
-                        site = new Cattle(pos, 30, 1, CaType.MILK);
-                        break;
-                    case "6":
-                        site = new Cattle(pos, 30, 1, CaType.EGGS);
-                        break;
-                    case "7":
-                        site = new Cattle(pos, 30, 1, CaType.WOOL);
-                        break;
-                    default: // 0 ou autre
-                        System.out.println("Achat annulé.");
-                        return;
-                }
-
-                if (!farm.getFarmer().verifBalance(site.getPrice())) { // pas assez argent
-                    System.out.println("Solde insuffisant : il faut " + site.getPrice());
-                    return;
-                }
-
-                farm.getFarmer().subBalance(site.getPrice()); // on paye
-                farm.addSpace(site); // on ajoute a la ferme
-                System.out.println("Achat effectué.");
+                BuyFreeProdSite(farm, scanner);
                 break;
 
             case "2":
