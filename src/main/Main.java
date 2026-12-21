@@ -1,6 +1,8 @@
 package src.main;
 
 import java.util.Scanner;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import src.farm.Farm;
 import src.farm.Farmer;
@@ -15,6 +17,8 @@ public class Main {
 
     private static int tutoStep = 0;
     private static int tutoBalance = 0;
+    private static int day = 1;
+    private static Timer timer = new Timer();
 
     // ==================== Menu principal ====================
 
@@ -145,9 +149,22 @@ public class Main {
                 System.out.println("TUTO 4/4 : Bravo ! Tu as 30 jours pour réunir assez d'argent et acheter ton ticket pour HYPERION-03.");
                 System.out.println("Pense aussi à écouter la radio... on ne sait jamais.");
                 System.out.println();
+                startTime();
                 tutoStep = 0;
                 break;
         }
+    }
+
+    // ==================== Temps ====================
+
+    public static void startTime() { // Théo
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                day++;
+            }
+        };
+        timer.schedule(task, 240000, 240000);
     }
 
     // ==================== Main ====================
@@ -173,10 +190,21 @@ public class Main {
 
         // Boucle principale du jeu
         boolean inGame = true;
-        while (inGame) {
-            tutorial(farm);
-            inGame = mainMenu(farm, scanner);
+        if (tutoStep == 0) {
+            startTime();
         }
+        while (inGame) {
+            if (day > 30) {
+                System.out.println("Le temps est écoulé... Le gouvernement te considère comme sceptique.");
+                System.out.println("Tu es porté disparu. GAME OVER");
+                inGame = false;
+            } else {
+                System.out.println("Jour " + day + "/30");
+                tutorial(farm);
+                inGame = mainMenu(farm, scanner);
+            }
+        }
+        timer.cancel();
         scanner.close();
     }
     //prints modifiés par Malak
