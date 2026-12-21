@@ -17,7 +17,8 @@ public class Main {
 
     private static int tutoStep = 0;
     private static int tutoBalance = 0;
-    private static int day = 1;
+    private static int day = 30;
+    private static int ticketPrice = 10000;
     private static Timer timer = new Timer();
 
     // ==================== Menu principal ====================
@@ -26,9 +27,11 @@ public class Main {
         // Affichage du menu principal
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
+        System.out.println("3. Écouter la radio");
         for (int i = 0; i < farm.getStructureList().size(); i++) {
-            System.out.println((i + 3) + ". Go to the following location: " + farm.getStructureList().get(i));
+            System.out.println((i + 4) + ". Go to the following location: " + farm.getStructureList().get(i));
         }
+        System.out.println((farm.getStructureList().size() + 4) + ". Acheter ton billet");
         System.out.println("0. Quit the game ");
 
         System.out.print("Your choice: ");
@@ -45,9 +48,9 @@ public class Main {
         if (choice == 0) {
             System.out.print("Goodbye!");
             return false;
-        } else if (choice < 0 || choice > farm.getStructureList().size() + 2) {
+        } else if (choice < 0 || choice > farm.getStructureList().size() + 4) {
             System.out.println("Invalid choice. Please try again !! ");
-        } else if (choice <= 2) {
+        } else if (choice <= 3) {
             switch (choice) {
                 case 1:
                     farm.printSummary();
@@ -55,9 +58,18 @@ public class Main {
                 case 2:
                     farm.getStock().visuStock();
                     break;
+                case 3:
+                    if (radio(scanner)) {
+                        return false;
+                    }
+                    break;
+            }
+        } else if (choice == farm.getStructureList().size() + 4) {
+            if (buyTicket(farm, scanner)) {
+                return false;
             }
         } else {
-            farm.getStructureList().get(choice - 3).menuProdsite(farm, scanner); // Interaction avec la structure choisie
+            farm.getStructureList().get(choice - 4).menuProdsite(farm, scanner); // Interaction avec la structure choisie
         }
 
         pause(scanner);
@@ -155,6 +167,92 @@ public class Main {
         }
     }
 
+    // ==================== Radio ====================
+
+    public static boolean radio(Scanner scanner) { // Théo
+        System.out.println("Tu allumes la radio... Aucun signal particulier.");
+        System.out.print("Envoyer un message ? (vide pour éteindre) : ");
+        String message = scanner.nextLine().trim();
+        if (message.equals("SOS")) {
+            clearScreen();
+            System.out.println("... Un signal répond. Une lumière apparaît dans le ciel.");
+            scanner.nextLine();
+            System.out.println("Un vaisseau se pose doucement au milieu de ton champ.");
+            scanner.nextLine();
+            System.out.println("Une voix étrange sort de la radio : \"Nous t'avons entendu, humain. Tu es le seul à avoir pris le temps d'écouter.\"");
+            scanner.nextLine();
+            System.out.println();
+            System.out.println("Les aliens t'expliquent tout : la Terre n'a jamais été menacée. C'est la station HYPERION-03 qui court à sa perte.");
+            scanner.nextLine();
+            System.out.println("Ceux qui ont acheté leur billet n'en reviendront pas. Ceux qui doutaient ont disparu.");
+            scanner.nextLine();
+            System.out.println("Toi, tu es sauvé.");
+            scanner.nextLine();
+            System.out.println();
+            if (day == 1) {
+                System.out.println("Pendant 1 jour, tu as produit, vendu, compté chaque pièce.");
+            } else {
+                System.out.println("Pendant " + day + " jours, tu as produit, vendu, compté chaque pièce.");
+            }
+            scanner.nextLine();
+            System.out.println("Mais ce n'est pas ton argent qui t'a sauvé, c'est ton écoute.");
+            scanner.nextLine();
+            System.out.println("La production n'est pas le but de la vie.");
+            scanner.nextLine();
+            System.out.println("Regarde autour de toi, écoute les autres, et prends le temps de les entendre.");
+            scanner.nextLine();
+            System.out.println();
+            System.out.println("FIN");
+            scanner.nextLine();
+            return true;
+        }
+        if (!message.equals("")) {
+            System.out.println("Message envoyé... Aucune réponse.");
+        }
+        return false;
+    }
+
+    // ==================== Billet ====================
+
+    public static boolean buyTicket(Farm farm, Scanner scanner) { // Théo
+        if (!farm.getFarmer().verifBalance(ticketPrice)) {
+            System.out.println("Le billet coûte " + ticketPrice + " pièces. Il te manque " + (ticketPrice - farm.getFarmer().getBalance()) + " pièces.");
+            return false;
+        }
+        farm.getFarmer().subBalance(ticketPrice);
+        clearScreen();
+        System.out.println("Tu montes dans la navette, ton billet serré dans la main.");
+        scanner.nextLine();
+        System.out.println("Direction HYPERION-03. Autour de toi, les autres passagers sourient : eux aussi ont réussi.");
+        scanner.nextLine();
+        System.out.println("Par le hublot, la Terre s'éloigne... intacte. Aucun astéroïde à l'horizon.");
+        scanner.nextLine();
+        System.out.println();
+        System.out.println("Soudain, une alarme retentit. La station se met à trembler.");
+        scanner.nextLine();
+        System.out.println("Les signaux que tu n'as jamais écoutés disaient vrai : ce n'est pas la Terre qui était menacée.");
+        scanner.nextLine();
+        System.out.println("Dans un éclair silencieux, HYPERION-03 explose.");
+        scanner.nextLine();
+        System.out.println();
+        if (day == 1) {
+            System.out.println("Pendant 1 jour, tu as produit, vendu, compté chaque pièce.");
+        } else {
+            System.out.println("Pendant " + day + " jours, tu as produit, vendu, compté chaque pièce.");
+        }
+        scanner.nextLine();
+        System.out.println("Tu as tout donné pour ce billet, sans jamais lever les yeux de ton champ.");
+        scanner.nextLine();
+        System.out.println("La production n'est pas le but de la vie.");
+        scanner.nextLine();
+        System.out.println("Si tu avais pris le temps d'écouter les autres, tu serais encore là.");
+        scanner.nextLine();
+        System.out.println();
+        System.out.println("FIN");
+        scanner.nextLine();
+        return true;
+    }
+
     // ==================== Temps ====================
 
     public static void startTime() { // Théo
@@ -195,8 +293,29 @@ public class Main {
         }
         while (inGame) {
             if (day > 30) {
-                System.out.println("Le temps est écoulé... Le gouvernement te considère comme sceptique.");
-                System.out.println("Tu es porté disparu. GAME OVER");
+                clearScreen();
+                System.out.println("Le 30e jour se lève. Le ciel est calme, aucun astéroïde à l'horizon.");
+                scanner.nextLine();
+                System.out.println("On frappe à ta porte. Deux hommes en costume sombre se tiennent devant toi.");
+                scanner.nextLine();
+                System.out.println("\"Vous n'avez pas acheté votre billet. Le gouvernement en a conclu que vous ne croyiez pas à l'annonce.\"");
+                scanner.nextLine();
+                System.out.println("Tu repenses aux voisins qui ont disparu, aux messages étranges à la radio...");
+                scanner.nextLine();
+                System.out.println("La porte se referme derrière toi. Tu es porté disparu.");
+                scanner.nextLine();
+                System.out.println();
+                System.out.println("Pendant 30 jours, tu as produit, vendu, compté chaque pièce.");
+                scanner.nextLine();
+                System.out.println("Mais tu n'as jamais pris le temps d'écouter ce qui se passait autour de toi.");
+                scanner.nextLine();
+                System.out.println("La production n'est pas le but de la vie.");
+                scanner.nextLine();
+                System.out.println("Regarde autour de toi, écoute les autres : ils avaient peut-être quelque chose à te dire.");
+                scanner.nextLine();
+                System.out.println();
+                System.out.println("FIN");
+                scanner.nextLine();
                 inGame = false;
             } else {
                 System.out.println("Jour " + day + "/30");
