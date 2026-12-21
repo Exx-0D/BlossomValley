@@ -19,13 +19,13 @@ public class Stock {
 
     public Stock() { // Constructeur de la classe Stock - Réalisé par: Théo
         for (PType type : BuType.values()) { // Pour chaque BuType
-            dico.put(type, new Product(0, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
+            dico.put(type, new Product(20, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
         }
         for (PType type : CaType.values()) { // Pour chaque CaType
-            dico.put(type, new Product(0, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
+            dico.put(type, new Product(10, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
         }
         for (PType type : CrType.values()) { // Pour chaque CrType
-            dico.put(type, new Product(0, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
+            dico.put(type, new Product(5, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
         }
     }
 
