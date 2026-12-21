@@ -1,6 +1,8 @@
 package src.space;
 
 import src.farm.Location;
+import src.farm.Farm;
+import java.util.Scanner;
 
 //Fait par Séréna
 public abstract class Structure {
@@ -16,6 +18,6 @@ public abstract class Structure {
         return this.position;
     }
 
-    public abstract void menuProdsite(); //Serena et emilie 
+    public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie 
 
 }

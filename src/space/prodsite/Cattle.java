@@ -6,9 +6,11 @@ import src.space.prodsite.ProdSite;
 
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.Scanner;
 import src.product.type.PType;
 
 import src.farm.Location;
+import src.farm.Farm;
 
 public class Cattle extends ProdSite { // création classe avec attributs - Emilie
     private final CaType type;
@@ -49,7 +51,41 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
     }
 
     @Override
-    public void menuProdsite() { // Théo
+    public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
+        System.out.println("Elevage : " + this.type); // this.type = milk / wool
+        System.out.println("1. Nourrir l'animal");
+        System.out.println("2. Récolter");
+        System.out.print("Votre choix : ");
+
+        //enlève espaces autour (trim)
+        String choix = scanner.nextLine().trim();
+
+        switch (choix) {
+            // nourrir
+            case "1":
+                if (this.feedStatus) {
+                    System.out.println("L'animal a déjà été nourri.");
+                    return;
+                }
+
+                this.startProduction(this.type);
+                System.out.println("L'animal est nourri.");
+                break;
+
+            // récolte
+            case "2":
+                if (!this.collectStatus) {
+                    System.out.println("Rien à récolter pour le moment.");
+                    return;
+                }
+
+                this.collect(farm.getStock());
+                System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                break;
+
+            default:
+                System.out.println("Choix invalide.");
+        }
 
     }
 

@@ -29,6 +29,7 @@ class Main {
             scanner.next(); // Consomme l'entrée invalide
         }
         int choice = scanner.nextInt();
+        scanner.nextLine();
         
         if (choice == 0) {
             System.out.print("Au revoir !"); 
@@ -45,7 +46,7 @@ class Main {
                     break;
             }
         } else {
-            farm.getStructureList().get(choice - 3).menuProdsite(); // Interaction avec la structure choisie
+            farm.getStructureList().get(choice - 3).menuProdsite(farm, scanner); // Interaction avec la structure choisie
         }
         return true;
     }

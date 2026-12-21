@@ -4,6 +4,8 @@ import src.space.Structure;
 import src.farm.Location;
 import src.product.type.PType;
 import src.product.Stock;
+import src.farm.Farm;
+import java.util.Scanner;
 
 public abstract class ProdSite extends Structure {
 
@@ -43,6 +45,6 @@ public abstract class ProdSite extends Structure {
             this.resetStatus();
         }
     }
-    public abstract void menuProdsite(); //Serena et emilie 
+    public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie 
     
 }
