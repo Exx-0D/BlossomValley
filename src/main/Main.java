@@ -7,8 +7,14 @@ import src.farm.Farmer;
 import src.farm.Location;
 import src.product.Stock;
 import src.space.Market;
+import src.product.type.PType;
 
 public class Main {
+
+    // ==================== Attributs ====================
+
+    private static int tutoStep = 0;
+    private static int tutoBalance = 0;
 
     // ==================== Menu principal ====================
 
@@ -100,6 +106,50 @@ public class Main {
         System.out.println();
     }
 
+    // ==================== Tutoriel ====================
+
+    public static void tutorial(Farm farm) { // Théo
+        if (tutoStep == 0) {
+            return;
+        }
+        if (tutoStep == 1 && farm.getStructureList().size() > 1) {
+            tutoStep = 2;
+        }
+        if (tutoStep == 2) {
+            for (PType type : farm.getStock().getTypes()) {
+                if (farm.getStock().getQuantity(type) > 0) {
+                    tutoStep = 3;
+                    tutoBalance = farm.getFarmer().getBalance();
+                }
+            }
+        }
+        if (tutoStep == 3 && farm.getFarmer().getBalance() > tutoBalance) {
+            tutoStep = 4;
+        }
+
+        switch (tutoStep) {
+            case 1:
+                System.out.println("TUTO 1/4 : Va au marché et achète ton premier site de production (100 pièces).");
+                System.out.println("Conseil : évite de commencer par un bâtiment de transformation, il lui faut un ingrédient que tu n'as pas encore.");
+                System.out.println();
+                break;
+            case 2:
+                System.out.println("TUTO 2/4 : Va sur ton site, lance la production, attends un peu, puis récolte.");
+                System.out.println();
+                break;
+            case 3:
+                System.out.println("TUTO 3/4 : Retourne au marché pour vendre tes produits.");
+                System.out.println();
+                break;
+            case 4:
+                System.out.println("TUTO 4/4 : Bravo ! Tu as 30 jours pour réunir assez d'argent et acheter ton ticket pour HYPERION-03.");
+                System.out.println("Pense aussi à écouter la radio... on ne sait jamais.");
+                System.out.println();
+                tutoStep = 0;
+                break;
+        }
+    }
+
     // ==================== Main ====================
 
     public static void main(String[] args) { // Théo
@@ -107,6 +157,10 @@ public class Main {
         intro(scanner);
         System.out.print("Quel est ton nom ? : ");
         String name = scanner.nextLine();
+        System.out.print("Veux-tu suivre le tuto ? (o/n) : ");
+        if (scanner.nextLine().trim().equals("o")) {
+            tutoStep = 1;
+        }
         System.out.println("Welcome to your farm ! ");
 
         Farm farm = new Farm(10, new Farmer(name, 200), new Stock());
@@ -115,6 +169,7 @@ public class Main {
         // Boucle principale du jeu
         boolean inGame = true;
         while (inGame) {
+            tutorial(farm);
             inGame = mainMenu(farm, scanner);
         }
         scanner.close();
