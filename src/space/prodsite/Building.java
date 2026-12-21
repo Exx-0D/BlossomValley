@@ -12,6 +12,7 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import src.farm.Location;
+import src.farm.Farm;
 
 public class Building extends ProdSite { // Emilie
     private final BuType type; 
@@ -65,8 +66,8 @@ public class Building extends ProdSite { // Emilie
 
 
     //Menu intéraction fait par séréna et émilie
-    public void menuBuilding() {
-    Scanner scanner = new Scanner(System.in);
+    @Override
+    public void menuProdsite(Farm farm, Scanner scanner) {
     int choice = 0;
 
     while (choice != 2) {
@@ -79,7 +80,12 @@ public class Building extends ProdSite { // Emilie
 
         switch (choice) {
             case 1:
-                if (this.startStatus) {
+                if (!this.startStatus) {
+                    if (!ReadyProd(getIngredient(), farm.getStock())) {
+                        System.out.println("Ingrédient manquant : " + getIngredient());
+                        break;
+                    }
+                    farm.getStock().subStock(getIngredient(), 1);
                     this.startProduction(this.type);
                     System.out.println("Production lancée : " + this.type);
                 } else {
