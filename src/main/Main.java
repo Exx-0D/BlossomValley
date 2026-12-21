@@ -155,13 +155,18 @@ public class Main {
     public static void main(String[] args) { // Théo
         Scanner scanner = new Scanner(System.in);
         intro(scanner);
-        System.out.print("Quel est ton nom ? : ");
-        String name = scanner.nextLine();
+        String name;
+        do {
+            System.out.print("Quel est ton nom ? : ");
+            name = scanner.nextLine().trim();
+        } while (name.equals(""));
         System.out.print("Veux-tu suivre le tuto ? (o/n) : ");
         if (scanner.nextLine().trim().equals("o")) {
             tutoStep = 1;
         }
+        skipLines();
         System.out.println("Welcome to your farm ! ");
+        skipLines();
 
         Farm farm = new Farm(10, new Farmer(name, 200), new Stock());
         farm.addSpace(new Market(new Location(9, 9)));

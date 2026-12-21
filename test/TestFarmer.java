@@ -6,6 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class TestFarmer {
 
@@ -68,6 +70,14 @@ public class TestFarmer {
         farmer.move(new Location(7, 1));
         assertEquals(7, farmer.getPosition().getXPos());
         assertEquals(1, farmer.getPosition().getYPos());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void verifBalance_Test() { // Ite
+        assertTrue(farmer.verifBalance(500));
+        assertFalse(farmer.verifBalance(5000));
     }
 
 }
