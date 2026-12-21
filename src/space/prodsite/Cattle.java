@@ -13,42 +13,54 @@ import src.farm.Location;
 import src.farm.Farm;
 
 public class Cattle extends ProdSite { // création classe avec attributs - Emilie
+
+    // ==================== Attributs ====================
+
     private final CaType type;
     private boolean feedStatus = false;
 
-    public Cattle(Location p_position, int p_tproduction, int p_qproduction, CaType p_animal) { //constructeur (Ambre) 
+    // ==================== Constructeur ====================
+
+    public Cattle(Location p_position, int p_tproduction, int p_qproduction, CaType p_animal) { //constructeur (Ambre)
         super(p_position, p_tproduction, p_qproduction); //appel position de location, appel tprod, qprod et collectstatus de prodsite (Ambre)
         this.type = p_animal;
     }
 
-    @Override 
+    // ==================== Méthodes ====================
+
+    @Override
     public CaType getType() { //get type animal (Ambre)
         return this.type;
     }
 
-    @Override 
-    public void startProduction(PType p_type){ //(ambre)
-        if (feedStatus == false){
+    // ------------------------------------------------------------
+
+    @Override
+    public void startProduction(PType p_type) { //(ambre)
+        if (feedStatus == false) {
             feedStatus = true;
+
             Timer timer = new Timer(); //création object timer
-            TimerTask task = new TimerTask(){ // task a faire a la fin du timer
+            TimerTask task = new TimerTask() { // task a faire a la fin du timer
                 @Override
-                public void run(){ // quoi exécuté une fois timer terminé
+                public void run() { // quoi exécuté une fois timer terminé
                     System.out.println("L'animal à produit ! Ses resourses sont prête à être récolté");
                     collectStatus = true;
                     timer.cancel();
                 }
             };
-            timer.schedule(task, getTproduction()*1000); // donne un temps au timer (seconde convertion en milisecondes)
-
-        } 
-  
+            timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (seconde convertion en milisecondes)
+        }
     }
+
+    // ------------------------------------------------------------
 
     @Override
-    public void resetStatus(){ // (Emilie)
+    public void resetStatus() { // (Emilie)
         this.feedStatus = false;
     }
+
+    // ------------------------------------------------------------
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
@@ -86,7 +98,6 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
             default:
                 System.out.println("Choix invalide.");
         }
-
     }
 
 }

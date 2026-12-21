@@ -12,57 +12,72 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Farm {
+
+    // ==================== Attributs ====================
+
     // fait par Séréna
     private final int size; // taille de la ferme
     private Farmer farmer;
     private Stock stock;
     private ArrayList<Structure> structureList = new ArrayList<>(); // fait par Malak
-    
 
+    // ==================== Constructeur ====================
 
     // fait par Séréna
     public Farm(int p_size, Farmer p_farmer, Stock p_stock) {
         this.size = p_size;
         this.farmer = p_farmer;
         this.stock = p_stock;
-
     }
+
+    // ==================== Getters / Setters ====================
 
     // fait par Séréna
     public Farmer getFarmer() {
         return this.farmer;
     }
 
+    // ------------------------------------------------------------
+
     // fait par Séréna
     public int getSize() {
         return this.size;
     }
+
+    // ------------------------------------------------------------
 
     // fait par Séréna
     public Stock getStock() {
         return this.stock;
     }
 
+    // ------------------------------------------------------------
+
     // fait par Théo
     public ArrayList<Structure> getStructureList() {
         return this.structureList;
     }
 
+    // ------------------------------------------------------------
+
     // fait par Séréna
     public void setStock(Stock p_stock) {
         this.stock = p_stock;
     }
-    
-    public void addSpace (Structure p_space){
+
+    // ==================== Méthodes ====================
+
+    public void addSpace(Structure p_space) {
         this.structureList.add(p_space);
-    }// fait par Malak pour ajouter une space dans l'arraylist
+    } // fait par Malak pour ajouter une space dans l'arraylist
 
+    // ------------------------------------------------------------
 
-    public void subSpace (Structure p_space) {
+    public void subSpace(Structure p_space) {
         this.structureList.remove(p_space);
-    }// fait par Malak pour supprimer une space dans l'arraylist
+    } // fait par Malak pour supprimer une space dans l'arraylist
 
-
+    // ------------------------------------------------------------
 
     // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre)
     public void printSummary() {
@@ -70,6 +85,8 @@ public class Farm {
         System.out.println("Votre solde est " + this.farmer.getBalance());
         System.out.println("Votre position est " + this.farmer.getPosition());
     }
+
+    // ------------------------------------------------------------
 
     public boolean isFree(int x, int y) { // Vérifie si une case est libre - Réalisé par: Théo
         for (Structure space : structureList) { // Pour chaque espace dans la liste structureList
@@ -79,22 +96,25 @@ public class Farm {
         }
         return true; // Sinon, retourne true (la case est libre)
     }
-    
-    public void printGrid (){ //fait par Iterai
+
+    // ------------------------------------------------------------
+
+    public void printGrid() { //fait par Iterai
         int ligne = 1;
         int colonne = 1;
-        for (ligne = 1; ligne < this.size; ligne++){ // boucle pour les lignes
-            ligne ++;
-            System.out.println("\n");  // pour passer a la ligne suivante
-            System.out.println("|");   // pour facilité la lisibilité de la grille 
-            for (colonne = 1; colonne < this.size; colonne++){ // permet de repérer les colonnes
-                if (isFree(ligne,colonne)){    // si la case de la grille est libre, on affiche un B pour "Building" sinon on affiche un espace vide
+
+        for (ligne = 1; ligne < this.size; ligne++) { // boucle pour les lignes
+            ligne++;
+            System.out.println("\n"); // pour passer a la ligne suivante
+            System.out.println("|"); // pour facilité la lisibilité de la grille
+            for (colonne = 1; colonne < this.size; colonne++) { // permet de repérer les colonnes
+                if (isFree(ligne, colonne)) { // si la case de la grille est libre, on affiche un B pour "Building" sinon on affiche un espace vide
                     System.out.println("B|");
-                }
-                else{
+                } else {
                     System.out.println(" |");
                 }
             }
         }
     }
+
 }

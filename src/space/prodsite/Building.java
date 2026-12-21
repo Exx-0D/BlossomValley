@@ -15,23 +15,34 @@ import src.farm.Location;
 import src.farm.Farm;
 
 public class Building extends ProdSite { // Emilie
-    private final BuType type; 
+
+    // ==================== Attributs ====================
+
+    private final BuType type;
     private boolean startStatus = false; //false = pas de prod
-    
+
+    // ==================== Constructeur ====================
+
     public Building(Location p_position, int p_tproduction, int p_qproduction, BuType p_function) { // Constructeur de la classe Building - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
         this.type = p_function;
     }
 
-    @Override 
-    public BuType getType(){ // retourne la fonction du bâtiment - Emilie
+    // ==================== Méthodes ====================
+
+    @Override
+    public BuType getType() { // retourne la fonction du bâtiment - Emilie
         return this.type;
     }
 
+    // ------------------------------------------------------------
+
     @Override
-    public void resetStatus(){ //reset du status (Ambre)
-        this.startStatus=false;
+    public void resetStatus() { //reset du status (Ambre)
+        this.startStatus = false;
     }
+
+    // ------------------------------------------------------------
 
     public PType getIngredient() {
         switch (this.type) {
@@ -44,8 +55,10 @@ public class Building extends ProdSite { // Emilie
         }
     }
 
-    @Override 
-    public void startProduction(PType buType){ // Fait par Séréna
+    // ------------------------------------------------------------
+
+    @Override
+    public void startProduction(PType buType) { // Fait par Séréna
         if (this.startStatus) {
             return;
         }
@@ -53,59 +66,59 @@ public class Building extends ProdSite { // Emilie
         this.startStatus = true;
 
         Timer timer = new Timer(); //création object timer
-        TimerTask task = new TimerTask(){ // task a faire a la fin du timer
+        TimerTask task = new TimerTask() { // task a faire a la fin du timer
             @Override
-            public void run(){ // quoi exécuté une fois timer terminé
+            public void run() { // quoi exécuté une fois timer terminé
                 System.out.println("Le batiment a terminé sa production ! La production est prete");
                 collectStatus = true;
                 timer.cancel();
             }
         };
-        timer.schedule(task, getTproduction()*1000); // donne un temps au timer (seconde convertion en milisecondes)
+        timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (seconde convertion en milisecondes)
     }
 
+    // ------------------------------------------------------------
 
     //Menu intéraction fait par séréna et émilie
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
-    int choice = 0;
+        int choice = 0;
 
-    while (choice != 2) {
-        // Affiche le menu Building
-        System.out.println(" --- Building --- ");
-        System.out.println("1. Lancer la production");
-        System.out.println("2. Quitter");
-        System.out.print("Votre choix : ");
-        choice = scanner.nextInt();
+        while (choice != 2) {
+            // Affiche le menu Building
+            System.out.println(" --- Building --- ");
+            System.out.println("1. Lancer la production");
+            System.out.println("2. Quitter");
+            System.out.print("Votre choix : ");
+            choice = scanner.nextInt();
 
-        switch (choice) {
-            case 1:
-                if (!this.startStatus) {
-                    if (!ReadyProd(getIngredient(), farm.getStock())) {
-                        System.out.println("Ingrédient manquant : " + getIngredient());
-                        break;
+            switch (choice) {
+                case 1:
+                    if (!this.startStatus) {
+                        if (!ReadyProd(getIngredient(), farm.getStock())) {
+                            System.out.println("Ingrédient manquant : " + getIngredient());
+                            break;
+                        }
+                        farm.getStock().subStock(getIngredient(), 1);
+                        this.startProduction(this.type);
+                        System.out.println("Production lancée : " + this.type);
+                    } else {
+                        System.out.println("Production déjà en cours.");
                     }
-                    farm.getStock().subStock(getIngredient(), 1);
-                    this.startProduction(this.type);
-                    System.out.println("Production lancée : " + this.type);
-                } else {
-                    System.out.println("Production déjà en cours.");
-                }
-                break;
-            case 2:
-                System.out.println("Retour au menu précédent.");
-                break;
-            default:
-                System.out.println("Choix invalide, réessayez.");
+                    break;
+                case 2:
+                    System.out.println("Retour au menu précédent.");
+                    break;
+                default:
+                    System.out.println("Choix invalide, réessayez.");
+            }
         }
     }
+
+    // ------------------------------------------------------------
+
+    public boolean ReadyProd(PType ingredient, Stock stock) { // Faite par Séréna
+        return stock.getQuantity(ingredient) >= 1;
     }
 
-    public boolean ReadyProd(PType ingredient, Stock stock) { // Faite par Séréna 
-        return stock.getQuantity(ingredient) >= 1; 
-    }
-
-
-    
-  
 }

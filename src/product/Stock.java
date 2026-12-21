@@ -11,7 +11,11 @@ import src.product.type.CrType;
 
 public class Stock {
 
+    // ==================== Attributs ====================
+
     private final static Map<PType, Product> dico = new HashMap<>();
+
+    // ==================== Constructeur ====================
 
     public Stock() { // Constructeur de la classe Stock - Réalisé par: Théo
         for (PType type : BuType.values()) { // Pour chaque BuType
@@ -25,12 +29,16 @@ public class Stock {
         }
     }
 
+    // ==================== Méthodes ====================
+
     public void addStock(PType type, int quantity) { // Ajoute quantity à l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
         if (product != null) { // Vérifie si le Product existe
             product.addQuantity(quantity); // Ajoute quantity à l'attribut quantity de product
         }
     }
+
+    // ------------------------------------------------------------
 
     public void subStock(PType type, int quantity) { // Soustrait quantity de l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
@@ -39,15 +47,19 @@ public class Stock {
         }
     }
 
+    // ------------------------------------------------------------
+
     public void visuStock() { // Affiche les informations sur l'ensemble des stocks - Réalisé par: Théo
         for (Map.Entry<PType, Product> entry : dico.entrySet()) { // Pour chaque pair clé-valeur du dictionnaire
-            PType type = entry.getKey();  // Récupère la clé (type) 
+            PType type = entry.getKey(); // Récupère la clé (type)
             Product product = entry.getValue(); // Récupère la valeur (product) associée à la clé
             System.out.println("Type: " + type + ", Quantity: " + product.getQuantity() + ", Price: " + product.getPrice()); // Affiche le type, la quantité et le prix
         }
     }
 
-    public int getQuantity(PType type) { // fait par Séréna 
+    // ==================== Getters ====================
+
+    public int getQuantity(PType type) { // fait par Séréna
         Product product = dico.get(type);
 
         if (product == null) {
@@ -57,12 +69,16 @@ public class Stock {
         return product.getQuantity();
     }
 
+    // ------------------------------------------------------------
+
     public ArrayList<PType> getTypes() {
         return new ArrayList<>(dico.keySet());
     }
 
+    // ------------------------------------------------------------
+
     public Product getProduct(PType type) {
         return dico.get(type);
     }
-    
+
 }

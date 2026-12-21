@@ -11,8 +11,9 @@ import src.product.type.CaType;
 
 class Main {
 
-    
-    public static boolean mainMenu(Farm farm, Scanner scanner){ //menu générale - Théo et Ambre
+    // ==================== Menu principal ====================
+
+    public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre
         // Affichage du menu principal
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
@@ -21,7 +22,7 @@ class Main {
         }
         System.out.println("0. Quit the game ");
 
-        System.out.print("Your choice: "); 
+        System.out.print("Your choice: ");
 
         // Gestion de l'entrée utilisateur
         while (!scanner.hasNextInt()) {
@@ -30,9 +31,9 @@ class Main {
         }
         int choice = scanner.nextInt();
         scanner.nextLine();
-        
+
         if (choice == 0) {
-            System.out.print("Goodbye!"); 
+            System.out.print("Goodbye!");
             return false;
         } else if (choice < 0 || choice > farm.getStructureList().size() + 2) {
             System.out.println("Invalid choice. Please try again !! ");
@@ -48,8 +49,11 @@ class Main {
         } else {
             farm.getStructureList().get(choice - 3).menuProdsite(farm, scanner); // Interaction avec la structure choisie
         }
+
         return true;
     }
+
+    // ==================== Main ====================
 
     public static void main(String[] args) { // Théo
         System.out.println("Welcome to your farm ! ");

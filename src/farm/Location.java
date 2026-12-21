@@ -1,36 +1,49 @@
 package src.farm;
 
-public class Location {//iterai
+public class Location { //iterai
+
+    // ==================== Attributs ====================
 
     private int xPos;
     private int yPos;
 
-    public Location (int p_xPos, int p_yPos){ //iterai
+    // ==================== Constructeur ====================
+
+    public Location(int p_xPos, int p_yPos) { //iterai
         this.xPos = p_xPos;
         this.yPos = p_yPos;
     }
 
+    // ==================== Getters / Setters ====================
+
     //getter qui retourne xposition
-    public int getXPos(){
+    public int getXPos() {
         return this.xPos;
     }
 
+    // ------------------------------------------------------------
+
     //getter qui retourne yposition
-    public int getYPos(){
+    public int getYPos() {
         return this.yPos;
     }
 
-    public void setxPos(int xPos){ // Iterai
+    // ------------------------------------------------------------
+
+    public void setXPos(int xPos) { // Iterai
         this.xPos = xPos;
     }
 
-    public void setyPos(int yPos){// Iterai
+    // ------------------------------------------------------------
+
+    public void setYPos(int yPos) { // Iterai
         this.yPos = yPos;
     }
 
+    // ==================== Méthodes ====================
+
     public void showLocation() {
         System.out.println("Location: (" + this.xPos + ", " + this.yPos + ")");
-    }
-
+    } //Malak
 
 }
