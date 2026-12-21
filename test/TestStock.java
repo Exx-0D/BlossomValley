@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class TestStock {
+public class TestStock { // Théo
 
     // ==================== Attributs ====================
 
@@ -26,7 +26,7 @@ public class TestStock {
     // ==================== Tests ====================
 
     @Test
-    public void constructor_Test() {
+    public void constructor_Test() { // Théo
         for (PType type : stock.getTypes()) {
             assertEquals(0, stock.getQuantity(type));
         }
@@ -35,7 +35,7 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void addStock_Test() {
+    public void addStock_Test() { // Théo
         stock.addStock(CaType.MILK, 5);
         assertEquals(5, stock.getQuantity(CaType.MILK));
     }
@@ -43,7 +43,7 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void subStock_Test() {
+    public void subStock_Test() { // Théo
         stock.addStock(CrType.WHEAT, 5);
         stock.subStock(CrType.WHEAT, 2);
         assertEquals(3, stock.getQuantity(CrType.WHEAT));
@@ -52,21 +52,21 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void getTypes_Test() {
+    public void getTypes_Test() { // Théo
         assertEquals(9, stock.getTypes().size());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void getProduct_Test() {
+    public void getProduct_Test() { // Théo
         assertEquals(CaType.EGGS, stock.getProduct(CaType.EGGS).getType());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void addStockTwice_Test() {
+    public void addStockTwice_Test() { // Théo
         stock.addStock(CaType.MILK, 5);
         stock.addStock(CaType.MILK, 3);
         assertEquals(8, stock.getQuantity(CaType.MILK));
@@ -75,7 +75,7 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void subStockToZero_Test() {
+    public void subStockToZero_Test() { // Théo
         stock.addStock(CrType.WHEAT, 4);
         stock.subStock(CrType.WHEAT, 4);
         assertEquals(0, stock.getQuantity(CrType.WHEAT));
@@ -84,7 +84,7 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void subStockTooMuch_Test() {
+    public void subStockTooMuch_Test() { // Théo
         stock.addStock(CrType.WHEAT, 3);
         stock.subStock(CrType.WHEAT, 5);
         assertEquals(3, stock.getQuantity(CrType.WHEAT));
@@ -93,7 +93,7 @@ public class TestStock {
     // ------------------------------------------------------------
 
     @Test
-    public void getProductAllTypes_Test() {
+    public void getProductAllTypes_Test() { // Théo
         assertEquals(BuType.FLOUR, stock.getProduct(BuType.FLOUR).getType());
         assertEquals(CrType.CORN, stock.getProduct(CrType.CORN).getType());
     }

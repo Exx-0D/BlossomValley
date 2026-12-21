@@ -15,6 +15,7 @@ public class Farmer {
     public Farmer(String p_name, int p_balance) {
         this.name = p_name;
         this.balance = p_balance;
+        this.position = new Location(0, 0);
     }
 
     // ==================== Getters ====================

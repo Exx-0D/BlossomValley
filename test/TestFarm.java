@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class TestFarm {
+public class TestFarm { // Théo
 
     // ==================== Attributs ====================
 
@@ -31,14 +31,14 @@ public class TestFarm {
     // ==================== Tests ====================
 
     @Test
-    public void getStructureListEmpty_Test() {
+    public void getStructureListEmpty_Test() { // Théo
         assertEquals(0, farm.getStructureList().size());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void getStructureList_Test() {
+    public void getStructureList_Test() { // Théo
         farm.addSpace(cattle);
         assertEquals(cattle, farm.getStructureList().get(0));
     }
@@ -46,14 +46,14 @@ public class TestFarm {
     // ------------------------------------------------------------
 
     @Test
-    public void isFreeEmpty_Test() {
+    public void isFreeEmpty_Test() { // Théo
         assertTrue(farm.isFree(2, 3));
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void isFreeOccupied_Test() {
+    public void isFreeOccupied_Test() { // Théo
         farm.addSpace(cattle);
         assertFalse(farm.isFree(2, 3));
     }
@@ -61,7 +61,7 @@ public class TestFarm {
     // ------------------------------------------------------------
 
     @Test
-    public void isFreeNeighbour_Test() {
+    public void isFreeNeighbour_Test() { // Théo
         farm.addSpace(cattle);
         assertTrue(farm.isFree(2, 4));
     }

@@ -71,13 +71,13 @@ public class Stock {
 
     // ------------------------------------------------------------
 
-    public ArrayList<PType> getTypes() {
+    public ArrayList<PType> getTypes() { // Théo
         return new ArrayList<>(dico.keySet());
     }
 
     // ------------------------------------------------------------
 
-    public Product getProduct(PType type) {
+    public Product getProduct(PType type) { // Théo
         return dico.get(type);
     }
 

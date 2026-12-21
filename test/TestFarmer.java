@@ -1,6 +1,7 @@
 package test;
 
 import src.farm.Farmer;
+import src.farm.Location;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -40,6 +41,33 @@ public class TestFarmer {
     public void subBalance_Test() {
         farmer.subBalance(100);
         assertEquals(900, farmer.getBalance());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void getPosition_Test() { // Théo
+        assertEquals(0, farmer.getPosition().getXPos());
+        assertEquals(0, farmer.getPosition().getYPos());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void move_Test() { // Théo
+        farmer.move(new Location(3, 4));
+        assertEquals(3, farmer.getPosition().getXPos());
+        assertEquals(4, farmer.getPosition().getYPos());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void moveTwice_Test() { // Théo
+        farmer.move(new Location(3, 4));
+        farmer.move(new Location(7, 1));
+        assertEquals(7, farmer.getPosition().getXPos());
+        assertEquals(1, farmer.getPosition().getYPos());
     }
 
 }

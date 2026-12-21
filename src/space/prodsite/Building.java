@@ -44,7 +44,7 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
-    public PType getIngredient() {
+    public PType getIngredient() { // Théo
         switch (this.type) {
             case FLOUR:
                 return CrType.WHEAT;

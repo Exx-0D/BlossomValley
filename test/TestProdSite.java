@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class TestProdSite {
+public class TestProdSite { // Théo
 
     // ==================== Attributs ====================
 
@@ -29,28 +29,28 @@ public class TestProdSite {
     // ==================== Tests ====================
 
     @Test
-    public void getPrice_Test() {
+    public void getPrice_Test() { // Théo
         assertEquals(100, cattle.getPrice());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void getTproduction_Test() {
+    public void getTproduction_Test() { // Théo
         assertEquals(10, cattle.getTproduction());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void getQproduction_Test() {
+    public void getQproduction_Test() { // Théo
         assertEquals(5, cattle.getQproduction());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void collect_Test() {
+    public void collect_Test() { // Théo
         cattle.collect(stock);
         assertEquals(0, stock.getQuantity(CaType.MILK));
     }
@@ -58,7 +58,7 @@ public class TestProdSite {
     // ------------------------------------------------------------
 
     @Test
-    public void production_Test() throws InterruptedException {
+    public void production_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
         fastCattle.startProduction(CaType.MILK);
         Thread.sleep(1500);
@@ -69,21 +69,21 @@ public class TestProdSite {
     // ------------------------------------------------------------
 
     @Test
-    public void getPosition_Test() {
+    public void getPosition_Test() { // Théo
         assertEquals(position, cattle.getPosition());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void getType_Test() {
+    public void getType_Test() { // Théo
         assertEquals(CaType.MILK, cattle.getType());
     }
 
     // ------------------------------------------------------------
 
     @Test
-    public void collectTwice_Test() throws InterruptedException {
+    public void collectTwice_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
         fastCattle.startProduction(CaType.MILK);
         Thread.sleep(1500);
