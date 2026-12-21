@@ -3,13 +3,12 @@ package src.main;
 import java.util.Scanner;
 
 import src.farm.Farm;
-import src.space.prodsite.Cattle;
 import src.farm.Farmer;
 import src.farm.Location;
 import src.product.Stock;
-import src.product.type.CaType;
+import src.space.Market;
 
-class Main {
+public class Main {
 
     // ==================== Menu principal ====================
 
@@ -31,6 +30,7 @@ class Main {
         }
         int choice = scanner.nextInt();
         scanner.nextLine();
+        skipLines();
 
         if (choice == 0) {
             System.out.print("Goodbye!");
@@ -50,15 +50,39 @@ class Main {
             farm.getStructureList().get(choice - 3).menuProdsite(farm, scanner); // Interaction avec la structure choisie
         }
 
+        pause(scanner);
+        clearScreen();
         return true;
+    }
+
+    // ==================== Affichage ====================
+
+    public static void clearScreen() { // Théo
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+    }
+
+    // ------------------------------------------------------------
+
+    public static void skipLines() { // Théo
+        System.out.println();
+        System.out.println();
+        System.out.println();
+    }
+
+    // ------------------------------------------------------------
+
+    public static void pause(Scanner scanner) { // Théo
+        System.out.println();
+        System.out.print("Appuie sur Entrée pour continuer...");
+        scanner.nextLine();
     }
 
     // ==================== Intro ====================
 
     public static void intro(Scanner scanner) { // Théo
-        for (int i = 0; i < 50; i++) {
-            System.out.println();
-        }
+        clearScreen();
         System.out.println("La NASA sonne l'alerte : un astéroïde semble se diriger vers la Terre.");
         scanner.nextLine();
         System.out.println("L'impact est estimé dans 30 jours.");
@@ -81,10 +105,12 @@ class Main {
     public static void main(String[] args) { // Théo
         Scanner scanner = new Scanner(System.in);
         intro(scanner);
+        System.out.print("Quel est ton nom ? : ");
+        String name = scanner.nextLine();
         System.out.println("Welcome to your farm ! ");
 
-        Farm farm = new Farm(10, new Farmer("John", 200), new Stock());
-        farm.addSpace(new Cattle(new Location(0, 0), 100, 100, CaType.MILK));
+        Farm farm = new Farm(10, new Farmer(name, 200), new Stock());
+        farm.addSpace(new Market(new Location(9, 9)));
 
         // Boucle principale du jeu
         boolean inGame = true;

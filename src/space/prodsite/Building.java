@@ -13,6 +13,7 @@ import java.util.TimerTask;
 
 import src.farm.Location;
 import src.farm.Farm;
+import src.main.Main;
 
 public class Building extends ProdSite { // Emilie
 
@@ -85,6 +86,7 @@ public class Building extends ProdSite { // Emilie
         int choice = 0;
 
         while (choice != 2) {
+            Main.clearScreen();
             // Affiche le menu Building
             System.out.println(" --- Building --- ");
             System.out.println("1. Lancer la production");
@@ -92,6 +94,8 @@ public class Building extends ProdSite { // Emilie
             System.out.println("3. Récolter");
             System.out.print("Votre choix : ");
             choice = scanner.nextInt();
+            scanner.nextLine();
+            Main.skipLines();
 
             switch (choice) {
                 case 1:
@@ -120,6 +124,9 @@ public class Building extends ProdSite { // Emilie
                     break;
                 default:
                     System.out.println("Choix invalide, réessayez.");
+            }
+            if (choice != 2) {
+                Main.pause(scanner);
             }
         }
     }

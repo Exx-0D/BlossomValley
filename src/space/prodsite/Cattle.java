@@ -11,6 +11,7 @@ import src.product.type.PType;
 
 import src.farm.Location;
 import src.farm.Farm;
+import src.main.Main;
 
 public class Cattle extends ProdSite { // création classe avec attributs - Emilie
 
@@ -64,6 +65,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
+        Main.clearScreen();
         System.out.println("Elevage : " + this.type); // this.type = milk / wool
         System.out.println("1. Nourrir l'animal");
         System.out.println("2. Récolter");
@@ -71,6 +73,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
         //enlève espaces autour (trim)
         String choix = scanner.nextLine().trim();
+        Main.skipLines();
 
         switch (choix) {
             // nourrir

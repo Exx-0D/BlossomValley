@@ -46,4 +46,11 @@ public class Location { //iterai
         System.out.println("Location: (" + this.xPos + ", " + this.yPos + ")");
     } //Malak
 
+    // ------------------------------------------------------------
+
+    @Override
+    public String toString() { // Théo
+        return "(" + this.xPos + ", " + this.yPos + ")";
+    }
+
 }

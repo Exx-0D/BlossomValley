@@ -13,6 +13,7 @@ import src.product.type.BuType;
 import src.product.type.CaType;
 import src.product.type.PType;
 import src.product.Product;
+import src.main.Main;
 
 public class Market extends Structure {
 
@@ -173,6 +174,7 @@ public class Market extends Structure {
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { //ambre
+        Main.clearScreen();
         System.out.println("Le marché : ");
         System.out.println("Votre solde : " + farm.getFarmer().getBalance());
         System.out.println("1. Acheter un emplacement de production");
@@ -181,6 +183,7 @@ public class Market extends Structure {
         System.out.print("Votre choix : ");
 
         String choix = scanner.nextLine().trim();
+        Main.skipLines();
 
         switch (choix) {
             case "1":

@@ -5,6 +5,7 @@ import src.product.type.PType;
 import src.space.prodsite.ProdSite;
 import src.farm.Location;
 import src.farm.Farm;
+import src.main.Main;
 
 import java.util.Scanner;
 import java.util.Timer;
@@ -90,12 +91,14 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
+        Main.clearScreen();
         System.out.println("--- Cultivation ---");
         System.out.println("1. Planter");
         System.out.println("2. Lancer la production");
         System.out.print("Votre choix : ");
 
         String choix = scanner.nextLine().trim();
+        Main.skipLines();
 
         switch (choix) {
             case "1":

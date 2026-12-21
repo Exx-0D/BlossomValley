@@ -25,6 +25,13 @@ public abstract class Structure {
         return this.position;
     }
 
+    // ==================== Méthodes ====================
+
+    @Override
+    public String toString() { // Théo
+        return this.getClass().getSimpleName() + " " + this.position;
+    }
+
     // ==================== Méthodes abstraites ====================
 
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
