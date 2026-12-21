@@ -42,7 +42,7 @@ public class Stock {
 
     public void subStock(PType type, int quantity) { // Soustrait quantity de l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
-        if (product != null) { // Vérifie si le Product existe
+        if (product != null && product.getQuantity() >= quantity) { // Vérifie si le Product existe
             product.subQuantity(quantity); // Soustrait quantity de l'attribut quantity de product
         }
     }
