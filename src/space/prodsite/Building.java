@@ -89,6 +89,7 @@ public class Building extends ProdSite { // Emilie
             System.out.println(" --- Building --- ");
             System.out.println("1. Lancer la production");
             System.out.println("2. Quitter");
+            System.out.println("3. Récolter");
             System.out.print("Votre choix : ");
             choice = scanner.nextInt();
 
@@ -108,6 +109,14 @@ public class Building extends ProdSite { // Emilie
                     break;
                 case 2:
                     System.out.println("Retour au menu précédent.");
+                    break;
+                case 3:
+                    if (!this.collectStatus) {
+                        System.out.println("Rien à récolter pour le moment.");
+                        break;
+                    }
+                    this.collect(farm.getStock());
+                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
                     break;
                 default:
                     System.out.println("Choix invalide, réessayez.");
