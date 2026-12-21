@@ -14,28 +14,28 @@ class Main {
     
     public static boolean mainMenu(Farm farm, Scanner scanner){ //menu générale - Théo et Ambre
         // Affichage du menu principal
-        System.out.println("1. Afficher le résumé de la ferme"); //stat farm, argent, fermier, ferme
-        System.out.println("2. Afficher les produits disponibles dans le stock"); // affiche stock
+        System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
+        System.out.println("2. Display available products in stock"); // affiche stock
         for (int i = 0; i < farm.getStructureList().size(); i++) {
-            System.out.println((i + 3) + ". Se rendre à l'emplacement suivant: " + farm.getStructureList().get(i));
+            System.out.println((i + 3) + ". Go to the following location: " + farm.getStructureList().get(i));
         }
-        System.out.println("0. Quitter le jeu");
+        System.out.println("0. Quit the game ");
 
-        System.out.println("Votre choix : "); 
+        System.out.print("Your choice: "); 
 
         // Gestion de l'entrée utilisateur
         while (!scanner.hasNextInt()) {
-            System.out.println("Veuillez entrer un nombre valide.");
+            System.out.println("Please enter a valid number !!");
             scanner.next(); // Consomme l'entrée invalide
         }
         int choice = scanner.nextInt();
         scanner.nextLine();
         
         if (choice == 0) {
-            System.out.print("Au revoir !"); 
+            System.out.print("Goodbye!"); 
             return false;
         } else if (choice < 0 || choice > farm.getStructureList().size() + 2) {
-            System.out.println("Choix invalide. Veuillez réessayer.");
+            System.out.println("Invalid choice. Please try again !! ");
         } else if (choice <= 2) {
             switch (choice) {
                 case 1:
@@ -52,7 +52,7 @@ class Main {
     }
 
     public static void main(String[] args) { // Théo
-        System.out.println("Bienvenue dans votre ferme !");
+        System.out.println("Welcome to your farm ! ");
 
         Farm farm = new Farm(10, new Farmer("John", 200), new Stock());
         farm.addSpace(new Cattle(new Location(0, 0), 100, 100, CaType.MILK));
@@ -65,5 +65,6 @@ class Main {
         }
         scanner.close();
     }
+    //prints modifiés par Malak
 
 }

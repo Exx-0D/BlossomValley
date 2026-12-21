@@ -11,6 +11,8 @@ import src.space.prodsite.Cattle;
 import src.space.prodsite.Cultivation;
 import src.product.type.BuType;
 import src.product.type.CaType;
+import src.product.type.PType;
+import src.product.Product;
 
 
 public class Market extends Structure {
@@ -141,46 +143,31 @@ public class Market extends Structure {
 
     }
 
-    public void sellProduct(ProdSite product) {
+    public void sellProduct(Farm p_farm, Product p_product, int quantity) { // Fait par Emilie
+        PType type = p_product.getType();
 
-    }
-
-    public void menuMarket (Farm farm){
-        System.out.println("Le marché : ");
-        System.out.println("Votre solde : "+ farm.getFarmer().getBalance());
-        System.out.println("1. Acheter un emplacement de production");
-        System.out.println("2. Vendre un emplacement");
-        System.out.println("0. Retour");
-
-        // Gestion de l'entrée utilisateur
-        Scanner scanner = new Scanner(System.in);
-        int choice = scanner.nextInt();
-        scanner.close();
-
-        
-        if (choice <=2){
-        switch (choice) {
-            case 0: System.out.println("Vous quittez le marché");
+        // Vérifier qu'il y a la quantité nécessaire
+        if (quantity <= 0 || p_farm.getStock().getQuantity(type) < quantity) {
+            System.out.println("Stock insuffisant pour vendre " + quantity + " " + type);
             return;
-
-            case 1:
-                catalogueProdSite(); // voir le vrai nom de la méthode
-
-            case 2:
-                sellProduct(farm); // attente de la méthode a faire
-            }
         }
-        else 
-            System.out.println("Choix invalide. Veuillez réessayer.");
 
-        }
+        // Retirer la quantité du stock
+        p_farm.getStock().subStock(type, quantity);
+
+        // Ajouter la somme au solde du fermier
+        p_farm.getFarmer().addBalance(p_product.getPrice() * quantity);
+
+        System.out.println("Vente effectuée : " + quantity + " " + type);
+        System.out.println("Nouveau solde : " + p_farm.getFarmer().getBalance());
+    }
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner){ //ambre
         System.out.println("Le marché : ");
         System.out.println("Votre solde : "+ farm.getFarmer().getBalance());
         System.out.println("1. Acheter un emplacement de production");
-        System.out.println("2. Vendre un emplacement");
+        System.out.println("2. Vendre un produit");
         System.out.println("0. Retour");
         System.out.print("Votre choix : ");
 
@@ -192,35 +179,27 @@ public class Market extends Structure {
                 break;
 
             case "2":
-                // affiche les structures de la ferme (numérotées a partir de 1)
-                for (int i = 0; i < farm.getStructureList().size(); i++) {
-                    System.out.println((i + 1) + ". " + farm.getStructureList().get(i).getClass().getSimpleName());
+                ArrayList<PType> produits = farm.getStock().getTypes();
+                for (int i = 0; i < produits.size(); i++) {
+                    System.out.println((i + 1) + ". " + produits.get(i));
                 }
-                System.out.print("Numéro à vendre (0 pour annuler) : ");
-
                 int num;
-                try {
-                    num = Integer.parseInt(scanner.nextLine().trim()); // texte -> nombre
-                } catch (NumberFormatException e) {
-                    System.out.println("Vente annulée.");
-                    return;
+                do {
+                    System.out.print("Produit à vendre (1-" + produits.size() + ") : ");
+                    while (!scanner.hasNextInt()) {
+                        System.out.println("Veuillez entrer un nombre valide.");
+                        scanner.next();
+                    }
+                    num = scanner.nextInt();
+                } while (num < 1 || num > produits.size());
+                System.out.print("Quantité à vendre : ");
+                while (!scanner.hasNextInt()) {
+                    System.out.println("Veuillez entrer un nombre valide.");
+                    scanner.next();
                 }
-
-                if (num < 1 || num > farm.getStructureList().size()) { // 0 ou numéro qui n'existe pas
-                    System.out.println("Vente annulée.");
-                    return;
-                }
-
-                Structure choisi = farm.getStructureList().get(num - 1); // la liste commence a 0
-                if (!(choisi instanceof ProdSite)) { // si pas emplacement prod
-                    System.out.println("Cet endroit ne peut pas être vendu.");
-                    return;
-                }
-
-                ProdSite vendu = (ProdSite) choisi;
-                farm.getFarmer().addBalance(vendu.getPrice() / 2); //rembourse la moitié prix
-                farm.subSpace(vendu); // retire l'emplacement
-                System.out.println("Emplacement vendu pour " + vendu.getPrice() / 2 + ".");
+                int quantite = scanner.nextInt();
+                scanner.nextLine();
+                sellProduct(farm, farm.getStock().getProduct(produits.get(num - 1)), quantite);
                 break;
             case "0":
                 System.out.println("Vous quittez le marché");

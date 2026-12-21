@@ -1,5 +1,6 @@
 package src.product;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -54,6 +55,14 @@ public class Stock {
         }
 
         return product.getQuantity();
+    }
+
+    public ArrayList<PType> getTypes() {
+        return new ArrayList<>(dico.keySet());
+    }
+
+    public Product getProduct(PType type) {
+        return dico.get(type);
     }
     
 }

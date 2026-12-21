@@ -4,6 +4,7 @@ import src.product.type.CrType;
 import src.product.type.PType;
 import src.space.prodsite.ProdSite;
 import src.farm.Location;
+import src.farm.Farm;
 
 import java.util.Scanner;
 import java.util.Timer;
@@ -74,7 +75,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     }
 
     @Override
-    public void MenuProdsite(Scanner scanner) {
+    public void menuProdsite(Farm farm, Scanner scanner) {
         System.out.println("--- Cultivation ---");
         System.out.println("1. Planter");
         System.out.println("2. Lancer la production");
