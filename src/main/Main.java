@@ -76,6 +76,8 @@ public class Main {
         } else {
             farm.getFarmer().move(farm.getStructureList().get(choice - 4).getPosition()); // Déplacement du fermier sur la structure choisie
             farm.getStructureList().get(choice - 4).menuProdsite(farm, scanner); // Interaction avec la structure choisie
+            clearScreen();
+            return true;
         }
 
         pause(scanner);
@@ -354,6 +356,7 @@ public class Main {
         }
         timer.cancel();
         scanner.close();
+        System.exit(0);
     }
 
 }
