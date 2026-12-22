@@ -25,6 +25,8 @@ public class Main {
 
     public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre //modif Malak
         // Affichage du menu principal
+        farm.printGrid();
+        System.out.println();
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
         System.out.println("3. Listen to the radio");
@@ -360,7 +362,8 @@ public class Main {
                 scanner.nextLine();
                 inGame = false;
             } else {
-                System.out.println("Day " + day + "/30");
+                System.out.println("Day " + day + "/30 - Balance: " + farm.getFarmer().getBalance() + " coins");
+                System.out.println();
                 tutorial(farm);
                 inGame = mainMenu(farm, scanner);
             }
