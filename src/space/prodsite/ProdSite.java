@@ -73,6 +73,13 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    @Override
+    public String toString() { // Théo
+        return this.getClass().getSimpleName() + " : " + this.getType() + " " + this.getPosition();
+    }
+
+    // ------------------------------------------------------------
+
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
 
 }

@@ -41,6 +41,16 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    @Override
+    public String toString() { // Théo
+        if (!this.plantStatus) {
+            return this.getClass().getSimpleName() + " : not planted " + this.getPosition();
+        }
+        return super.toString();
+    }
+
+    // ------------------------------------------------------------
+
     @Override // fait par Malak - override car je redéfinis une méthode de la classe mère
     public void resetStatus() {
         this.plantStatus = false;
