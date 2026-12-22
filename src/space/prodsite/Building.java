@@ -90,22 +90,21 @@ public class Building extends ProdSite { // Emilie
     //Menu intéraction fait par séréna et émilie
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
-        int choice = 0;
+        String choice = "";
 
-        while (choice != 2) {
+        while (!choice.equals("0")) {
             Main.clearScreen();
             // Affiche le menu Building
             System.out.println(" --- Building --- ");
             System.out.println("1. Start the production");
-            System.out.println("2. Exit");
-            System.out.println("3. Harvest");//Récolter
+            System.out.println("2. Harvest");//Récolter
+            System.out.println("0. Exit");
             System.out.print("Your choice : ");
-            choice = scanner.nextInt();
-            scanner.nextLine();
+            choice = scanner.nextLine().trim();
             Main.skipLines();
 
             switch (choice) {
-                case 1:
+                case "1":
                     if (!this.startStatus) {
                         if (!ReadyProd(getIngredient(), farm.getStock())) {
                             System.out.println("Missing ingredient : " + getIngredient());
@@ -118,10 +117,7 @@ public class Building extends ProdSite { // Emilie
                         System.out.println("Production is already in progress.");
                     }
                     break;
-                case 2:
-                    System.out.println("Return to the previous menu");
-                    break;
-                case 3:
+                case "2":
                     if (!this.collectStatus) {
                         System.out.println("Nothing to harvest at the moment :( ");
                         break;
@@ -129,10 +125,13 @@ public class Building extends ProdSite { // Emilie
                     this.collect(farm.getStock());
                     System.out.println("Harvested " + getQproduction() + " " + this.type);
                     break;
+                case "0":
+                    System.out.println("Return to the previous menu");
+                    break;
                 default:
                     System.out.println("Invalid choice, please try again.");
             }
-            if (choice != 2) {
+            if (!choice.equals("0")) {
                 Main.pause(scanner);
             }
         }
