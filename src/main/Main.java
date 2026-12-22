@@ -28,11 +28,20 @@ public class Main {
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
         System.out.println("3. Listen to the radio");
+        System.out.println("4. Buy your ticket");
+        System.out.println();
+        System.out.println("Go to:");
         for (int i = 0; i < farm.getStructureList().size(); i++) {
-            System.out.println((i + 4) + ". Go to the following location: " + farm.getStructureList().get(i));
+            String line = (i + 6) + ". " + farm.getStructureList().get(i);
+            if (farm.getStructureList().get(i).isReady()) {
+                line = ">>> " + line + " READY! <<<";
+            } else {
+                line = "    " + line;
+            }
+            System.out.println(line);
         }
-        System.out.println((farm.getStructureList().size() + 4) + ". Buy your ticket");
-        System.out.println((farm.getStructureList().size() + 5) + ". Help");
+        System.out.println();
+        System.out.println("5. Help");
         System.out.println("0. Quit the game ");
 
         System.out.print("Your choice: ");
@@ -51,7 +60,7 @@ public class Main {
             return false;
         } else if (choice < 0 || choice > farm.getStructureList().size() + 5) {
             System.out.println("Invalid choice. Please try again !! ");
-        } else if (choice <= 3) {
+        } else if (choice <= 5) {
             switch (choice) {
                 case 1:
                     farm.printSummary();
@@ -66,16 +75,18 @@ public class Main {
                         return false;
                     }
                     break;
+                case 4:
+                    if (buyTicket(farm, scanner)) {
+                        return false;
+                    }
+                    break;
+                case 5:
+                    help();
+                    break;
             }
-        } else if (choice == farm.getStructureList().size() + 4) {
-            if (buyTicket(farm, scanner)) {
-                return false;
-            }
-        } else if (choice == farm.getStructureList().size() + 5) {
-            help();
         } else {
-            farm.getFarmer().move(farm.getStructureList().get(choice - 4).getPosition()); // Déplacement du fermier sur la structure choisie
-            farm.getStructureList().get(choice - 4).menuProdsite(farm, scanner); // Interaction avec la structure choisie
+            farm.getFarmer().move(farm.getStructureList().get(choice - 6).getPosition()); // Déplacement du fermier sur la structure choisie
+            farm.getStructureList().get(choice - 6).menuProdsite(farm, scanner); // Interaction avec la structure choisie
             clearScreen();
             return true;
         }
