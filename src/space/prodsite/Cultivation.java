@@ -98,53 +98,65 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
-        Main.clearScreen();
-        System.out.println("--- Cultivation ---");
-        System.out.println("1. Planter");
-        System.out.println("2. Lancer la production");
-        System.out.println("3. Récolter");
-        System.out.print("Votre choix : ");
+        String choix = "";
 
-        String choix = scanner.nextLine().trim();
-        Main.skipLines();
+        while (!choix.equals("0")) {
+            Main.clearScreen();
+            System.out.println("--- Cultivation ---");
+            System.out.println("1. Planter");
+            System.out.println("2. Lancer la production");
+            System.out.println("3. Récolter");
+            System.out.println("0. Retour");
+            System.out.print("Votre choix : ");
 
-        switch (choix) {
-            case "1":
-                if (this.plantStatus) {
-                    System.out.println("Une culture est déjà plantée.");
-                    return;
-                }
+            choix = scanner.nextLine().trim();
+            Main.skipLines();
 
-                this.plant(scanner);
-                break;
+            switch (choix) {
+                case "1":
+                    if (this.plantStatus) {
+                        System.out.println("Une culture est déjà plantée.");
+                        break;
+                    }
 
-            case "2":
-                if (!this.plantStatus) {
-                    System.out.println("Plantez d'abord une culture.");
-                    return;
-                }
+                    this.plant(scanner);
+                    break;
 
-                if (this.waterStatus) {
-                    System.out.println("La culture a déjà été arrosée.");
-                    return;
-                }
+                case "2":
+                    if (!this.plantStatus) {
+                        System.out.println("Plantez d'abord une culture.");
+                        break;
+                    }
 
-                this.startProduction(this.type);
-                System.out.println("La culture est arrosée.");
-                break;
+                    if (this.waterStatus) {
+                        System.out.println("La culture a déjà été arrosée.");
+                        break;
+                    }
 
-            case "3":
-                if (!this.collectStatus) {
-                    System.out.println("Rien à récolter pour le moment.");
-                    return;
-                }
+                    this.startProduction(this.type);
+                    System.out.println("La culture est arrosée.");
+                    break;
 
-                this.collect(farm.getStock());
-                System.out.println("Récolté : " + getQproduction() + " " + this.type);
-                break;
+                case "3":
+                    if (!this.collectStatus) {
+                        System.out.println("Rien à récolter pour le moment.");
+                        break;
+                    }
 
-            default:
-                System.out.println("Choix invalide.");
+                    this.collect(farm.getStock());
+                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                    break;
+
+                case "0":
+                    System.out.println("Vous quittez la culture");
+                    break;
+
+                default:
+                    System.out.println("Choix invalide.");
+            }
+            if (!choix.equals("0")) {
+                Main.pause(scanner);
+            }
         }
     }
 

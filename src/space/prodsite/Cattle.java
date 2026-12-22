@@ -72,41 +72,53 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
-        Main.clearScreen();
-        System.out.println("Elevage : " + this.type); // this.type = milk / wool
-        System.out.println("1. Nourrir l'animal");
-        System.out.println("2. Récolter");
-        System.out.print("Votre choix : ");
+        String choix = "";
 
-        //enlève espaces autour (trim)
-        String choix = scanner.nextLine().trim();
-        Main.skipLines();
+        while (!choix.equals("0")) {
+            Main.clearScreen();
+            System.out.println("Elevage : " + this.type); // this.type = milk / wool
+            System.out.println("1. Nourrir l'animal");
+            System.out.println("2. Récolter");
+            System.out.println("0. Retour");
+            System.out.print("Votre choix : ");
 
-        switch (choix) {
-            // nourrir
-            case "1":
-                if (this.feedStatus) {
-                    System.out.println("L'animal a déjà été nourri.");
-                    return;
-                }
+            //enlève espaces autour (trim)
+            choix = scanner.nextLine().trim();
+            Main.skipLines();
 
-                this.startProduction(this.type);
-                System.out.println("L'animal est nourri.");
-                break;
+            switch (choix) {
+                // nourrir
+                case "1":
+                    if (this.feedStatus) {
+                        System.out.println("L'animal a déjà été nourri.");
+                        break;
+                    }
 
-            // récolte
-            case "2":
-                if (!this.collectStatus) {
-                    System.out.println("Rien à récolter pour le moment.");
-                    return;
-                }
+                    this.startProduction(this.type);
+                    System.out.println("L'animal est nourri.");
+                    break;
 
-                this.collect(farm.getStock());
-                System.out.println("Récolté : " + getQproduction() + " " + this.type);
-                break;
+                // récolte
+                case "2":
+                    if (!this.collectStatus) {
+                        System.out.println("Rien à récolter pour le moment.");
+                        break;
+                    }
 
-            default:
-                System.out.println("Choix invalide.");
+                    this.collect(farm.getStock());
+                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                    break;
+
+                case "0":
+                    System.out.println("Vous quittez l'élevage");
+                    break;
+
+                default:
+                    System.out.println("Choix invalide.");
+            }
+            if (!choix.equals("0")) {
+                Main.pause(scanner);
+            }
         }
     }
 

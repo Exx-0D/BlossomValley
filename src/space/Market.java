@@ -181,55 +181,62 @@ public class Market extends Structure {
 
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { //ambre
-        Main.clearScreen();
-        System.out.println("Le marché : ");
-        System.out.println("Votre solde : " + farm.getFarmer().getBalance());
-        System.out.println("1. Acheter un emplacement de production");
-        System.out.println("2. Vendre un produit");
-        System.out.println("0. Retour");
-        System.out.print("Votre choix : ");
+        String choix = "";
 
-        String choix = scanner.nextLine().trim();
-        Main.skipLines();
+        while (!choix.equals("0")) {
+            Main.clearScreen();
+            System.out.println("Le marché : ");
+            System.out.println("Votre solde : " + farm.getFarmer().getBalance());
+            System.out.println("1. Acheter un emplacement de production");
+            System.out.println("2. Vendre un produit");
+            System.out.println("0. Retour");
+            System.out.print("Votre choix : ");
 
-        switch (choix) {
-            case "1":
-                BuyFreeProdSite(farm, scanner);
-                break;
+            choix = scanner.nextLine().trim();
+            Main.skipLines();
 
-            case "2":
-                ArrayList<PType> produits = farm.getStock().getTypes();
-                for (int i = 0; i < produits.size(); i++) {
-                    System.out.println((i + 1) + ". " + produits.get(i));
-                }
+            switch (choix) {
+                case "1":
+                    BuyFreeProdSite(farm, scanner);
+                    break;
 
-                int num;
-                do {
-                    System.out.print("Produit à vendre (1-" + produits.size() + ") : ");
+                case "2":
+                    ArrayList<PType> produits = farm.getStock().getTypes();
+                    for (int i = 0; i < produits.size(); i++) {
+                        System.out.println((i + 1) + ". " + produits.get(i));
+                    }
+
+                    int num;
+                    do {
+                        System.out.print("Produit à vendre (1-" + produits.size() + ") : ");
+                        while (!scanner.hasNextInt()) {
+                            System.out.println("Veuillez entrer un nombre valide.");
+                            scanner.next();
+                        }
+                        num = scanner.nextInt();
+                    } while (num < 1 || num > produits.size());
+
+                    System.out.print("Quantité à vendre : ");
                     while (!scanner.hasNextInt()) {
                         System.out.println("Veuillez entrer un nombre valide.");
                         scanner.next();
                     }
-                    num = scanner.nextInt();
-                } while (num < 1 || num > produits.size());
+                    int quantite = scanner.nextInt();
+                    scanner.nextLine();
 
-                System.out.print("Quantité à vendre : ");
-                while (!scanner.hasNextInt()) {
-                    System.out.println("Veuillez entrer un nombre valide.");
-                    scanner.next();
-                }
-                int quantite = scanner.nextInt();
-                scanner.nextLine();
+                    sellProduct(farm, farm.getStock().getProduct(produits.get(num - 1)), quantite);
+                    break;
 
-                sellProduct(farm, farm.getStock().getProduct(produits.get(num - 1)), quantite);
-                break;
+                case "0":
+                    System.out.println("Vous quittez le marché");
+                    break;
 
-            case "0":
-                System.out.println("Vous quittez le marché");
-                break;
-
-            default:
-                System.out.println("Choix invalide. Veuillez réessayer.");
+                default:
+                    System.out.println("Choix invalide. Veuillez réessayer.");
+            }
+            if (!choix.equals("0")) {
+                Main.pause(scanner);
+            }
         }
     }
 
