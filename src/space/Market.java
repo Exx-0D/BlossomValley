@@ -38,7 +38,7 @@ public class Market extends Structure {
 
     public void catalogueProdSite() {
         System.out.println("=================================================================");
-        System.out.println("The available production sites for sale are :");
+        System.out.println("The available production sites for sale (" + ProdSite.getPrice() + " coins each) are :");
         System.out.println("1. Building : Mill");
         System.out.println("2. Building : Cheese factory");
         System.out.println("3. Building : Weaving factory");
@@ -140,7 +140,7 @@ public class Market extends Structure {
                 break;
         }
 
-        int price = building.getPrice(); //on récupère le prix de production et on le stocke dans la var price
+        int price = ProdSite.getPrice(); //on récupère le prix de production et on le stocke dans la var price
 
         //je vérifie s'il a suffisament d'argent
         if (!farm.getFarmer().verifBalance(price)) {
@@ -203,7 +203,8 @@ public class Market extends Structure {
                 case "2":
                     ArrayList<PType> produits = farm.getStock().getTypes();
                     for (int i = 0; i < produits.size(); i++) {
-                        System.out.println((i + 1) + ". " + produits.get(i));
+                        PType type = produits.get(i);
+                        System.out.println((i + 1) + ". " + type + " - " + farm.getStock().getProduct(type).getPrice() + " coins (you have " + farm.getStock().getQuantity(type) + ")");
                     }
 
                     int num;

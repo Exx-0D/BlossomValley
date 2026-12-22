@@ -4,6 +4,7 @@ import src.farm.Location;
 import src.product.Stock;
 import src.product.type.CaType;
 import src.space.prodsite.Cattle;
+import src.space.prodsite.ProdSite;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +31,7 @@ public class TestProdSite { // Théo
 
     @Test
     public void getPrice_Test() { // Théo
-        assertEquals(100, cattle.getPrice());
+        assertEquals(100, ProdSite.getPrice());
     }
 
     // ------------------------------------------------------------

@@ -26,7 +26,7 @@ public abstract class ProdSite extends Structure {
 
     // ==================== Getters ====================
 
-    public int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
+    public static int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
         return price;
     }
 
