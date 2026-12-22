@@ -17,21 +17,21 @@ public class Main {
 
     private static int tutoStep = 0;
     private static int tutoBalance = 0;
-    private static int day = 30;
+    private static int day = 1;
     private static int ticketPrice = 10000;
     private static Timer timer = new Timer();
 
     // ==================== Menu principal ====================
 
-    public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre
+    public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre //modif Malak
         // Affichage du menu principal
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
-        System.out.println("3. Écouter la radio");
+        System.out.println("3. Listen to the radio");
         for (int i = 0; i < farm.getStructureList().size(); i++) {
             System.out.println((i + 4) + ". Go to the following location: " + farm.getStructureList().get(i));
         }
-        System.out.println((farm.getStructureList().size() + 4) + ". Acheter ton billet");
+        System.out.println((farm.getStructureList().size() + 4) + ". Buy your ticket");
         System.out.println("0. Quit the game ");
 
         System.out.print("Your choice: ");
@@ -97,7 +97,7 @@ public class Main {
 
     public static void pause(Scanner scanner) { // Théo
         System.out.println();
-        System.out.print("Appuie sur Entrée pour continuer...");
+        System.out.print("Press Enter to continue...");
         scanner.nextLine();
     }
 
@@ -105,25 +105,25 @@ public class Main {
 
     public static void intro(Scanner scanner) { // Théo
         clearScreen();
-        System.out.println("La NASA sonne l'alerte : un astéroïde semble se diriger vers la Terre.");
+        System.out.println("Alert from NASA !!! An asteroid appears to be heading towards Earth.");
         scanner.nextLine();
-        System.out.println("L'impact est estimé dans 30 jours.");
+        System.out.println("The impact is expected in 30 days");
         scanner.nextLine();
-        System.out.println("La seule solution semble être la station HYPERION-03.");
+        System.out.println("The only solution seems to be the HYPERION-03 space station");
         scanner.nextLine();
         System.out.println("Tickets are on sale now...");
         scanner.nextLine();
         System.out.println("===========================");
-        System.out.println("Tu es un simple fermier au sein de Blossom Valley.");
+        System.out.println("You are just an ordinary farmer in Blossom Valley");
         scanner.nextLine();
-        System.out.println("Travaille dur, développe ta ferme et économise assez d'argent pour acheter ton ticket et gagner le droit de vivre.");
+        System.out.println("Work hard, develop your farm and save enough money to buy your ticket and earn the right to survive !");
         scanner.nextLine();
         System.out.println();
-        System.out.println();
+        System.out.println();//modif des prints par Malak
     }
 
     // ==================== Tutoriel ====================
-
+    //prints modifiés par Malak
     public static void tutorial(Farm farm) { // Théo
         if (tutoStep == 0) {
             return;
@@ -145,21 +145,21 @@ public class Main {
 
         switch (tutoStep) {
             case 1:
-                System.out.println("TUTO 1/4 : Va au marché et achète ton premier site de production (100 pièces).");
-                System.out.println("Conseil : évite de commencer par un bâtiment de transformation, il lui faut un ingrédient que tu n'as pas encore.");
+                System.out.println("TUTO 1/4 : Go to the market and buy your first production site (100 coins)");
+                System.out.println("Tip: start with a Cultivation site or a Cattle farm. Buildings (Mill, Cheese factory, Weaving factory) need an ingredient (wheat, milk or wool) that you don't have yet.");
                 System.out.println();
                 break;
             case 2:
-                System.out.println("TUTO 2/4 : Va sur ton site, lance la production, attends un peu, puis récolte.");
+                System.out.println("TUTO 2/4 : Go to your production site, start the production, wait a little, then harvest.");
                 System.out.println();
                 break;
             case 3:
-                System.out.println("TUTO 3/4 : Retourne au marché pour vendre tes produits.");
+                System.out.println("TUTO 3/4 : Go back to the market to sell your products.");
                 System.out.println();
                 break;
             case 4:
-                System.out.println("TUTO 4/4 : Bravo ! Tu as 30 jours pour réunir assez d'argent et acheter ton ticket pour HYPERION-03.");
-                System.out.println("Pense aussi à écouter la radio... on ne sait jamais.");
+                System.out.println("TUTO 4/4 : Well done! You have 30 days to earn enough money to buy your ticket to HYPERION-03.");
+                System.out.println("Remember to listen to the radio too... You never know :) ");
                 System.out.println();
                 startTime();
                 tutoStep = 0;
@@ -168,87 +168,95 @@ public class Main {
     }
 
     // ==================== Radio ====================
+    //prints modifiés par Malak
 
     public static boolean radio(Scanner scanner) { // Théo
-        System.out.println("Tu allumes la radio... Aucun signal particulier.");
-        System.out.print("Envoyer un message ? (vide pour éteindre) : ");
+        System.out.println("You turn on the radio... No unusual signal.");
+        System.out.print("Send a message? (leave blank to turn it off): ");
         String message = scanner.nextLine().trim();
         if (message.equals("SOS")) {
             clearScreen();
-            System.out.println("... Un signal répond. Une lumière apparaît dans le ciel.");
+            System.out.println("... A signal responds. A light appears in the sky.");
             scanner.nextLine();
-            System.out.println("Un vaisseau se pose doucement au milieu de ton champ.");
+            System.out.println("A spaceship gently lands in the middle of your field.");
             scanner.nextLine();
-            System.out.println("Une voix étrange sort de la radio : \"Nous t'avons entendu, humain. Tu es le seul à avoir pris le temps d'écouter.\"");
+            System.out.println("A strange voice comes from the radio: \"We heard you, human. You are the only one who took the time to listen.\"");
             scanner.nextLine();
             System.out.println();
-            System.out.println("Les aliens t'expliquent tout : la Terre n'a jamais été menacée. C'est la station HYPERION-03 qui court à sa perte.");
+            System.out.println("The aliens explain everything: Earth was never in danger. It is the HYPERION-03 station that is doomed.");
             scanner.nextLine();
-            System.out.println("Ceux qui ont acheté leur billet n'en reviendront pas. Ceux qui doutaient ont disparu.");
+            System.out.println("Those who bought their tickets will never return. Those who had doubts have disappeared.");
             scanner.nextLine();
-            System.out.println("Toi, tu es sauvé.");
+            System.out.println("You, however, are saved.");
             scanner.nextLine();
             System.out.println();
             if (day == 1) {
-                System.out.println("Pendant 1 jour, tu as produit, vendu, compté chaque pièce.");
+                System.out.println("For 1 day, you produced, sold, and counted every single coin.");
             } else {
-                System.out.println("Pendant " + day + " jours, tu as produit, vendu, compté chaque pièce.");
+                System.out.println("For " + day + " days, you produced, sold, and counted every single coin.");
             }
             scanner.nextLine();
-            System.out.println("Mais ce n'est pas ton argent qui t'a sauvé, c'est ton écoute.");
+            System.out.println("But it wasn't your money that saved you. It was your willingness to listen.");
             scanner.nextLine();
-            System.out.println("La production n'est pas le but de la vie.");
+            System.out.println("Production is not the purpose of life.");
             scanner.nextLine();
-            System.out.println("Regarde autour de toi, écoute les autres, et prends le temps de les entendre.");
+            System.out.println("Look around you, listen to others, and take the time to hear what they have to say");
             scanner.nextLine();
             System.out.println();
-            System.out.println("FIN");
+            System.out.println("THE END.");
             scanner.nextLine();
             return true;
         }
         if (!message.equals("")) {
-            System.out.println("Message envoyé... Aucune réponse.");
+            System.out.println("Message sent... No response.");
         }
         return false;
     }
 
     // ==================== Billet ====================
+    //prints modifiés par Malak
 
     public static boolean buyTicket(Farm farm, Scanner scanner) { // Théo
         if (!farm.getFarmer().verifBalance(ticketPrice)) {
-            System.out.println("Le billet coûte " + ticketPrice + " pièces. Il te manque " + (ticketPrice - farm.getFarmer().getBalance()) + " pièces.");
+            System.out.println("The ticket costs " + ticketPrice + " coins. You are " + (ticketPrice - farm.getFarmer().getBalance()) + " coins short.");
             return false;
         }
         farm.getFarmer().subBalance(ticketPrice);
         clearScreen();
-        System.out.println("Tu montes dans la navette, ton billet serré dans la main.");
+        System.out.println("You board the shuttle, clutching your ticket in your hand.");
         scanner.nextLine();
-        System.out.println("Direction HYPERION-03. Autour de toi, les autres passagers sourient : eux aussi ont réussi.");
+        System.out.println("Destination: HYPERION-03. The other passengers are smiling: they made it too :) ");
         scanner.nextLine();
-        System.out.println("Par le hublot, la Terre s'éloigne... intacte. Aucun astéroïde à l'horizon.");
+        System.out.println("Through the window, Earth grows smaller... intact. No asteroid in sight.");
         scanner.nextLine();
         System.out.println();
-        System.out.println("Soudain, une alarme retentit. La station se met à trembler.");
+        System.out.println("Suddenly, an alarm goes off. The station begins to shake.");
         scanner.nextLine();
-        System.out.println("Les signaux que tu n'as jamais écoutés disaient vrai : ce n'est pas la Terre qui était menacée.");
+        System.out.println("The signals you never listened to were telling the truth: it wasn't Earth that was in danger.");
         scanner.nextLine();
-        System.out.println("Dans un éclair silencieux, HYPERION-03 explose.");
+        System.out.println("In a silent flash, HYPERION-03 explodes.");
+        scanner.nextLine();
+        System.out.println("...");
+        scanner.nextLine();
+        System.out.println("...");
+        scanner.nextLine();
+        System.out.println("...");
         scanner.nextLine();
         System.out.println();
         if (day == 1) {
-            System.out.println("Pendant 1 jour, tu as produit, vendu, compté chaque pièce.");
+            System.out.println("For 1 day, you produced, sold, and counted every single coin.");
         } else {
-            System.out.println("Pendant " + day + " jours, tu as produit, vendu, compté chaque pièce.");
+            System.out.println("For " + day + " days, you produced, sold, and counted every single coin.");
         }
         scanner.nextLine();
-        System.out.println("Tu as tout donné pour ce billet, sans jamais lever les yeux de ton champ.");
+        System.out.println("You gave everything for that ticket, never once looking up from your field.");
         scanner.nextLine();
-        System.out.println("La production n'est pas le but de la vie.");
+        System.out.println("Production is not the purpose of life.");
         scanner.nextLine();
-        System.out.println("Si tu avais pris le temps d'écouter les autres, tu serais encore là.");
+        System.out.println("If you had taken the time to listen to others, you would still be here.");
         scanner.nextLine();
         System.out.println();
-        System.out.println("FIN");
+        System.out.println("THE END.");
         scanner.nextLine();
         return true;
     }
@@ -266,17 +274,17 @@ public class Main {
     }
 
     // ==================== Main ====================
-
+    //prints modif par Malak
     public static void main(String[] args) { // Théo
         Scanner scanner = new Scanner(System.in);
         intro(scanner);
         String name;
         do {
-            System.out.print("Quel est ton nom ? : ");
+            System.out.print("What is your name? : ");
             name = scanner.nextLine().trim();
         } while (name.equals(""));
-        System.out.print("Veux-tu suivre le tuto ? (o/n) : ");
-        if (scanner.nextLine().trim().equals("o")) {
+        System.out.print("Would you like to follow the tutorial? (y/n): ");
+        if (scanner.nextLine().trim().equals("y")) {
             tutoStep = 1;
         }
         skipLines();
@@ -294,31 +302,31 @@ public class Main {
         while (inGame) {
             if (day > 30) {
                 clearScreen();
-                System.out.println("Le 30e jour se lève. Le ciel est calme, aucun astéroïde à l'horizon.");
+                System.out.println("Day 30 dawns. The sky is calm, with no asteroid in sight.");
                 scanner.nextLine();
-                System.out.println("On frappe à ta porte. Deux hommes en costume sombre se tiennent devant toi.");
+                System.out.println("Someone knocks at your door. Two men in dark suits are standing outside.");
                 scanner.nextLine();
-                System.out.println("\"Vous n'avez pas acheté votre billet. Le gouvernement en a conclu que vous ne croyiez pas à l'annonce.\"");
+                System.out.println("\"You did not buy your ticket. The government has concluded that you did not believe the announcement.\"");
                 scanner.nextLine();
-                System.out.println("Tu repenses aux voisins qui ont disparu, aux messages étranges à la radio...");
+                System.out.println("You think back to the neighbours who disappeared, and the strange messages on the radio...");
                 scanner.nextLine();
-                System.out.println("La porte se referme derrière toi. Tu es porté disparu.");
-                scanner.nextLine();
-                System.out.println();
-                System.out.println("Pendant 30 jours, tu as produit, vendu, compté chaque pièce.");
-                scanner.nextLine();
-                System.out.println("Mais tu n'as jamais pris le temps d'écouter ce qui se passait autour de toi.");
-                scanner.nextLine();
-                System.out.println("La production n'est pas le but de la vie.");
-                scanner.nextLine();
-                System.out.println("Regarde autour de toi, écoute les autres : ils avaient peut-être quelque chose à te dire.");
+                System.out.println("The door closes behind you. You are reported missing.");
                 scanner.nextLine();
                 System.out.println();
-                System.out.println("FIN");
+                System.out.println("For 30 days, you produced, sold, and counted every single coin.");
+                scanner.nextLine();
+                System.out.println("But you never took the time to listen to what was happening around you...");
+                scanner.nextLine();
+                System.out.println("Production is not the purpose of life.");
+                scanner.nextLine();
+                System.out.println("Look around you, listen to others: they may have had something to tell you.");
+                scanner.nextLine();
+                System.out.println();
+                System.out.println("THE END.");
                 scanner.nextLine();
                 inGame = false;
             } else {
-                System.out.println("Jour " + day + "/30");
+                System.out.println("Day " + day + "/30");
                 tutorial(farm);
                 inGame = mainMenu(farm, scanner);
             }
@@ -326,6 +334,5 @@ public class Main {
         timer.cancel();
         scanner.close();
     }
-    //prints modifiés par Malak
 
 }

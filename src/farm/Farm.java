@@ -79,11 +79,11 @@ public class Farm {
 
     // ------------------------------------------------------------
 
-    // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre)
+    // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre) //modif prints par Malak
     public void printSummary() {
-        System.out.println("Votre nom est " + this.farmer.getName());
-        System.out.println("Votre solde est " + this.farmer.getBalance());
-        System.out.println("Votre position est " + this.farmer.getPosition());
+        System.out.println("Your name is => " + this.farmer.getName());
+        System.out.println("Your current balance is => " + this.farmer.getBalance());
+        System.out.println("Your position is => " + this.farmer.getPosition());
     }
 
     // ------------------------------------------------------------

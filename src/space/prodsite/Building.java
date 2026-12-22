@@ -70,7 +70,7 @@ public class Building extends ProdSite { // Emilie
         TimerTask task = new TimerTask() { // task a faire a la fin du timer
             @Override
             public void run() { // quoi exécuté une fois timer terminé
-                System.out.println("Le batiment a terminé sa production ! La production est prete");
+                System.out.println("The building has finished production! The products are ready.");
                 collectStatus = true;
                 timer.cancel();
             }
@@ -89,10 +89,10 @@ public class Building extends ProdSite { // Emilie
             Main.clearScreen();
             // Affiche le menu Building
             System.out.println(" --- Building --- ");
-            System.out.println("1. Lancer la production");
-            System.out.println("2. Quitter");
-            System.out.println("3. Récolter");
-            System.out.print("Votre choix : ");
+            System.out.println("1. Start the production");
+            System.out.println("2. Exit");
+            System.out.println("3. Harvest");//Récolter
+            System.out.print("Your choice : ");
             choice = scanner.nextInt();
             scanner.nextLine();
             Main.skipLines();
@@ -101,35 +101,35 @@ public class Building extends ProdSite { // Emilie
                 case 1:
                     if (!this.startStatus) {
                         if (!ReadyProd(getIngredient(), farm.getStock())) {
-                            System.out.println("Ingrédient manquant : " + getIngredient());
+                            System.out.println("Missing ingredient : " + getIngredient());
                             break;
                         }
                         farm.getStock().subStock(getIngredient(), 1);
                         this.startProduction(this.type);
-                        System.out.println("Production lancée : " + this.type);
+                        System.out.println("Production started: " + this.type);
                     } else {
-                        System.out.println("Production déjà en cours.");
+                        System.out.println("Production is already in progress.");
                     }
                     break;
                 case 2:
-                    System.out.println("Retour au menu précédent.");
+                    System.out.println("Return to the previous menu");
                     break;
                 case 3:
                     if (!this.collectStatus) {
-                        System.out.println("Rien à récolter pour le moment.");
+                        System.out.println("Nothing to harvest at the moment :( ");
                         break;
                     }
                     this.collect(farm.getStock());
-                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                    System.out.println("Harvested " + getQproduction() + " " + this.type);
                     break;
                 default:
-                    System.out.println("Choix invalide, réessayez.");
+                    System.out.println("Invalid choice, please try again.");
             }
             if (choice != 2) {
                 Main.pause(scanner);
             }
         }
-    }
+    }//print modifié par Malak
 
     // ------------------------------------------------------------
 

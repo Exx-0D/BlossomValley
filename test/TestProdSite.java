@@ -61,7 +61,7 @@ public class TestProdSite { // Théo
     public void production_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
         fastCattle.startProduction(CaType.MILK);
-        Thread.sleep(1500);
+        Thread.sleep(fastCattle.getTproduction() * 1000 + 500);
         fastCattle.collect(stock);
         assertEquals(5, stock.getQuantity(CaType.MILK));
     }
@@ -86,7 +86,7 @@ public class TestProdSite { // Théo
     public void collectTwice_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
         fastCattle.startProduction(CaType.MILK);
-        Thread.sleep(1500);
+        Thread.sleep(fastCattle.getTproduction() * 1000 + 500);
         fastCattle.collect(stock);
         fastCattle.collect(stock);
         assertEquals(5, stock.getQuantity(CaType.MILK));

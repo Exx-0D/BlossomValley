@@ -1,6 +1,7 @@
 package test;
 
 import src.farm.Location;
+import src.product.Stock;
 import src.product.type.BuType;
 import src.product.type.CaType;
 import src.product.type.CrType;
@@ -17,6 +18,8 @@ public class TestBuilding { // Emilie
     private Building mill;
     private Building cheeseFact;
     private Building weavingFact;
+    private Building fastMill;
+    private Stock stock;
 
     // ==================== Initialisation ====================
 
@@ -25,6 +28,8 @@ public class TestBuilding { // Emilie
         mill = new Building(new Location(0, 0), 10, 5, BuType.FLOUR);
         cheeseFact = new Building(new Location(1, 1), 15, 3, BuType.CHEESE);
         weavingFact = new Building(new Location(2, 2), 20, 2, BuType.FABRIC);
+        fastMill = new Building(new Location(3, 3), 1, 5, BuType.FLOUR); // production en 1 seconde pour pas attendre
+        stock = new Stock();
     }
 
     // ==================== Tests ====================
@@ -67,6 +72,76 @@ public class TestBuilding { // Emilie
     @Test
     public void getIngredientFabric_Test() { // Emilie - le métier à tisser a besoin de laine
         assertEquals(CaType.WOOL, weavingFact.getIngredient());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void readyProdAvecBle_Test() { // Séréna
+        Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);
+        Stock stock = new Stock();
+
+        // Le moulin a besoin d'au moins une unité de blé.
+        assertEquals(false, moulin.ReadyProd(CrType.WHEAT, stock));
+
+        stock.addStock(CrType.WHEAT, 1);
+
+        assertEquals(true, moulin.ReadyProd(CrType.WHEAT, stock));
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void collectFarine_Test() throws InterruptedException { // Séréna
+        Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);
+        Stock stock = new Stock();
+
+        assertEquals(0, stock.getQuantity(BuType.FLOUR));
+
+        // Le cycle dure une seconde. On attend avant la récolte.
+        moulin.startProduction(BuType.FLOUR);
+        Thread.sleep(moulin.getTproduction() * 1000 + 500);
+        moulin.collect(stock);
+
+        assertEquals(2, stock.getQuantity(BuType.FLOUR));
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void doubleLancementFarine_Test() throws InterruptedException { // Séréna
+        Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);
+        Stock stock = new Stock();
+
+        moulin.startProduction(BuType.FLOUR);
+        Thread.sleep(moulin.getTproduction() * 1000 + 500);
+
+        // Tente de relancer alors que la première production attend sa récolte.
+        moulin.startProduction(BuType.FLOUR);
+        moulin.collect(stock);
+
+        assertEquals(2, stock.getQuantity(BuType.FLOUR));
+
+        // Si un deuxième cycle avait été lancé, il serait prêt après cette attente.
+        Thread.sleep(moulin.getTproduction() * 1000 + 500);
+        moulin.collect(stock);
+
+        assertEquals(2, stock.getQuantity(BuType.FLOUR));
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void resetStatus_Test() throws InterruptedException { // Ambre (nouvelle production est possible après récolte)
+        fastMill.startProduction(BuType.FLOUR);
+        Thread.sleep(fastMill.getTproduction() * 1000 + 500);
+        fastMill.collect(stock); // collect appelle resetStatus
+        assertEquals(5, stock.getQuantity(BuType.FLOUR));
+
+        fastMill.startProduction(BuType.FLOUR); // sans resetStatus, ce 2e lancement serait ignoré
+        Thread.sleep(fastMill.getTproduction() * 1000 + 500);
+        fastMill.collect(stock);
+        assertEquals(10, stock.getQuantity(BuType.FLOUR));
     }
 
 }

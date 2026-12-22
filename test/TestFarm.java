@@ -66,4 +66,68 @@ public class TestFarm { // Théo
         assertTrue(farm.isFree(2, 4));
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void constructeurFarm_Test() { // Séréna
+        Farmer fermier = new Farmer("Séréna", 100);
+        Stock stock = new Stock();
+
+        Farm farm = new Farm(8, fermier, stock);
+
+        // Vérifie les trois valeurs données au constructeur.
+        assertEquals(8, farm.getSize());
+        assertEquals(fermier, farm.getFarmer());
+        assertEquals(stock, farm.getStock());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void setStockFarm_Test() { // Séréna
+        Farm farm = new Farm(8, new Farmer("Séréna", 100), new Stock());
+        Stock nouveauStock = new Stock();
+
+        farm.setStock(nouveauStock);
+
+        // Le getter doit renvoyer le stock de remplacement.
+        assertEquals(nouveauStock, farm.getStock());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void addSpaceContainsStructure_Test() { // Malak
+        farm.addSpace(cattle);
+        assertTrue(farm.getStructureList().contains(cattle));
+        // pour vérifier que ce qu'on ajoute est bien dedans
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void addSpaceNotEmpty_Test() { // Malak
+        farm.addSpace(cattle);
+        assertTrue(farm.getStructureList().size() != 0);
+        // pour vérifier que lorsqu'on ajoute l'arraylist est non null puisqu'il désormais contient quelque chose
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void subSpace_Test() { // Malak
+        farm.addSpace(cattle);
+        farm.subSpace(cattle);
+        assertFalse(farm.getStructureList().contains(cattle)); //ne le contient plus cattle car je viens de le retirer
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void subSpaceSize_Test() { // Malak
+        farm.addSpace(cattle);
+        farm.subSpace(cattle);
+        assertTrue(farm.getStructureList().size() == 0);
+    } //pr vérifier que la taille diminue de 1 quand on retire un élément
+
 }

@@ -98,4 +98,19 @@ public class TestStock { // Théo
         assertEquals(CrType.CORN, stock.getProduct(CrType.CORN).getType());
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void getQuantity_Test() { // Séréna
+        Stock stock = new Stock();
+
+        // Un stock neuf contient zéro unité de blé.
+        assertEquals(0, stock.getQuantity(CrType.WHEAT));
+
+        stock.addStock(CrType.WHEAT, 3);
+
+        // Le getter renvoie la quantité ajoutée.
+        assertEquals(3, stock.getQuantity(CrType.WHEAT));
+    }
+
 }
