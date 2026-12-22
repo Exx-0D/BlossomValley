@@ -29,6 +29,13 @@ public class Market extends Structure {
 
     // ==================== Méthodes ====================
 
+    @Override
+    public String getSymbol() { // Théo
+        return "M";
+    }
+
+    // ------------------------------------------------------------
+
     public void catalogueProdSite() {
         System.out.println("=================================================================");
         System.out.println("The available production sites for sale are :");

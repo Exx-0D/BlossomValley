@@ -32,7 +32,15 @@ public abstract class Structure {
         return this.getClass().getSimpleName() + " " + this.position;
     }
 
+    // ------------------------------------------------------------
+
+    public boolean isReady() { // Théo
+        return false;
+    }
+
     // ==================== Méthodes abstraites ====================
+
+    public abstract String getSymbol(); // Théo
 
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
 

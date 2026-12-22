@@ -100,21 +100,34 @@ public class Farm {
     // ------------------------------------------------------------
 
     public void printGrid() { //fait par Iterai
-        int ligne = 1;
-        int colonne = 1;
+        System.out.print("   ");
+        for (int colonne = 0; colonne < this.size; colonne++) {
+            System.out.print(" " + colonne + "  ");
+        }
+        System.out.println(); // pour passer a la ligne suivante
 
-        for (ligne = 1; ligne < this.size; ligne++) { // boucle pour les lignes
-            ligne++;
-            System.out.println("\n"); // pour passer a la ligne suivante
-            System.out.println("|"); // pour facilité la lisibilité de la grille
-            for (colonne = 1; colonne < this.size; colonne++) { // permet de repérer les colonnes
-                if (isFree(ligne, colonne)) { // si la case de la grille est libre, on affiche un B pour "Building" sinon on affiche un espace vide
-                    System.out.println("B|");
+        for (int ligne = 0; ligne < this.size; ligne++) { // boucle pour les lignes
+            System.out.print(" " + ligne + " ");
+            for (int colonne = 0; colonne < this.size; colonne++) { // permet de repérer les colonnes
+                String symbol = ". ";
+                for (Structure space : structureList) {
+                    if (space.getPosition().getXPos() == colonne && space.getPosition().getYPos() == ligne) {
+                        if (space.isReady()) {
+                            symbol = space.getSymbol() + "*";
+                        } else {
+                            symbol = space.getSymbol() + " ";
+                        }
+                    }
+                }
+                if (this.farmer.getPosition().getXPos() == colonne && this.farmer.getPosition().getYPos() == ligne) {
+                    System.out.print("[" + symbol + "]");
                 } else {
-                    System.out.println(" |");
+                    System.out.print(" " + symbol + " ");
                 }
             }
+            System.out.println(); // pour passer a la ligne suivante
         }
+        System.out.println("M = Market, B = Building, A = Cattle, C = Cultivation, * = ready to harvest, [ ] = you");
     }
 
 }

@@ -39,6 +39,13 @@ public class Building extends ProdSite { // Emilie
     // ------------------------------------------------------------
 
     @Override
+    public String getSymbol() { // Théo
+        return "B";
+    }
+
+    // ------------------------------------------------------------
+
+    @Override
     public void resetStatus() { //reset du status (Ambre)
         this.startStatus = false;
     }

@@ -32,6 +32,7 @@ public class Main {
             System.out.println((i + 4) + ". Go to the following location: " + farm.getStructureList().get(i));
         }
         System.out.println((farm.getStructureList().size() + 4) + ". Buy your ticket");
+        System.out.println((farm.getStructureList().size() + 5) + ". Help");
         System.out.println("0. Quit the game ");
 
         System.out.print("Your choice: ");
@@ -48,12 +49,14 @@ public class Main {
         if (choice == 0) {
             System.out.print("Goodbye!");
             return false;
-        } else if (choice < 0 || choice > farm.getStructureList().size() + 4) {
+        } else if (choice < 0 || choice > farm.getStructureList().size() + 5) {
             System.out.println("Invalid choice. Please try again !! ");
         } else if (choice <= 3) {
             switch (choice) {
                 case 1:
                     farm.printSummary();
+                    System.out.println();
+                    farm.printGrid();
                     break;
                 case 2:
                     farm.getStock().visuStock();
@@ -68,7 +71,10 @@ public class Main {
             if (buyTicket(farm, scanner)) {
                 return false;
             }
+        } else if (choice == farm.getStructureList().size() + 5) {
+            help();
         } else {
+            farm.getFarmer().move(farm.getStructureList().get(choice - 4).getPosition()); // Déplacement du fermier sur la structure choisie
             farm.getStructureList().get(choice - 4).menuProdsite(farm, scanner); // Interaction avec la structure choisie
         }
 
@@ -165,6 +171,21 @@ public class Main {
                 tutoStep = 0;
                 break;
         }
+    }
+
+    // ==================== Aide ====================
+
+    public static void help() { // Théo
+        System.out.println("--- Help ---");
+        System.out.println("Goal: earn " + ticketPrice + " coins and buy your ticket before the end of day 30.");
+        System.out.println();
+        System.out.println("1. Go to the market and buy a production site.");
+        System.out.println("2. Go to your production site, start the production, wait a little, then harvest.");
+        System.out.println("3. Go back to the market to sell your products.");
+        System.out.println("4. When you have enough money, choose \"Buy your ticket\" in the main menu.");
+        System.out.println();
+        System.out.println("Buildings (Mill, Cheese factory, Weaving factory) need an ingredient (wheat, milk or wool).");
+        System.out.println("Option 1 shows your money and your farm, option 2 shows your products.");
     }
 
     // ==================== Radio ====================

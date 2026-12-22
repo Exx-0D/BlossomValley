@@ -37,6 +37,13 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
     // ------------------------------------------------------------
 
     @Override
+    public String getSymbol() { // Théo
+        return "A";
+    }
+
+    // ------------------------------------------------------------
+
+    @Override
     public void startProduction(PType p_type) { //(ambre)
         if (feedStatus == false) {
             feedStatus = true;

@@ -66,6 +66,13 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    @Override
+    public boolean isReady() { // Théo
+        return this.collectStatus;
+    }
+
+    // ------------------------------------------------------------
+
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
 
 }
