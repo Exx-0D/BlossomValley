@@ -2,14 +2,8 @@ package src.farm;
 
 import java.util.ArrayList;
 
-import java.util.Scanner;
-
 import src.product.Stock;
 import src.space.Structure;
-import src.farm.Location;
-import java.util.Scanner;
-import java.util.HashSet;
-import java.util.Set;
 
 /**
  * Représente la ferme, son fermier, son stock et ses structures.

@@ -7,7 +7,6 @@ import src.space.prodsite.ProdSite;
 import java.util.Timer;
 import java.util.TimerTask;
 import java.util.Scanner;
-import src.product.type.PType;
 
 import src.farm.Location;
 import src.farm.Farm;

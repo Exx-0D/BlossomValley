@@ -204,7 +204,7 @@ public class Main {
      * @author Théo
      */
     public static void clearScreen() { // Théo
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 100; i++) {
             System.out.println();
         }
     }
