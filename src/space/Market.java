@@ -46,6 +46,7 @@ public class Market extends Structure {
         System.out.println("5. Cattle : Cow farming");
         System.out.println("6. Cattle : Chicken farming");
         System.out.println("7. Cattle : Sheep farming ");
+        System.out.println("0. Cancel");
         System.out.println("=================================================================");
     } //modifié par Malak
 
@@ -59,7 +60,7 @@ public class Market extends Structure {
         int choice; //variable qui contiendra le numéro choisi par le joueur
 
         do { // do parce qu'qu'on veut obligatoirement demander un choix au joueur au moins une fois
-            System.out.print("Choose a production site (1-7): ");
+            System.out.print("Choose a production site (0-7): ");
 
             //boucle permettant de vérifier que la saisie du joueur est bien un entier
             while (!scanner.hasNextInt()) {
@@ -69,27 +70,41 @@ public class Market extends Structure {
             }
 
             choice = scanner.nextInt(); //récupère le nombre choisi et le stocker dans la variable choice
-            if (choice < 1 || choice > 7) {
+            if (choice < 0 || choice > 7) {
                 System.out.println("Invalid choice please try again !!");
             }
-        } while (choice < 1 || choice > 7);
+        } while (choice < 0 || choice > 7);
         //tant que le choix est invalide, je redemande au joueur de saisir un choix
         // si le choix est valide, on sort de la boucle et on continue le programme
 
+        if (choice == 0) {
+            scanner.nextLine();
+            System.out.println("Purchase cancelled.");
+            return;
+        }
+
+        farm.printGrid();
+        System.out.println();
+
         //Demande des coordonnées du batîment choisi
-        System.out.print("Enter the X position :");
+        System.out.print("Enter the X position (column, -1 to cancel) : ");
         while (!scanner.hasNextInt()) {
             System.out.println("Please enter a number.");
             scanner.next();
-            System.out.print("Enter the X position :");
+            System.out.print("Enter the X position (column, -1 to cancel) : ");
         }
         int x = scanner.nextInt();
+        if (x == -1) {
+            scanner.nextLine();
+            System.out.println("Purchase cancelled.");
+            return;
+        }
 
-        System.out.print("Enter the Y position : ");
+        System.out.print("Enter the Y position (row) : ");
         while (!scanner.hasNextInt()) {
             System.out.println("Please enter a number.");
             scanner.next();
-            System.out.print("Enter the Y position : ");
+            System.out.print("Enter the Y position (row) : ");
         }
         int y = scanner.nextInt();
         scanner.nextLine();
@@ -206,24 +221,36 @@ public class Market extends Structure {
                         PType type = produits.get(i);
                         System.out.println((i + 1) + ". " + type + " - " + farm.getStock().getProduct(type).getPrice() + " coins (you have " + farm.getStock().getQuantity(type) + ")");
                     }
+                    System.out.println("0. Cancel");
 
                     int num;
                     do {
-                        System.out.print("Product to sell (1-" + produits.size() + ") : ");
+                        System.out.print("Product to sell (0-" + produits.size() + ") : ");
                         while (!scanner.hasNextInt()) {
                             System.out.println("Please enter a valid number.");
                             scanner.next();
                         }
                         num = scanner.nextInt();
-                    } while (num < 1 || num > produits.size());
+                    } while (num < 0 || num > produits.size());
 
-                    System.out.print("Quantity to sell : ");
+                    if (num == 0) {
+                        scanner.nextLine();
+                        System.out.println("Sale cancelled.");
+                        break;
+                    }
+
+                    System.out.print("Quantity to sell (0 to cancel) : ");
                     while (!scanner.hasNextInt()) {
                         System.out.println("Please enter a valid number.");
                         scanner.next();
                     }
                     int quantite = scanner.nextInt();
                     scanner.nextLine();
+
+                    if (quantite == 0) {
+                        System.out.println("Sale cancelled.");
+                        break;
+                    }
 
                     sellProduct(farm, farm.getStock().getProduct(produits.get(num - 1)), quantite);
                     break;

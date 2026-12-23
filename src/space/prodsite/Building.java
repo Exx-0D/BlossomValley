@@ -45,6 +45,18 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    public String getStatus() { // Théo
+        if (this.collectStatus) {
+            return "READY! You can harvest";
+        }
+        if (this.startStatus) {
+            return "production in progress";
+        }
+        return "not started, needs 1 " + this.getIngredient();
+    }
+
+    // ------------------------------------------------------------
+
     @Override
     public void resetStatus() { //reset du status (Ambre)
         this.startStatus = false;
@@ -96,6 +108,7 @@ public class Building extends ProdSite { // Emilie
             Main.clearScreen();
             // Affiche le menu Building
             System.out.println(" --- Building --- ");
+            System.out.println("Status : " + this.getStatus());
             System.out.println("1. Start the production");
             System.out.println("2. Harvest");//Récolter
             System.out.println("0. Exit");

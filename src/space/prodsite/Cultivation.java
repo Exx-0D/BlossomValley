@@ -51,6 +51,21 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    public String getStatus() { // Théo
+        if (!this.plantStatus) {
+            return "not planted";
+        }
+        if (this.collectStatus) {
+            return this.type + " READY! You can harvest";
+        }
+        if (this.waterStatus) {
+            return this.type + " production in progress";
+        }
+        return this.type + " planted, production not started";
+    }
+
+    // ------------------------------------------------------------
+
     @Override // fait par Malak - override car je redéfinis une méthode de la classe mère
     public void resetStatus() {
         this.plantStatus = false;
@@ -113,6 +128,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
         while (!choix.equals("0")) {
             Main.clearScreen();
             System.out.println("--- Cultivation ---");
+            System.out.println("Status : " + this.getStatus());
             System.out.println("1. Plant");
             System.out.println("2. Start production");
             System.out.println("3. Harvest");

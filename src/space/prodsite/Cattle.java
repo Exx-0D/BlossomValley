@@ -43,6 +43,18 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    public String getStatus() { // Théo
+        if (this.collectStatus) {
+            return "READY! You can harvest";
+        }
+        if (this.feedStatus) {
+            return "production in progress";
+        }
+        return "not fed";
+    }
+
+    // ------------------------------------------------------------
+
     @Override
     public void startProduction(PType p_type) { //(ambre)
         if (feedStatus == false) {
@@ -77,6 +89,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
         while (!choix.equals("0")) {
             Main.clearScreen();
             System.out.println("Animal farming: " + this.type); // this.type = milk / wool
+            System.out.println("Status : " + this.getStatus());
             System.out.println("1. Feed the animal");
             System.out.println("2. Harvest");//re2colter
             System.out.println("0. Exit");
