@@ -74,6 +74,15 @@ public class Market extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet au joueur d'acheter un des 7 sites de production du catalogue, en choisissant son type et ses coordonnées sur la ferme.
+     * Vérifie que la position est dans les limites de la ferme, qu'elle est libre et que le fermier a assez d'argent.
+     * Le site est alors ajouté à la ferme et le solde est mis à jour. Le joueur peut annuler avec 0 (type) ou -1 (position X).
+     *
+     * @author Malak
+     * @param farm la ferme dans laquelle le site de production sera installé
+     * @param scanner permet de récupérer les choix et les coordonnées saisis par le joueur
+     */
     public void buyFreeProdSite(Farm farm, Scanner scanner) { //Fait par Malak
         //À revoir pr Farm en paramètre/ on peut la mettre en attribut de la classe comme on a qu'une seule ferme non ?
 

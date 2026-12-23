@@ -42,6 +42,11 @@ public class Location { //iterai
 
     // ==================== Méthodes ====================
 
+    /**
+     * Affichage des coordonnées de la position actuelle.
+     *
+     * @author Malak
+     */
     public void showLocation() {
         System.out.println("Location: (" + this.xPos + ", " + this.yPos + ")");
     } //Malak

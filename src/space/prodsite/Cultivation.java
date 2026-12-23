@@ -85,6 +85,11 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Réinitialise l'état de la culture après la récolte : remet l'arrosage (l'attribut waterStatus) et la plantation (l'attribut plantStatus) à false.
+     *
+     * @author Malak
+     */
     @Override // fait par Malak - override car je redéfinis une méthode de la classe mère
     public void resetStatus() {
         this.plantStatus = false;

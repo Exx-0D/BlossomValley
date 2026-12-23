@@ -1,6 +1,14 @@
 package src.farm;
 
 // fait par Malak
+/**
+ * La classe Farmer représente le fermier : son nom, son solde et sa localisation dans la ferme, ainsi que les méthodes qui lui sont propres.
+ *
+ * @author Malak
+ * @author Théo
+ * @author Ite
+ * @author Ambre
+ */
 public class Farmer {
 
     // ==================== Attributs ====================
@@ -12,6 +20,13 @@ public class Farmer {
     // ==================== Constructeur ====================
 
     // constructeur de farmer
+    /**
+     * Permet d'instancier la classe Farmer en attribuant un nom, un solde et une position par défaut de (0, 0).
+     *
+     * @author Malak
+     * @param p_name le nom du fermier
+     * @param p_balance son solde
+     */
     public Farmer(String p_name, int p_balance) {
         this.name = p_name;
         this.balance = p_balance;
@@ -21,6 +36,12 @@ public class Farmer {
     // ==================== Getters ====================
 
     // Getter qui retourne le nom
+    /**
+     * Renvoie le nom du fermier.
+     *
+     * @author Malak
+     * @return le nom du fermier
+     */
     public String getName() {
         return (this.name);
     }
@@ -28,6 +49,12 @@ public class Farmer {
     // ------------------------------------------------------------
 
     // Getter qui retourne balance
+    /**
+     * Renvoie le solde du fermier.
+     *
+     * @author Malak
+     * @return le solde du fermier
+     */
     public int getBalance() {
         return (this.balance);
     }
@@ -47,12 +74,24 @@ public class Farmer {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Permet l'ajout au solde du fermier.
+     *
+     * @author Malak
+     * @param amount un entier à ajouter au solde
+     */
     public void addBalance(int amount) {
         this.balance += amount;
     }
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet de retirer du solde du fermier.
+     *
+     * @author Malak
+     * @param amount un entier à retirer du solde
+     */
     public void subBalance(int amount) {
         this.balance -= amount;
     }

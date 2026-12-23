@@ -46,6 +46,12 @@ public class TestCultivation { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la parcelle est de nouveau vide après la récolte et qu'on peut y replanter.
+     *
+     * @author Malak
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void resetStatus_Test() throws InterruptedException { // Malak
         assertNotNull(cultivation);

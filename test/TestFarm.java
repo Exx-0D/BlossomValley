@@ -143,6 +143,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la méthode addSpace ajoute correctement la structure à l'ArrayList structureList (elle est présente dans la liste).
+     *
+     * @author Malak
+     */
     @Test
     public void addSpaceContainsStructure_Test() { // Malak
         farm.addSpace(cattle);
@@ -152,6 +157,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que structureList n'est plus vide après l'ajout d'une structure avec addSpace.
+     *
+     * @author Malak
+     */
     @Test
     public void addSpaceNotEmpty_Test() { // Malak
         farm.addSpace(cattle);
@@ -161,6 +171,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la méthode subSpace supprime correctement une structure de l'ArrayList.
+     *
+     * @author Malak
+     */
     @Test
     public void subSpace_Test() { // Malak
         farm.addSpace(cattle);
@@ -170,6 +185,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la taille de l'ArrayList revient à 0 quand on ajoute puis on retire une structure.
+     *
+     * @author Malak
+     */
     @Test
     public void subSpaceSize_Test() { // Malak
         farm.addSpace(cattle);

@@ -114,12 +114,24 @@ public class Farm {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Permet d'ajouter une structure, qui occupe une localisation, dans structureList (l'ArrayList) de la ferme.
+     *
+     * @author Malak
+     * @param p_space la structure à ajouter
+     */
     public void addSpace(Structure p_space) {
         this.structureList.add(p_space);
     } // fait par Malak pour ajouter une space dans l'arraylist
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet de supprimer une structure, qui occupe une localisation précise dans la ferme, de l'ArrayList structureList.
+     *
+     * @author Malak
+     * @param p_space la structure à supprimer
+     */
     public void subSpace(Structure p_space) {
         this.structureList.remove(p_space);
     } // fait par Malak pour supprimer une space dans l'arraylist

@@ -9,6 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+/**
+ * Teste la classe Farmer.
+ *
+ * @author Malak
+ * @author Théo
+ * @author Ite
+ */
 public class TestFarmer { //Malak
 
     // ==================== Attributs ====================
@@ -17,6 +24,11 @@ public class TestFarmer { //Malak
 
     // ==================== Initialisation ====================
 
+    /**
+     * Crée une nouvelle instance de Farmer avant chaque test, avec le nom « Michel » et un solde initial de 1000.
+     *
+     * @author Malak
+     */
     @BeforeEach //Malak
     void init() {
         farmer = new Farmer("Michel", 1000);
@@ -24,6 +36,11 @@ public class TestFarmer { //Malak
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie que la méthode getBalance retourne correctement le solde du fermier (1000, choisi pour les tests).
+     *
+     * @author Malak
+     */
     @Test //Malak
     public void getBalance_Test() {
         assertEquals(1000, farmer.getBalance());
@@ -31,6 +48,11 @@ public class TestFarmer { //Malak
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la méthode addBalance ajoute correctement 100 au solde initial du fermier (1000), pour obtenir 1100.
+     *
+     * @author Malak
+     */
     @Test //Malak
     public void addBalance_Test() {
         farmer.addBalance(100);
@@ -39,6 +61,11 @@ public class TestFarmer { //Malak
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la méthode subBalance retire correctement 100 du solde initial du fermier (1000), pour obtenir 900.
+     *
+     * @author Malak
+     */
     @Test //Malak
     public void subBalance_Test() {
         farmer.subBalance(100);
