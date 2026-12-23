@@ -113,4 +113,25 @@ public class TestCultivation { // Emilie
         assertEquals(CrType.CORN, parcelle.getType());
     }
 
+    // ------------------------------------------------------------
+
+    /**
+     * Vérifie le statut de la culture : pas plantée, plantée, en cours, puis prête.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
+    @Test
+    public void getStatus_Test() throws InterruptedException { // Théo
+        assertEquals("not planted", cultivation.getStatus());
+        Scanner scanner = new Scanner("3\n");
+        cultivation.plant(scanner);
+        scanner.close();
+        assertEquals("WHEAT planted, production not started", cultivation.getStatus());
+        cultivation.startProduction(CrType.WHEAT);
+        assertEquals("WHEAT production in progress", cultivation.getStatus());
+        Thread.sleep(cultivation.getTproduction() * 1000 + 500);
+        assertEquals("WHEAT READY! You can harvest", cultivation.getStatus());
+    }
+
 }

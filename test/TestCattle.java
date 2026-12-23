@@ -104,4 +104,21 @@ public class TestCattle { // Ambre
         assertEquals(10, stock.getQuantity(CaType.MILK));
     }
 
+    // ------------------------------------------------------------
+
+    /**
+     * Vérifie le statut de l'élevage : pas nourri, en cours, puis prêt.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
+    @Test
+    public void getStatus_Test() throws InterruptedException { // Théo
+        assertEquals("not fed", fastCow.getStatus());
+        fastCow.startProduction(CaType.MILK);
+        assertEquals("production in progress", fastCow.getStatus());
+        Thread.sleep(fastCow.getTproduction() * 1000 + 500);
+        assertEquals("READY! You can harvest", fastCow.getStatus());
+    }
+
 }

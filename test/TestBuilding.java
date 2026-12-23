@@ -161,4 +161,21 @@ public class TestBuilding { // Emilie
         assertEquals(10, stock.getQuantity(BuType.FLOUR));
     }
 
+    // ------------------------------------------------------------
+
+    /**
+     * Vérifie le statut du bâtiment : pas lancé, en cours, puis prêt.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
+    @Test
+    public void getStatus_Test() throws InterruptedException { // Théo
+        assertEquals("not started, needs 1 WHEAT", fastMill.getStatus());
+        fastMill.startProduction(BuType.FLOUR);
+        assertEquals("production in progress", fastMill.getStatus());
+        Thread.sleep(fastMill.getTproduction() * 1000 + 500);
+        assertEquals("READY! You can harvest", fastMill.getStatus());
+    }
+
 }

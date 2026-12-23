@@ -145,4 +145,33 @@ public class TestProdSite { // Théo
         assertEquals(5, stock.getQuantity(CaType.MILK));
     }
 
+    // ------------------------------------------------------------
+
+    /**
+     * Vérifie que le site est prêt seulement quand la production est finie.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
+    @Test
+    public void isReady_Test() throws InterruptedException { // Théo
+        Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
+        assertEquals(false, fastCattle.isReady());
+        fastCattle.startProduction(CaType.MILK);
+        Thread.sleep(fastCattle.getTproduction() * 1000 + 500);
+        assertEquals(true, fastCattle.isReady());
+    }
+
+    // ------------------------------------------------------------
+
+    /**
+     * Vérifie le texte du site : nom, type et position.
+     *
+     * @author Théo
+     */
+    @Test
+    public void toString_Test() { // Théo
+        assertEquals("Cattle : MILK (0, 0)", cattle.toString());
+    }
+
 }
