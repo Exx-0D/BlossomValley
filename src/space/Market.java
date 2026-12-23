@@ -52,7 +52,7 @@ public class Market extends Structure {
 
     // ------------------------------------------------------------
 
-    public void BuyFreeProdSite(Farm farm, Scanner scanner) { //Fait par Malak
+    public void buyFreeProdSite(Farm farm, Scanner scanner) { //Fait par Malak
         //À revoir pr Farm en paramètre/ on peut la mettre en attribut de la classe comme on a qu'une seule ferme non ?
 
         catalogueProdSite(); //Affichage du catalogue
@@ -212,7 +212,7 @@ public class Market extends Structure {
 
             switch (choix) {
                 case "1":
-                    BuyFreeProdSite(farm, scanner);
+                    buyFreeProdSite(farm, scanner);
                     break;
 
                 case "2":

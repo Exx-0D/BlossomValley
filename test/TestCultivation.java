@@ -72,4 +72,20 @@ public class TestCultivation { // Emilie
         assertFalse(cultivation.isReady());
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void planterChoixInvalide_Test() { // Séréna
+        Cultivation parcelle = new Cultivation(new Location(1, 1), 1, 2);
+
+        // Le choix 9 ne correspond à aucune culture du menu.
+        Scanner scanner = new Scanner("9\n");
+        parcelle.plant(scanner);
+        scanner.close();
+
+        // La parcelle est neuve et doit rester sans culture.
+        assertEquals(null, parcelle.getType());
+        assertEquals("Cultivation : not planted (1, 1)", parcelle.toString());
+    }
+
 }

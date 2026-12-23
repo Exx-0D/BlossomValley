@@ -119,7 +119,7 @@ public class Building extends ProdSite { // Emilie
             switch (choice) {
                 case "1":
                     if (!this.startStatus) {
-                        if (!ReadyProd(getIngredient(), farm.getStock())) {
+                        if (!readyProd(getIngredient(), farm.getStock())) {
                             System.out.println("Missing ingredient : " + getIngredient());
                             break;
                         }
@@ -152,7 +152,7 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
-    public boolean ReadyProd(PType ingredient, Stock stock) { // Faite par Séréna
+    public boolean readyProd(PType ingredient, Stock stock) { // Faite par Séréna
         return stock.getQuantity(ingredient) >= 1;
     }
 

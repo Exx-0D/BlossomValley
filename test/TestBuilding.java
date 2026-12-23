@@ -82,11 +82,11 @@ public class TestBuilding { // Emilie
         Stock stock = new Stock();
 
         // Le moulin a besoin d'au moins une unité de blé.
-        assertEquals(false, moulin.ReadyProd(CrType.WHEAT, stock));
+        assertEquals(false, moulin.readyProd(CrType.WHEAT, stock));
 
         stock.addStock(CrType.WHEAT, 1);
 
-        assertEquals(true, moulin.ReadyProd(CrType.WHEAT, stock));
+        assertEquals(true, moulin.readyProd(CrType.WHEAT, stock));
     }
 
     // ------------------------------------------------------------
