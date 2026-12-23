@@ -7,6 +7,14 @@ import src.product.Stock;
 import src.farm.Farm;
 import java.util.Scanner;
 
+/**
+ * Représente un site de production. Classe mère de Building, Cattle et Cultivation.
+ *
+ * @author Théo
+ * @author Ite
+ * @author Séréna
+ * @author Emilie
+ */
 public abstract class ProdSite extends Structure {
 
     // ==================== Attributs ====================
@@ -18,6 +26,14 @@ public abstract class ProdSite extends Structure {
 
     // ==================== Constructeur ====================
 
+    /**
+     * Crée un site de production.
+     *
+     * @author Théo
+     * @param p_position la position du site dans la ferme
+     * @param p_tproduction le temps de production en secondes
+     * @param p_qproduction la quantité produite à chaque récolte
+     */
     public ProdSite(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe ProdSite - Réalisé par: Théo
         super(p_position); // Appelle le constructeur de la classe mère Structure
         this.tproduction = p_tproduction;
@@ -26,18 +42,36 @@ public abstract class ProdSite extends Structure {
 
     // ==================== Getters ====================
 
+    /**
+     * Donne le prix d'achat d'un site de production, le même pour tous.
+     *
+     * @author Théo
+     * @return le prix en pièces
+     */
     public static int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
         return price;
     }
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le temps de production du site.
+     *
+     * @author Théo
+     * @return le temps en secondes
+     */
     public int getTproduction() { // Récupère le temps de production du bâtiment de production - Réalisé par: Théo
         return this.tproduction;
     }
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la quantité produite à chaque récolte.
+     *
+     * @author Théo
+     * @return la quantité produite
+     */
     public int getQproduction() { // Récupère la quantité de production du bâtiment de production - Réalisé par: Théo
         return this.qproduction;
     }
@@ -52,10 +86,22 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le type de produit fabriqué par le site.
+     *
+     * @author Théo
+     * @return le type de produit
+     */
     public abstract PType getType(); // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Récolte la production si elle est prête : l'ajoute au stock et réinitialise le site.
+     *
+     * @author Théo
+     * @param dico le stock qui reçoit la production
+     */
     public void collect(Stock dico) { // Théo
         if (this.collectStatus) {
             this.collectStatus = false;
@@ -66,6 +112,12 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Indique si la production est prête à être récoltée.
+     *
+     * @author Théo
+     * @return true si la production est prête, false sinon
+     */
     @Override
     public boolean isReady() { // Théo
         return this.collectStatus;
@@ -73,6 +125,12 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le nom du site, son type de produit et sa position.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     @Override
     public String toString() { // Théo
         return this.getClass().getSimpleName() + " : " + this.getType() + " " + this.getPosition();
@@ -80,6 +138,11 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le menu du site de production.
+     *
+     * @author Théo
+     */
     public abstract void printMenu(); // Théo
 
     // ------------------------------------------------------------

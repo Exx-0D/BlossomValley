@@ -36,6 +36,12 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la lettre de l'élevage sur la grille.
+     *
+     * @author Théo
+     * @return "A"
+     */
     @Override
     public String getSymbol() { // Théo
         return "A";
@@ -43,6 +49,12 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne l'état de la production de l'élevage.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     public String getStatus() { // Théo
         if (this.collectStatus) {
             return "READY! You can harvest";
@@ -82,6 +94,11 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le menu de l'élevage avec l'état de sa production.
+     *
+     * @author Théo
+     */
     @Override
     public void printMenu() { // Théo
         System.out.println("--- Cattle: " + this.type + " ---"); // this.type = milk / wool

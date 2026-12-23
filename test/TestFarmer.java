@@ -47,6 +47,11 @@ public class TestFarmer {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le fermier commence en (0, 0).
+     *
+     * @author Théo
+     */
     @Test
     public void getPosition_Test() { // Théo
         assertEquals(0, farmer.getPosition().getXPos());
@@ -55,6 +60,11 @@ public class TestFarmer {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le fermier change de position.
+     *
+     * @author Théo
+     */
     @Test
     public void move_Test() { // Théo
         farmer.move(new Location(3, 4));
@@ -64,6 +74,11 @@ public class TestFarmer {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que seule la dernière position compte après deux déplacements.
+     *
+     * @author Théo
+     */
     @Test
     public void moveTwice_Test() { // Théo
         farmer.move(new Location(3, 4));

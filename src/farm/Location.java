@@ -48,6 +48,12 @@ public class Location { //iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la position sous forme de texte, par exemple "(2, 3)".
+     *
+     * @author Théo
+     * @return le texte "(x, y)"
+     */
     @Override
     public String toString() { // Théo
         return "(" + this.xPos + ", " + this.yPos + ")";

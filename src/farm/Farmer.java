@@ -35,6 +35,12 @@ public class Farmer {
     // ------------------------------------------------------------
 
     // Getter qui retourne position - Théo
+    /**
+     * Donne la position du fermier dans la ferme.
+     *
+     * @author Théo
+     * @return la position du fermier
+     */
     public Location getPosition() {
         return (this.position);
     }

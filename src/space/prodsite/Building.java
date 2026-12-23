@@ -38,6 +38,12 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la lettre du bâtiment sur la grille.
+     *
+     * @author Théo
+     * @return "B"
+     */
     @Override
     public String getSymbol() { // Théo
         return "B";
@@ -45,6 +51,12 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne l'état de la production du bâtiment.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     public String getStatus() { // Théo
         if (this.collectStatus) {
             return "READY! You can harvest";
@@ -64,6 +76,12 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne l'ingrédient nécessaire à la production, selon le type du bâtiment.
+     *
+     * @author Théo
+     * @return le type de l'ingrédient
+     */
     public PType getIngredient() { // Théo
         switch (this.type) {
             case FLOUR:
@@ -105,6 +123,11 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le menu du bâtiment avec l'état de sa production.
+     *
+     * @author Théo
+     */
     @Override
     public void printMenu() { // Théo
         // Affiche le menu Building

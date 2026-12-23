@@ -46,6 +46,12 @@ public abstract class Structure {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Donne le nom de la structure et sa position.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     @Override
     public String toString() { // Théo
         return this.getClass().getSimpleName() + " " + this.position;
@@ -53,12 +59,24 @@ public abstract class Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Indique si une récolte est prête. Toujours false par défaut, redéfinie dans ProdSite.
+     *
+     * @author Théo
+     * @return true si une récolte est prête, false sinon
+     */
     public boolean isReady() { // Théo
         return false;
     }
 
     // ==================== Méthodes abstraites ====================
 
+    /**
+     * Donne la lettre qui représente la structure sur la grille.
+     *
+     * @author Théo
+     * @return la lettre de la structure
+     */
     public abstract String getSymbol(); // Théo
 
     /**

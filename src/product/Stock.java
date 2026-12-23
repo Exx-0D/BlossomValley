@@ -9,6 +9,12 @@ import src.product.type.BuType;
 import src.product.type.CaType;
 import src.product.type.CrType;
 
+/**
+ * Représente le stock de la ferme : un produit, avec sa quantité et son prix, pour chaque type.
+ *
+ * @author Théo
+ * @author Séréna
+ */
 public class Stock {
 
     // ==================== Attributs ====================
@@ -17,6 +23,11 @@ public class Stock {
 
     // ==================== Constructeur ====================
 
+    /**
+     * Crée un stock avec tous les types de produits, en quantité 0.
+     *
+     * @author Théo
+     */
     public Stock() { // Constructeur de la classe Stock - Réalisé par: Théo
         for (PType type : BuType.values()) { // Pour chaque BuType
             dico.put(type, new Product(20, 0, type)); // Ajoute un élément <type, Product> dans le dictionnaire
@@ -31,6 +42,13 @@ public class Stock {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Ajoute une quantité d'un produit au stock.
+     *
+     * @author Théo
+     * @param type le type du produit
+     * @param quantity la quantité à ajouter
+     */
     public void addStock(PType type, int quantity) { // Ajoute quantity à l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
         if (product != null) { // Vérifie si le Product existe
@@ -40,6 +58,13 @@ public class Stock {
 
     // ------------------------------------------------------------
 
+    /**
+     * Retire une quantité d'un produit du stock. Ne fait rien si le stock est insuffisant.
+     *
+     * @author Théo
+     * @param type le type du produit
+     * @param quantity la quantité à retirer
+     */
     public void subStock(PType type, int quantity) { // Soustrait quantity de l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
         if (product != null && product.getQuantity() >= quantity) { // Vérifie si le Product existe
@@ -49,6 +74,11 @@ public class Stock {
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le type, la quantité et le prix de chaque produit du stock.
+     *
+     * @author Théo
+     */
     public void visuStock() { // Affiche les informations sur l'ensemble des stocks - Réalisé par: Théo
         for (Map.Entry<PType, Product> entry : dico.entrySet()) { // Pour chaque pair clé-valeur du dictionnaire
             PType type = entry.getKey(); // Récupère la clé (type)
@@ -78,12 +108,25 @@ public class Stock {
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la liste des types de produits du stock.
+     *
+     * @author Théo
+     * @return la liste des types
+     */
     public ArrayList<PType> getTypes() { // Théo
         return new ArrayList<>(dico.keySet());
     }
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le produit qui correspond à un type.
+     *
+     * @author Théo
+     * @param type le type du produit
+     * @return le produit, ou null si le type n'est pas dans le stock
+     */
     public Product getProduct(PType type) { // Théo
         return dico.get(type);
     }

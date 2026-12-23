@@ -35,6 +35,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne la lettre de la culture sur la grille.
+     *
+     * @author Théo
+     * @return "C"
+     */
     @Override
     public String getSymbol() { // Théo
         return "C";
@@ -42,6 +48,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le nom de la culture et sa position, en précisant si rien n'est planté.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     @Override
     public String toString() { // Théo
         if (!this.plantStatus) {
@@ -52,6 +64,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne l'état de la culture : non plantée, plantée, en production ou prête.
+     *
+     * @author Théo
+     * @return le texte affiché dans le menu
+     */
     public String getStatus() { // Théo
         if (!this.plantStatus) {
             return "not planted";
@@ -133,6 +151,11 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le menu de la culture avec son état.
+     *
+     * @author Théo
+     */
     @Override
     public void printMenu() { // Théo
         System.out.println("--- Cultivation ---");

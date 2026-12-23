@@ -89,6 +89,12 @@ public class Farm {
     // ------------------------------------------------------------
 
     // fait par Théo
+    /**
+     * Donne la liste des structures placées dans la ferme (marché et sites de production).
+     *
+     * @author Théo
+     * @return la liste des structures
+     */
     public ArrayList<Structure> getStructureList() {
         return this.structureList;
     }
@@ -135,6 +141,14 @@ public class Farm {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie si une case de la ferme est libre.
+     *
+     * @author Théo
+     * @param x la colonne de la case
+     * @param y la ligne de la case
+     * @return true si la case est libre, false si elle est occupée
+     */
     public boolean isFree(int x, int y) { // Vérifie si une case est libre - Réalisé par: Théo
         for (Structure space : structureList) { // Pour chaque espace dans la liste structureList
             if (space.getPosition().getXPos() == x && space.getPosition().getYPos() == y) { // Vérifie si ses coordonnées correspondent à celles passées en paramètre

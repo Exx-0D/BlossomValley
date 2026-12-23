@@ -10,6 +10,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Teste la classe ProdSite à travers un élevage.
+ *
+ * @author Théo
+ */
 public class TestProdSite { // Théo
 
     // ==================== Attributs ====================
@@ -20,6 +25,11 @@ public class TestProdSite { // Théo
 
     // ==================== Initialisation ====================
 
+    /**
+     * Crée un élevage et un stock vide avant chaque test.
+     *
+     * @author Théo
+     */
     @BeforeEach
     void init() {
         position = new Location(0, 0);
@@ -29,6 +39,11 @@ public class TestProdSite { // Théo
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie le prix d'un site de production.
+     *
+     * @author Théo
+     */
     @Test
     public void getPrice_Test() { // Théo
         assertEquals(100, ProdSite.getPrice());
@@ -36,6 +51,11 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie le temps de production.
+     *
+     * @author Théo
+     */
     @Test
     public void getTproduction_Test() { // Théo
         assertEquals(10, cattle.getTproduction());
@@ -43,6 +63,11 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie la quantité produite.
+     *
+     * @author Théo
+     */
     @Test
     public void getQproduction_Test() { // Théo
         assertEquals(5, cattle.getQproduction());
@@ -50,6 +75,11 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'on ne récolte rien si la production n'est pas prête.
+     *
+     * @author Théo
+     */
     @Test
     public void collect_Test() { // Théo
         cattle.collect(stock);
@@ -58,6 +88,12 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la production est ajoutée au stock après la récolte.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void production_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);
@@ -69,6 +105,11 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie la position du site.
+     *
+     * @author Théo
+     */
     @Test
     public void getPosition_Test() { // Théo
         assertEquals(position, cattle.getPosition());
@@ -76,6 +117,11 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie le type de produit du site.
+     *
+     * @author Théo
+     */
     @Test
     public void getType_Test() { // Théo
         assertEquals(CaType.MILK, cattle.getType());
@@ -83,6 +129,12 @@ public class TestProdSite { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'une même production ne peut pas être récoltée deux fois.
+     *
+     * @author Théo
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void collectTwice_Test() throws InterruptedException { // Théo
         Cattle fastCattle = new Cattle(new Location(1, 1), 1, 5, CaType.MILK);

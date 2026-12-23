@@ -30,6 +30,12 @@ public class Market extends Structure {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Donne la lettre du marché sur la grille.
+     *
+     * @author Théo
+     * @return "M"
+     */
     @Override
     public String getSymbol() { // Théo
         return "M";

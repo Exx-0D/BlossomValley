@@ -12,6 +12,12 @@ import src.space.Market;
 import src.space.prodsite.ProdSite;
 import src.product.type.PType;
 
+/**
+ * Lance le jeu et gère le menu principal, le tutoriel, la radio, le temps et les fins de partie.
+ *
+ * @author Théo
+ * @author Ambre
+ */
 public class Main {
 
     // ==================== Attributs ====================
@@ -29,6 +35,15 @@ public class Main {
 
     // ==================== Menu principal ====================
 
+    /**
+     * Affiche le menu principal, lit le choix du joueur et exécute l'action choisie.
+     *
+     * @author Théo
+     * @author Ambre
+     * @param farm la ferme du joueur
+     * @param scanner le scanner qui lit la saisie du joueur
+     * @return true si la partie continue, false si elle est terminée
+     */
     public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre //modif Malak
         printMainMenu(farm);
         openFarm = farm;
@@ -91,6 +106,12 @@ public class Main {
 
     // ==================== Affichage ====================
 
+    /**
+     * Affiche le jour, le solde, le tutoriel, la grille et les choix. Affiche aussi l'alerte radio si un message est en attente.
+     *
+     * @author Théo
+     * @param farm la ferme du joueur
+     */
     public static void printMainMenu(Farm farm) { // Théo
         System.out.println("Day " + day + "/30 - Balance: " + farm.getFarmer().getBalance() + " coins");
         System.out.println();
@@ -126,6 +147,12 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Réaffiche l'écran ouvert (menu ou radio) avec un message, ou lance la fin du jeu après le jour 30. Ne fait rien si aucun écran n'est ouvert.
+     *
+     * @author Théo
+     * @param message le message affiché en haut de l'écran
+     */
     public static void refresh(String message) { // Théo
         if (openFarm == null && openSite == null && !openRadio) {
             return;
@@ -148,6 +175,14 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Lit le choix du joueur dans le menu d'un site de production.
+     *
+     * @author Théo
+     * @param site le site dont le menu est ouvert
+     * @param scanner le scanner qui lit la saisie du joueur
+     * @return le choix du joueur, ou "0" si le jour 30 est passé
+     */
     public static String readChoice(ProdSite site, Scanner scanner) { // Théo
         openSite = site;
         String choice = "0";
@@ -163,6 +198,11 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vide l'écran.
+     *
+     * @author Théo
+     */
     public static void clearScreen() { // Théo
         for (int i = 0; i < 50; i++) {
             System.out.println();
@@ -171,6 +211,11 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche trois lignes vides.
+     *
+     * @author Théo
+     */
     public static void skipLines() { // Théo
         System.out.println();
         System.out.println();
@@ -179,6 +224,12 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Attend que le joueur appuie sur Entrée.
+     *
+     * @author Théo
+     * @param scanner le scanner qui lit la saisie du joueur
+     */
     public static void pause(Scanner scanner) { // Théo
         System.out.println();
         System.out.print("Press Enter to continue...");
@@ -187,6 +238,12 @@ public class Main {
 
     // ==================== Intro ====================
 
+    /**
+     * Affiche l'histoire au début du jeu.
+     *
+     * @author Théo
+     * @param scanner le scanner qui lit la saisie du joueur
+     */
     public static void intro(Scanner scanner) { // Théo
         clearScreen();
         System.out.println("Alert from NASA !!! An asteroid appears to be heading towards Earth.");
@@ -208,6 +265,12 @@ public class Main {
 
     // ==================== Tutoriel ====================
     //prints modifiés par Malak
+    /**
+     * Affiche l'étape en cours du tutoriel et lance le temps à la dernière étape.
+     *
+     * @author Théo
+     * @param farm la ferme du joueur
+     */
     public static void tutorial(Farm farm) { // Théo
         if (tutoStep == 0) {
             return;
@@ -253,6 +316,11 @@ public class Main {
 
     // ==================== Aide ====================
 
+    /**
+     * Affiche l'aide du jeu.
+     *
+     * @author Théo
+     */
     public static void help() { // Théo
         System.out.println("--- Help ---");
         System.out.println("Goal: earn " + ticketPrice + " coins and buy your ticket before the end of day 30.");
@@ -269,6 +337,13 @@ public class Main {
     // ==================== Radio ====================
     //prints modifiés par Malak
 
+    /**
+     * Ouvre la radio, affiche le message en attente et lit celui du joueur. Le message "SOS" déclenche la fin secrète.
+     *
+     * @author Théo
+     * @param scanner le scanner qui lit la saisie du joueur
+     * @return true si la fin secrète est déclenchée, false sinon
+     */
     public static boolean radio(Scanner scanner) { // Théo
         openRadio = true;
         printRadio();
@@ -320,6 +395,11 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Affiche le message en attente à la radio, ou qu'il n'y en a aucun, puis propose au joueur d'en envoyer un.
+     *
+     * @author Théo
+     */
     public static void printRadio() { // Théo
         if (radioMessage.equals("")) {
             System.out.println("You turn on the radio... No unusual signal.");
@@ -334,6 +414,12 @@ public class Main {
 
     // ------------------------------------------------------------
 
+    /**
+     * Donne le message radio prévu pour le jour actuel.
+     *
+     * @author Théo
+     * @return le message, ou un texte vide s'il n'y en a pas ce jour-là
+     */
     public static String getRadioMessage() { // Théo
         switch (day) {
             case 2:
@@ -364,6 +450,14 @@ public class Main {
     // ==================== Billet ====================
     //prints modifiés par Malak
 
+    /**
+     * Achète le billet si le joueur a assez d'argent et affiche la fin correspondante.
+     *
+     * @author Théo
+     * @param farm la ferme du joueur
+     * @param scanner le scanner qui lit la saisie du joueur
+     * @return true si le billet est acheté, false si le solde est insuffisant
+     */
     public static boolean buyTicket(Farm farm, Scanner scanner) { // Théo
         if (!farm.getFarmer().verifBalance(ticketPrice)) {
             System.out.println("The ticket costs " + ticketPrice + " coins. You are " + (ticketPrice - farm.getFarmer().getBalance()) + " coins short.");
@@ -411,6 +505,11 @@ public class Main {
 
     // ==================== Fin du jour 30 ====================
 
+    /**
+     * Affiche le début de la fin du jour 30.
+     *
+     * @author Théo
+     */
     public static void startEnd() { // Théo
         endStarted = true;
         clearScreen();
@@ -419,6 +518,11 @@ public class Main {
 
     // ==================== Temps ====================
 
+    /**
+     * Lance le temps du jeu : un jour passe toutes les 4 minutes, et certains jours un message arrive à la radio.
+     *
+     * @author Théo
+     */
     public static void startTime() { // Théo
         TimerTask task = new TimerTask() {
             @Override
@@ -438,6 +542,12 @@ public class Main {
 
     // ==================== Main ====================
     //prints modif par Malak
+    /**
+     * Démarre le jeu et fait tourner la boucle principale jusqu'à la fin de la partie.
+     *
+     * @author Théo
+     * @param args les options données au lancement du programme
+     */
     public static void main(String[] args) { // Théo
         Scanner scanner = new Scanner(System.in);
         intro(scanner);

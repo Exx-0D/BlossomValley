@@ -10,6 +10,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Teste la classe Stock.
+ *
+ * @author Théo
+ * @author Séréna
+ */
 public class TestStock { // Théo
 
     // ==================== Attributs ====================
@@ -18,6 +24,11 @@ public class TestStock { // Théo
 
     // ==================== Initialisation ====================
 
+    /**
+     * Crée un stock vide avant chaque test.
+     *
+     * @author Théo
+     */
     @BeforeEach
     void init() {
         stock = new Stock();
@@ -25,6 +36,11 @@ public class TestStock { // Théo
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie que toutes les quantités sont à 0 au départ.
+     *
+     * @author Théo
+     */
     @Test
     public void constructor_Test() { // Théo
         for (PType type : stock.getTypes()) {
@@ -34,6 +50,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie l'ajout d'une quantité au stock.
+     *
+     * @author Théo
+     */
     @Test
     public void addStock_Test() { // Théo
         stock.addStock(CaType.MILK, 5);
@@ -42,6 +63,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie le retrait d'une quantité du stock.
+     *
+     * @author Théo
+     */
     @Test
     public void subStock_Test() { // Théo
         stock.addStock(CrType.WHEAT, 5);
@@ -51,6 +77,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le stock contient les 9 types de produits.
+     *
+     * @author Théo
+     */
     @Test
     public void getTypes_Test() { // Théo
         assertEquals(9, stock.getTypes().size());
@@ -58,6 +89,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le produit obtenu a le bon type.
+     *
+     * @author Théo
+     */
     @Test
     public void getProduct_Test() { // Théo
         assertEquals(CaType.EGGS, stock.getProduct(CaType.EGGS).getType());
@@ -65,6 +101,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que deux ajouts se cumulent.
+     *
+     * @author Théo
+     */
     @Test
     public void addStockTwice_Test() { // Théo
         stock.addStock(CaType.MILK, 5);
@@ -74,6 +115,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'on peut retirer tout le stock d'un produit.
+     *
+     * @author Théo
+     */
     @Test
     public void subStockToZero_Test() { // Théo
         stock.addStock(CrType.WHEAT, 4);
@@ -83,6 +129,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le stock ne change pas si on retire plus que la quantité disponible.
+     *
+     * @author Théo
+     */
     @Test
     public void subStockTooMuch_Test() { // Théo
         stock.addStock(CrType.WHEAT, 3);
@@ -92,6 +143,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie le type du produit pour un BuType et un CrType.
+     *
+     * @author Théo
+     */
     @Test
     public void getProductAllTypes_Test() { // Théo
         assertEquals(BuType.FLOUR, stock.getProduct(BuType.FLOUR).getType());

@@ -13,6 +13,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+/**
+ * Teste la classe Farm.
+ *
+ * @author Théo
+ * @author Séréna
+ * @author Malak
+ */
 public class TestFarm { // Théo
 
     // ==================== Attributs ====================
@@ -22,6 +29,11 @@ public class TestFarm { // Théo
 
     // ==================== Initialisation ====================
 
+    /**
+     * Crée une ferme vide et un élevage avant chaque test.
+     *
+     * @author Théo
+     */
     @BeforeEach
     void init() {
         farm = new Farm(10, new Farmer("Michel", 1000), new Stock());
@@ -30,6 +42,11 @@ public class TestFarm { // Théo
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie qu'une nouvelle ferme n'a aucune structure.
+     *
+     * @author Théo
+     */
     @Test
     public void getStructureListEmpty_Test() { // Théo
         assertEquals(0, farm.getStructureList().size());
@@ -37,6 +54,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la liste contient la structure ajoutée.
+     *
+     * @author Théo
+     */
     @Test
     public void getStructureList_Test() { // Théo
         farm.addSpace(cattle);
@@ -45,6 +67,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'une case est libre dans une ferme vide.
+     *
+     * @author Théo
+     */
     @Test
     public void isFreeEmpty_Test() { // Théo
         assertTrue(farm.isFree(2, 3));
@@ -52,6 +79,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'une case occupée n'est pas libre.
+     *
+     * @author Théo
+     */
     @Test
     public void isFreeOccupied_Test() { // Théo
         farm.addSpace(cattle);
@@ -60,6 +92,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la case voisine d'une structure reste libre.
+     *
+     * @author Théo
+     */
     @Test
     public void isFreeNeighbour_Test() { // Théo
         farm.addSpace(cattle);
