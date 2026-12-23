@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -60,6 +61,15 @@ public class TestCultivation { // Emilie
         Thread.sleep(cultivation.getTproduction() * 1000 + 500);
         cultivation.collect(stock);
         assertEquals(5, stock.getQuantity(CrType.CARROTS));
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void startProductionSansPlantation_Test() throws InterruptedException { // Iterai
+        cultivation.startProduction(CrType.WHEAT);
+        Thread.sleep(cultivation.getTproduction() * 1000 + 500);
+        assertFalse(cultivation.isReady());
     }
 
 }
