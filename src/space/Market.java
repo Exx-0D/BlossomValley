@@ -124,7 +124,7 @@ public class Market extends Structure {
                 break;
 
             case 4:
-                building = new Cultivation(new Location(x, y), 10, 5, false);
+                building = new Cultivation(new Location(x, y), 10, 5);
                 break;
 
             case 5:

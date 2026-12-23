@@ -37,4 +37,11 @@ public class TestMarket { // Ambre
         assertEquals(position, market.getPosition());
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void toString_Test() { // Ambre (toString de Structure doit donner : nom + position)
+        assertEquals("Market (9, 9)", market.toString());
+    }
+
 }

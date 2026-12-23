@@ -21,7 +21,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ==================== Constructeur ====================
 
-    public Cultivation(Location p_position, int p_tproduction, int p_qproduction, boolean p_collectStatus) { // Constructeur de la classe Cultivation - Emilie
+    public Cultivation(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe Cultivation - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
     }
 

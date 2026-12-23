@@ -87,4 +87,21 @@ public class TestCattle { // Ambre
         assertEquals(5, stock.getQuantity(CaType.MILK));
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void resetStatus_Test() throws InterruptedException { // Emilie - resetStatus seul permet de relancer une production
+        fastCow.startProduction(CaType.MILK); // feedStatus = true
+        Thread.sleep(fastCow.getTproduction() * 1000 + 500);
+
+        fastCow.resetStatus(); // feedStatus = false : sans cet appel, le 2e startProduction serait ignoré
+        fastCow.startProduction(CaType.MILK); // lance un 2e timer
+        fastCow.collect(stock); // récolte du 1er cycle
+        assertEquals(5, stock.getQuantity(CaType.MILK));
+
+        Thread.sleep(fastCow.getTproduction() * 1000 + 500); // fin du 2e timer
+        fastCow.collect(stock); // récolte du 2e cycle
+        assertEquals(10, stock.getQuantity(CaType.MILK));
+    }
+
 }
