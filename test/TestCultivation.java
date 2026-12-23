@@ -88,4 +88,19 @@ public class TestCultivation { // Emilie
         assertEquals("Cultivation : not planted (1, 1)", parcelle.toString());
     }
 
+    // ------------------------------------------------------------
+
+    @Test
+    public void planterMais_Test() { // Séréna
+        Cultivation parcelle = new Cultivation(new Location(1, 1), 1, 2);
+
+        // Simule la saisie de 1 puis Entrée pour sélectionner le maïs.
+        Scanner scanner = new Scanner("1\n");
+        parcelle.plant(scanner);
+        scanner.close();
+
+        // Vérifie que le type de culture enregistré est bien le maïs.
+        assertEquals(CrType.CORN, parcelle.getType());
+    }
+
 }
