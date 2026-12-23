@@ -51,13 +51,11 @@ public class Main {
             System.out.print("Goodbye!");
             return false;
         } else if (choice < 0 || choice > farm.getStructureList().size() + 5) {
-            System.out.println("Invalid choice. Please try again !! ");
+            System.out.println("Invalid choice. Please try again.");
         } else if (choice <= 5) {
             switch (choice) {
                 case 1:
                     farm.printSummary();
-                    System.out.println();
-                    farm.printGrid();
                     break;
                 case 2:
                     farm.getStock().visuStock();
@@ -66,7 +64,8 @@ public class Main {
                     if (radio(scanner)) {
                         return false;
                     }
-                    break;
+                    clearScreen();
+                    return true;
                 case 4:
                     if (buyTicket(farm, scanner)) {
                         return false;
@@ -301,6 +300,7 @@ public class Main {
         }
         if (!message.equals("")) {
             System.out.println("Message sent... No response.");
+            pause(scanner);
         }
         return false;
     }

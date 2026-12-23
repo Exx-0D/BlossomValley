@@ -20,6 +20,7 @@ public class Market extends Structure {
     // ==================== Attributs ====================
 
     private ArrayList<ProdSite> freeProdSites = new ArrayList<>(); //Iterai
+    private boolean cancelled = false;
 
     // ==================== Constructeur ====================
 
@@ -79,7 +80,7 @@ public class Market extends Structure {
 
         if (choice == 0) {
             scanner.nextLine();
-            System.out.println("Purchase cancelled.");
+            this.cancelled = true;
             return;
         }
 
@@ -96,7 +97,7 @@ public class Market extends Structure {
         int x = scanner.nextInt();
         if (x == -1) {
             scanner.nextLine();
-            System.out.println("Purchase cancelled.");
+            this.cancelled = true;
             return;
         }
 
@@ -200,14 +201,16 @@ public class Market extends Structure {
 
         while (!choix.equals("0")) {
             Main.clearScreen();
-            System.out.println("The market : ");
-            System.out.println("Your balance : " + farm.getFarmer().getBalance());
+            System.out.println("--- Market ---");
+            System.out.println("Balance: " + farm.getFarmer().getBalance() + " coins");
+            System.out.println();
             System.out.println("1. Buy a production site");
             System.out.println("2. Sell a product");
             System.out.println("0. Exit");
-            System.out.print("Your choice : ");
+            System.out.print("Your choice: ");
 
             choix = scanner.nextLine().trim();
+            this.cancelled = false;
             Main.skipLines();
 
             switch (choix) {
@@ -235,7 +238,7 @@ public class Market extends Structure {
 
                     if (num == 0) {
                         scanner.nextLine();
-                        System.out.println("Sale cancelled.");
+                        this.cancelled = true;
                         break;
                     }
 
@@ -248,7 +251,7 @@ public class Market extends Structure {
                     scanner.nextLine();
 
                     if (quantite == 0) {
-                        System.out.println("Sale cancelled.");
+                        this.cancelled = true;
                         break;
                     }
 
@@ -256,13 +259,12 @@ public class Market extends Structure {
                     break;
 
                 case "0":
-                    System.out.println("Leaving the market.");
                     break;
 
                 default:
-                    System.out.println("Invalid choice. Please try again");
+                    System.out.println("Invalid choice. Please try again.");
             }
-            if (!choix.equals("0")) {
+            if (!choix.equals("0") && !this.cancelled) {
                 Main.pause(scanner);
             }
         }//prints modifiés par Malak

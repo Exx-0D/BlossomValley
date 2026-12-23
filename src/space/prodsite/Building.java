@@ -102,12 +102,13 @@ public class Building extends ProdSite { // Emilie
     @Override
     public void printMenu() { // Théo
         // Affiche le menu Building
-        System.out.println(" --- Building --- ");
-        System.out.println("Status : " + this.getStatus());
+        System.out.println("--- Building: " + this.type + " ---");
+        System.out.println("Status: " + this.getStatus());
+        System.out.println();
         System.out.println("1. Start the production");
         System.out.println("2. Harvest");//Récolter
         System.out.println("0. Exit");
-        System.out.print("Your choice : ");
+        System.out.print("Your choice: ");
     }
 
     // ------------------------------------------------------------
@@ -146,10 +147,9 @@ public class Building extends ProdSite { // Emilie
                     System.out.println("Harvested " + getQproduction() + " " + this.type);
                     break;
                 case "0":
-                    System.out.println("Return to the previous menu");
                     break;
                 default:
-                    System.out.println("Invalid choice, please try again.");
+                    System.out.println("Invalid choice. Please try again.");
             }
             if (!choice.equals("0")) {
                 Main.pause(scanner);

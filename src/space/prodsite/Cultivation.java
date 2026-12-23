@@ -18,6 +18,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     private CrType type; // crops = culture
     private boolean plantStatus = false; // indique s'il y a une culture ou pas
     private boolean waterStatus = false; // start = culture arosée ou pas
+    private boolean cancelled = false;
 
     // ==================== Constructeur ====================
 
@@ -97,7 +98,8 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
         System.out.println("1. Corn");
         System.out.println("2. Carrots");
         System.out.println("3. Wheat");
-        System.out.print("Your choice : ");
+        System.out.println("0. Cancel");
+        System.out.print("Your choice: ");
 
         String choix = scanner.nextLine();
 
@@ -111,12 +113,16 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
             case "3":
                 this.type = CrType.WHEAT;
                 break;
+            case "0":
+                this.cancelled = true;
+                return;
             default:
-                System.out.println("Invalid choice");
+                System.out.println("Invalid choice. Please try again.");
                 return;
         }
 
         this.plantStatus = true;
+        System.out.println(this.type + " planted");
     }//prints modif par Malak
 
     // ------------------------------------------------------------
@@ -124,7 +130,8 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     @Override
     public void printMenu() { // Théo
         System.out.println("--- Cultivation ---");
-        System.out.println("Status : " + this.getStatus());
+        System.out.println("Status: " + this.getStatus());
+        System.out.println();
         System.out.println("1. Plant");
         System.out.println("2. Start production");
         System.out.println("3. Harvest");
@@ -143,6 +150,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
             this.printMenu();
 
             choix = Main.readChoice(this, scanner);
+            this.cancelled = false;
             Main.skipLines();
 
             switch (choix) {
@@ -162,12 +170,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
                     }
 
                     if (this.waterStatus) {
-                        System.out.println("The crop has already been watered.");
+                        System.out.println("Production is already in progress.");
                         break;
                     }
 
                     this.startProduction(this.type);
-                    System.out.println("The crop has been watered");
+                    System.out.println("Production started: " + this.type);
                     break;
 
                 case "3":
@@ -181,13 +189,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
                     break;
 
                 case "0":
-                    System.out.println("Leaving the cultivation site");
                     break;
 
                 default:
-                    System.out.println("Invalid choice");
+                    System.out.println("Invalid choice. Please try again.");
             }
-            if (!choix.equals("0")) {
+            if (!choix.equals("0") && !this.cancelled) {
                 Main.pause(scanner);
             }
         }

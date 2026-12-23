@@ -84,12 +84,13 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     @Override
     public void printMenu() { // Théo
-        System.out.println("Animal farming: " + this.type); // this.type = milk / wool
-        System.out.println("Status : " + this.getStatus());
+        System.out.println("--- Cattle: " + this.type + " ---"); // this.type = milk / wool
+        System.out.println("Status: " + this.getStatus());
+        System.out.println();
         System.out.println("1. Feed the animal");
         System.out.println("2. Harvest");//re2colter
         System.out.println("0. Exit");
-        System.out.print("Your choice : ");
+        System.out.print("Your choice: ");
     }
 
     // ------------------------------------------------------------
@@ -130,11 +131,10 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
                     break;
 
                 case "0":
-                    System.out.println("Leaving the animal farm");
                     break;
 
                 default:
-                    System.out.println("Invalid choice");
+                    System.out.println("Invalid choice. Please try again.");
             }
             if (!choix.equals("0")) {
                 Main.pause(scanner);
