@@ -84,6 +84,14 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Définit le menu des sites de production.
+     *
+     * @author Séréna
+     * @author Emilie
+     * @param farm la ferme du joueur
+     * @param scanner la saisie
+     */
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
 
 }

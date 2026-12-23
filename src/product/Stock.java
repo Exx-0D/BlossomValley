@@ -59,6 +59,13 @@ public class Stock {
 
     // ==================== Getters ====================
 
+    /**
+     * Consulte la quantité disponible d'un produit.
+     *
+     * @author Séréna
+     * @param type le type de produit
+     * @return la quantité disponible, ou 0 si le produit est absent
+     */
     public int getQuantity(PType type) { // fait par Séréna
         Product product = dico.get(type);
 

@@ -11,6 +11,15 @@ import java.util.Scanner;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Représente la ferme, son fermier, son stock et ses structures.
+ *
+ * @author Séréna
+ * @author Malak
+ * @author Théo
+ * @author Ite
+ * @author Ambre
+ */
 public class Farm {
 
     // ==================== Attributs ====================
@@ -24,6 +33,14 @@ public class Farm {
     // ==================== Constructeur ====================
 
     // fait par Séréna
+    /**
+     * Initialise la ferme.
+     *
+     * @author Séréna
+     * @param p_size la taille
+     * @param p_farmer le fermier
+     * @param p_stock le stock initial
+     */
     public Farm(int p_size, Farmer p_farmer, Stock p_stock) {
         this.size = p_size;
         this.farmer = p_farmer;
@@ -33,6 +50,12 @@ public class Farm {
     // ==================== Getters / Setters ====================
 
     // fait par Séréna
+    /**
+     * Renvoie le fermier de la ferme.
+     *
+     * @author Séréna
+     * @return le fermier associé
+     */
     public Farmer getFarmer() {
         return this.farmer;
     }
@@ -40,6 +63,12 @@ public class Farm {
     // ------------------------------------------------------------
 
     // fait par Séréna
+    /**
+     * Renvoie la taille de la ferme.
+     *
+     * @author Séréna
+     * @return la taille
+     */
     public int getSize() {
         return this.size;
     }
@@ -47,6 +76,12 @@ public class Farm {
     // ------------------------------------------------------------
 
     // fait par Séréna
+    /**
+     * Renvoie le stock de la ferme.
+     *
+     * @author Séréna
+     * @return le stock actuel
+     */
     public Stock getStock() {
         return this.stock;
     }
@@ -61,6 +96,12 @@ public class Farm {
     // ------------------------------------------------------------
 
     // fait par Séréna
+    /**
+     * Remplace le stock de la ferme.
+     *
+     * @author Séréna
+     * @param p_stock le nouveau stock
+     */
     public void setStock(Stock p_stock) {
         this.stock = p_stock;
     }
@@ -80,6 +121,12 @@ public class Farm {
     // ------------------------------------------------------------
 
     // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre) //modif prints par Malak
+    /**
+     * Affiche le nom, le solde et la position du fermier.
+     *
+     * @author Séréna
+     * @author Ambre
+     */
     public void printSummary() {
         System.out.println("Your name is => " + this.farmer.getName());
         System.out.println("Your current balance is => " + this.farmer.getBalance());

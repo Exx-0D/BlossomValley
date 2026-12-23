@@ -93,6 +93,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Enregistre la culture choisie : maïs, carottes ou blé. Ne plante rien si le joueur annule ou si le choix est invalide.
+     *
+     * @author Séréna
+     * @param scanner le choix de culture
+     */
     public void plant(Scanner scanner) { // Serena
         System.out.println("What do you want to plant ?");
         System.out.println("1. Corn");
@@ -141,6 +147,14 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet de planter, de lancer la production et de récolter.
+     *
+     * @author Séréna
+     * @author Emilie
+     * @param farm la ferme, pour l'accès au stock
+     * @param scanner la saisie
+     */
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
         String choix = "";

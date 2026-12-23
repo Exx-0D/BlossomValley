@@ -76,6 +76,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que readyProd renvoie false sans blé, puis true après un ajout.
+     *
+     * @author Séréna
+     */
     @Test
     public void readyProdAvecBle_Test() { // Séréna
         Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);
@@ -91,6 +96,12 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la récolte ajoute deux unités de farine au stock.
+     *
+     * @author Séréna
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void collectFarine_Test() throws InterruptedException { // Séréna
         Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);
@@ -108,6 +119,12 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'une relance avant la première récolte ne donne pas une seconde production.
+     *
+     * @author Séréna
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void doubleLancementFarine_Test() throws InterruptedException { // Séréna
         Building moulin = new Building(new Location(1, 1), 1, 2, BuType.FLOUR);

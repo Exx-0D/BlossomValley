@@ -100,6 +100,11 @@ public class TestStock { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la quantité de blé passe de zéro à trois après un ajout.
+     *
+     * @author Séréna
+     */
     @Test
     public void getQuantity_Test() { // Séréna
         Stock stock = new Stock();

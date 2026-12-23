@@ -77,6 +77,12 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Lance le minuteur de production et ignore une relance avant la réinitialisation du cycle.
+     *
+     * @author Séréna
+     * @param buType le type de produit transmis à l'appel
+     */
     @Override
     public void startProduction(PType buType) { // Fait par Séréna
         if (this.startStatus) {
@@ -114,6 +120,14 @@ public class Building extends ProdSite { // Emilie
     // ------------------------------------------------------------
 
     //Menu intéraction fait par séréna et émilie
+    /**
+     * Permet de lancer une production avec l'ingrédient requis, de récolter ou de quitter.
+     *
+     * @author Séréna
+     * @author Emilie
+     * @param farm la ferme, pour l'accès au stock
+     * @param scanner la saisie
+     */
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
         String choice = "";
@@ -159,6 +173,14 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie la présence d'au moins une unité de l'ingrédient.
+     *
+     * @author Séréna
+     * @param ingredient l'ingrédient
+     * @param stock le stock à consulter
+     * @return true si la quantité est d'au moins 1, false sinon
+     */
     public boolean readyProd(PType ingredient, Stock stock) { // Faite par Séréna
         return stock.getQuantity(ingredient) >= 1;
     }

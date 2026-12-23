@@ -68,6 +68,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que les trois getters restituent les valeurs du constructeur.
+     *
+     * @author Séréna
+     */
     @Test
     public void constructeurFarm_Test() { // Séréna
         Farmer fermier = new Farmer("Séréna", 100);
@@ -83,6 +88,11 @@ public class TestFarm { // Théo
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que getStock renvoie le nouveau stock après son remplacement.
+     *
+     * @author Séréna
+     */
     @Test
     public void setStockFarm_Test() { // Séréna
         Farm farm = new Farm(8, new Farmer("Séréna", 100), new Stock());

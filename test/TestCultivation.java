@@ -74,6 +74,11 @@ public class TestCultivation { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'un choix invalide laisse la parcelle sans culture.
+     *
+     * @author Séréna
+     */
     @Test
     public void planterChoixInvalide_Test() { // Séréna
         Cultivation parcelle = new Cultivation(new Location(1, 1), 1, 2);
@@ -90,6 +95,11 @@ public class TestCultivation { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le choix 1 plante du maïs.
+     *
+     * @author Séréna
+     */
     @Test
     public void planterMais_Test() { // Séréna
         Cultivation parcelle = new Cultivation(new Location(1, 1), 1, 2);
