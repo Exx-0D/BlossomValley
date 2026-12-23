@@ -163,7 +163,7 @@ public class Market extends Structure {
 
         // Vérifier qu'il y a la quantité nécessaire
         if (quantity <= 0 || p_farm.getStock().getQuantity(type) < quantity) {
-            System.out.println("Stock insuffisant pour vendre " + quantity + " " + type);
+            System.out.println("Not enough stock to sell " + quantity + " " + type);
             return;
         }
 
@@ -173,9 +173,9 @@ public class Market extends Structure {
         // Ajouter la somme au solde du fermier
         p_farm.getFarmer().addBalance(p_product.getPrice() * quantity);
 
-        System.out.println("Vente effectuée : " + quantity + " " + type);
-        System.out.println("Nouveau solde : " + p_farm.getFarmer().getBalance());
-    }
+        System.out.println("Sale completed: " + quantity + " " + type);
+        System.out.println("Your new balance: " + p_farm.getFarmer().getBalance());
+    }//prints modifiés par Malak
 
     // ------------------------------------------------------------
 
@@ -185,12 +185,12 @@ public class Market extends Structure {
 
         while (!choix.equals("0")) {
             Main.clearScreen();
-            System.out.println("Le marché : ");
-            System.out.println("Votre solde : " + farm.getFarmer().getBalance());
-            System.out.println("1. Acheter un emplacement de production");
-            System.out.println("2. Vendre un produit");
-            System.out.println("0. Retour");
-            System.out.print("Votre choix : ");
+            System.out.println("The market : ");
+            System.out.println("Your balance : " + farm.getFarmer().getBalance());
+            System.out.println("1. Buy a production site");
+            System.out.println("2. Sell a product");
+            System.out.println("0. Exit");
+            System.out.print("Your choice : ");
 
             choix = scanner.nextLine().trim();
             Main.skipLines();
@@ -209,17 +209,17 @@ public class Market extends Structure {
 
                     int num;
                     do {
-                        System.out.print("Produit à vendre (1-" + produits.size() + ") : ");
+                        System.out.print("Product to sell (1-" + produits.size() + ") : ");
                         while (!scanner.hasNextInt()) {
-                            System.out.println("Veuillez entrer un nombre valide.");
+                            System.out.println("Please enter a valid number.");
                             scanner.next();
                         }
                         num = scanner.nextInt();
                     } while (num < 1 || num > produits.size());
 
-                    System.out.print("Quantité à vendre : ");
+                    System.out.print("Quantity to sell : ");
                     while (!scanner.hasNextInt()) {
-                        System.out.println("Veuillez entrer un nombre valide.");
+                        System.out.println("Please enter a valid number.");
                         scanner.next();
                     }
                     int quantite = scanner.nextInt();
@@ -229,16 +229,16 @@ public class Market extends Structure {
                     break;
 
                 case "0":
-                    System.out.println("Vous quittez le marché");
+                    System.out.println("Leaving the market.");
                     break;
 
                 default:
-                    System.out.println("Choix invalide. Veuillez réessayer.");
+                    System.out.println("Invalid choice. Please try again");
             }
             if (!choix.equals("0")) {
                 Main.pause(scanner);
             }
-        }
+        }//prints modifiés par Malak
     }
 
 }

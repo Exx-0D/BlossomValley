@@ -67,7 +67,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
             timer.schedule(new TimerTask() { //instacie la tach a faire a la fin du timer
                 @Override                                               //
                 public void run() {                                     //
-                    System.out.println("Vos récoltes sont prêtes !!");  //
+                    System.out.println("Your crops are ready to be harvested !");  //vos récoltes sont prêes
                     collectStatus = true;                               //
                     timer.cancel();                                     //
                 }
@@ -78,11 +78,11 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     // ------------------------------------------------------------
 
     public void plant(Scanner scanner) { // Serena
-        System.out.println("Que voulez-vous planter ?");
-        System.out.println("1. Maïs");
-        System.out.println("2. Carottes");
-        System.out.println("3. Blé");
-        System.out.print("Votre choix : ");
+        System.out.println("What do you want to plant ?");
+        System.out.println("1. Corn");
+        System.out.println("2. Carrots");
+        System.out.println("3. Wheat");
+        System.out.print("Your choice : ");
 
         String choix = scanner.nextLine();
 
@@ -97,12 +97,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
                 this.type = CrType.WHEAT;
                 break;
             default:
-                System.out.println("Choix invalide.");
+                System.out.println("Invalid choice");
                 return;
         }
 
         this.plantStatus = true;
-    }
+    }//prints modif par Malak
 
     // ------------------------------------------------------------
 
@@ -113,19 +113,19 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
         while (!choix.equals("0")) {
             Main.clearScreen();
             System.out.println("--- Cultivation ---");
-            System.out.println("1. Planter");
-            System.out.println("2. Lancer la production");
-            System.out.println("3. Récolter");
-            System.out.println("0. Retour");
-            System.out.print("Votre choix : ");
+            System.out.println("1. Plant");
+            System.out.println("2. Start production");
+            System.out.println("3. Harvest");
+            System.out.println("0. Exit");
+            System.out.print("Your choice: ");
 
             choix = scanner.nextLine().trim();
             Main.skipLines();
 
             switch (choix) {
                 case "1":
-                    if (this.plantStatus) {
-                        System.out.println("Une culture est déjà plantée.");
+                    if (this.plantStatus) { //crop => culture
+                        System.out.println("A crop has already been planted.");
                         break;
                     }
 
@@ -134,40 +134,40 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
                 case "2":
                     if (!this.plantStatus) {
-                        System.out.println("Plantez d'abord une culture.");
+                        System.out.println("You must plant a crop first.");
                         break;
                     }
 
                     if (this.waterStatus) {
-                        System.out.println("La culture a déjà été arrosée.");
+                        System.out.println("The crop has already been watered.");
                         break;
                     }
 
                     this.startProduction(this.type);
-                    System.out.println("La culture est arrosée.");
+                    System.out.println("The crop has been watered");
                     break;
 
                 case "3":
                     if (!this.collectStatus) {
-                        System.out.println("Rien à récolter pour le moment.");
+                        System.out.println("Nothing to harvest at the moment.");
                         break;
                     }
 
                     this.collect(farm.getStock());
-                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                    System.out.println("Harvested " + getQproduction() + " " + this.type);
                     break;
 
                 case "0":
-                    System.out.println("Vous quittez la culture");
+                    System.out.println("Leaving the cultivation site");
                     break;
 
                 default:
-                    System.out.println("Choix invalide.");
+                    System.out.println("Invalid choice");
             }
             if (!choix.equals("0")) {
                 Main.pause(scanner);
             }
         }
-    }
+    }//prints modif par Malak
 
 }

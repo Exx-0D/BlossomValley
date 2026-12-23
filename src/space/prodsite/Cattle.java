@@ -52,7 +52,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
             TimerTask task = new TimerTask() { // task a faire a la fin du timer
                 @Override
                 public void run() { // quoi exécuté une fois timer terminé
-                    System.out.println("L'animal à produit ! Ses resourses sont prête à être récolté");
+                    System.out.println("The animal has finished producing! Its resources are ready to be harvested.");
                     collectStatus = true;
                     timer.cancel();
                 }
@@ -76,11 +76,11 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
         while (!choix.equals("0")) {
             Main.clearScreen();
-            System.out.println("Elevage : " + this.type); // this.type = milk / wool
-            System.out.println("1. Nourrir l'animal");
-            System.out.println("2. Récolter");
-            System.out.println("0. Retour");
-            System.out.print("Votre choix : ");
+            System.out.println("Animal farming: " + this.type); // this.type = milk / wool
+            System.out.println("1. Feed the animal");
+            System.out.println("2. Harvest");//re2colter
+            System.out.println("0. Exit");
+            System.out.print("Your choice : ");
 
             //enlève espaces autour (trim)
             choix = scanner.nextLine().trim();
@@ -90,36 +90,36 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
                 // nourrir
                 case "1":
                     if (this.feedStatus) {
-                        System.out.println("L'animal a déjà été nourri.");
+                        System.out.println("The animal has already been fed !");
                         break;
                     }
 
                     this.startProduction(this.type);
-                    System.out.println("L'animal est nourri.");
+                    System.out.println("The animal is fed");
                     break;
 
                 // récolte
                 case "2":
                     if (!this.collectStatus) {
-                        System.out.println("Rien à récolter pour le moment.");
+                        System.out.println("Nothing to harvest at the moment");
                         break;
                     }
 
                     this.collect(farm.getStock());
-                    System.out.println("Récolté : " + getQproduction() + " " + this.type);
+                    System.out.println("Harvested " + getQproduction() + " " + this.type);
                     break;
 
                 case "0":
-                    System.out.println("Vous quittez l'élevage");
+                    System.out.println("Leaving the animal farm");
                     break;
 
                 default:
-                    System.out.println("Choix invalide.");
+                    System.out.println("Invalid choice");
             }
             if (!choix.equals("0")) {
                 Main.pause(scanner);
             }
         }
-    }
+    }//prints modifiés par Malak
 
 }
