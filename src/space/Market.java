@@ -15,6 +15,15 @@ import src.product.type.PType;
 import src.product.Product;
 import src.main.Main;
 
+/**
+ * Là où le fermier achète des sites de production et vend son stock.
+ *
+ * @author Ambre
+ * @author Théo
+ * @author Ite
+ * @author Malak
+ * @author Emilie
+ */
 public class Market extends Structure {
 
     // ==================== Attributs ====================
@@ -24,6 +33,12 @@ public class Market extends Structure {
 
     // ==================== Constructeur ====================
 
+    /**
+     * Initie le marché à la position donnée.
+     *
+     * @author Ambre
+     * @param p_position la position du marché sur la ferme
+     */
     public Market(Location p_position) { //constructeur (Ambre)
         super(p_position); //appel position de location
     }
@@ -201,6 +216,13 @@ public class Market extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Menu du marché : 1 acheter un site, 2 vendre un produit, 0 sortir.
+     *
+     * @author Ambre
+     * @param farm la ferme du joueur
+     * @param scanner le scanner pour le menu à choix
+     */
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { //ambre
         String choix = "";

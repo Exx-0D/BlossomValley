@@ -148,6 +148,12 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'une nouvelle production est possible après le reset du statut (donc on passe de 5 à 10 FLOUR).
+     *
+     * @author Ambre
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void resetStatus_Test() throws InterruptedException { // Ambre (nouvelle production est possible après récolte)
         fastMill.startProduction(BuType.FLOUR);

@@ -13,6 +13,13 @@ import src.farm.Location;
 import src.farm.Farm;
 import src.main.Main;
 
+/**
+ * Représente un emplacement d'élevage sur la ferme.
+ *
+ * @author Emilie
+ * @author Ambre
+ * @author Théo
+ */
 public class Cattle extends ProdSite { // création classe avec attributs - Emilie
 
     // ==================== Attributs ====================
@@ -22,6 +29,15 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ==================== Constructeur ====================
 
+    /**
+     * Crée un élevage avec sa position sur la ferme, son temps de production, sa quantité de production et son type d'animal / produit.
+     *
+     * @author Ambre
+     * @param p_position la position sur la ferme
+     * @param p_tproduction le temps pour produire, en secondes
+     * @param p_qproduction la quantité produite
+     * @param p_animal le type du produit
+     */
     public Cattle(Location p_position, int p_tproduction, int p_qproduction, CaType p_animal) { //constructeur (Ambre)
         super(p_position, p_tproduction, p_qproduction); //appel position de location, appel tprod, qprod et collectstatus de prodsite (Ambre)
         this.type = p_animal;
@@ -29,6 +45,12 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ==================== Méthodes ====================
 
+    /**
+     * Renvoie le type de l'animal.
+     *
+     * @author Ambre
+     * @return le type de production
+     */
     @Override
     public CaType getType() { //get type animal (Ambre)
         return this.type;
@@ -67,6 +89,12 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Nourrit l'animal et lance le timer de la production. À la fin, la ressource est récoltable.
+     *
+     * @author Ambre
+     * @param p_type le type de produit
+     */
     @Override
     public void startProduction(PType p_type) { //(ambre)
         if (feedStatus == false) {
@@ -112,6 +140,13 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Menu de l'élevage : 1 nourrir l'animal, 2 récolter et ajouter au stock si la production est prête, 0 sortir.
+     *
+     * @author Ambre
+     * @param farm la ferme du joueur
+     * @param scanner le scanner pour le menu à choix
+     */
     @Override
     public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
         String choix = "";

@@ -69,6 +69,11 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Remet le statut de lancement à faux pour permettre une nouvelle production après la récolte.
+     *
+     * @author Ambre
+     */
     @Override
     public void resetStatus() { //reset du status (Ambre)
         this.startStatus = false;

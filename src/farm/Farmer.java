@@ -68,6 +68,12 @@ public class Farmer {
 
     // ------------------------------------------------------------
 
+    /**
+     * Déplace le fermier en remplaçant son ancienne position par la nouvelle.
+     *
+     * @author Ambre
+     * @param p_position la nouvelle position
+     */
     public void move(Location p_position) { // déplacement fermier sur map (Ambre)
         this.position = p_position;
     }
