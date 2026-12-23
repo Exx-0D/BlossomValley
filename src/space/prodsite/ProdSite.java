@@ -79,7 +79,7 @@ public abstract class ProdSite extends Structure {
     // ==================== Méthodes ====================
 
     /**
-     * Méthode abstraite pour être réécrite dans les classes filles.
+     * Remet le site à son état de départ. Méthode abstraite, réécrite dans les classes filles.
      *
      * @author Iterai
      */
@@ -88,7 +88,7 @@ public abstract class ProdSite extends Structure {
     // ------------------------------------------------------------
 
     /**
-     * Méthode abstraite pour être réécrite dans les classes filles.
+     * Lance la production du type demandé. Méthode abstraite, réécrite dans les classes filles.
      *
      * @author Iterai
      * @param type le type de produit
@@ -166,6 +166,6 @@ public abstract class ProdSite extends Structure {
      * @param farm la ferme du joueur
      * @param scanner la saisie
      */
-    public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
+    public abstract void menuProdsite(Farm farm, Scanner scanner); //Séréna et Emilie
 
 }

@@ -44,7 +44,7 @@ public class Main {
      * @param scanner le scanner qui lit la saisie du joueur
      * @return true si la partie continue, false si elle est terminée
      */
-    public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre //modif Malak
+    public static boolean mainMenu(Farm farm, Scanner scanner) { //menu général - Théo et Ambre //traduction des prints par Malak
         printMainMenu(farm);
         openFarm = farm;
 
@@ -260,11 +260,11 @@ public class Main {
         System.out.println("Work hard, develop your farm and save enough money to buy your ticket and earn the right to survive !");
         scanner.nextLine();
         System.out.println();
-        System.out.println();//modif des prints par Malak
+        System.out.println();//traduction des prints par Malak
     }
 
     // ==================== Tutoriel ====================
-    //prints modifiés par Malak
+    //traduction des prints par Malak
     /**
      * Affiche l'étape en cours du tutoriel et lance le temps à la dernière étape.
      *
@@ -335,7 +335,7 @@ public class Main {
     }
 
     // ==================== Radio ====================
-    //prints modifiés par Malak
+    //traduction des prints par Malak
 
     /**
      * Ouvre la radio, affiche le message en attente et lit celui du joueur. Le message "SOS" déclenche la fin secrète.
@@ -448,7 +448,7 @@ public class Main {
     }
 
     // ==================== Billet ====================
-    //prints modifiés par Malak
+    //traduction des prints par Malak
 
     /**
      * Achète le billet si le joueur a assez d'argent et affiche la fin correspondante.
@@ -541,7 +541,7 @@ public class Main {
     }
 
     // ==================== Main ====================
-    //prints modif par Malak
+    //traduction des prints par Malak
     /**
      * Démarre le jeu et fait tourner la boucle principale jusqu'à la fin de la partie.
      *

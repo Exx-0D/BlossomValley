@@ -138,16 +138,16 @@ public class Building extends ProdSite { // Emilie
 
         this.startStatus = true;
 
-        Timer timer = new Timer(); //création object timer
-        TimerTask task = new TimerTask() { // task a faire a la fin du timer
+        Timer timer = new Timer(); //création de l'objet timer
+        TimerTask task = new TimerTask() { // tâche à faire à la fin du timer
             @Override
-            public void run() { // quoi exécuté une fois timer terminé
+            public void run() { // ce qui est exécuté une fois le timer terminé
                 collectStatus = true;
                 Main.refresh("The building " + getPosition() + " has finished production! The products are ready.");
                 timer.cancel();
             }
         };
-        timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (seconde convertion en milisecondes)
+        timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (secondes converties en millisecondes)
     }
 
     // ------------------------------------------------------------
@@ -171,7 +171,7 @@ public class Building extends ProdSite { // Emilie
 
     // ------------------------------------------------------------
 
-    //Menu intéraction fait par séréna et émilie
+    //Menu interaction fait par Séréna et Emilie
     /**
      * Permet de lancer une production avec l'ingrédient requis, de récolter ou de quitter.
      *
@@ -221,7 +221,7 @@ public class Building extends ProdSite { // Emilie
                 Main.pause(scanner);
             }
         }
-    }//print modifié par Malak
+    }//traduction des prints par Malak
 
     // ------------------------------------------------------------
 

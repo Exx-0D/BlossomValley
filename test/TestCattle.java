@@ -96,7 +96,7 @@ public class TestCattle { // Ambre
     }
 
     // ------------------------------------------------------------
-    // "throws InterruptedException" dit a Java : "cette méthode peut lancer cette exception, ne t'en occupe pas" JUnit marque alors le test en échec si ca arrive
+    // "throws InterruptedException" dit à Java : "cette méthode peut lancer cette exception, ne t'en occupe pas". JUnit marque alors le test en échec si ça arrive
     /**
      * Lance la production, attend la fin du timer, récolte, puis vérifie qu'il y a bien 5 MILK produits et stockés dans le stock.
      *
@@ -105,9 +105,9 @@ public class TestCattle { // Ambre
      */
     @Test
     public void production_Test() throws InterruptedException { // (Ambre) production puis collect donne du lait
-        fastCow.startProduction(CaType.MILK); //lance pro
-        Thread.sleep(fastCow.getTproduction() * 1000 + 500); //on attend fin timer:production
-        fastCow.collect(stock); // on collect
+        fastCow.startProduction(CaType.MILK); //lance la production
+        Thread.sleep(fastCow.getTproduction() * 1000 + 500); //on attend la fin du timer de production
+        fastCow.collect(stock); // on récolte
         assertEquals(5, stock.getQuantity(CaType.MILK));
     }
 
@@ -123,7 +123,7 @@ public class TestCattle { // Ambre
     public void startProductionTwice_Test() throws InterruptedException { // (Ambre) deux startProduction ne donnent qu'une production
         fastCow.startProduction(CaType.MILK);
         Thread.sleep(fastCow.getTproduction() * 1000 + 500);
-        fastCow.startProduction(CaType.MILK); // le 2e est ignoré car la vache est deja en production (feedStatus)
+        fastCow.startProduction(CaType.MILK); // le 2e est ignoré car la vache est déjà en production (feedStatus)
         fastCow.collect(stock);
         assertEquals(5, stock.getQuantity(CaType.MILK));
         Thread.sleep(fastCow.getTproduction() * 1000 + 500);

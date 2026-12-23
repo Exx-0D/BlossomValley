@@ -35,9 +35,10 @@ public class TestMarket { // Ambre
     // ==================== Initialisation ====================
 
     /**
-     * Crée avant chaque test un marché sur la ferme en (9, 9).
+     * Crée avant chaque test un marché en (9, 9), un stock, un fermier et une ferme.
      *
      * @author Ambre
+     * @author Emilie
      */
     @BeforeEach
     void init() {

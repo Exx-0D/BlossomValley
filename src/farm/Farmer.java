@@ -105,8 +105,8 @@ public class Farmer {
      * @param p_balance le prix à payer
      * @return true si le solde est suffisant, false sinon
      */
-    public boolean verifBalance(int p_balance) { // Si le solde n'est pas suffisant
-        if (this.balance < p_balance) { // retourne false, n'a plus de sous t'es pauvres - ITERAI
+    public boolean verifBalance(int p_balance) { // Vérifie si le solde est suffisant
+        if (this.balance < p_balance) { // si le solde n'est pas suffisant, retourne false - Iterai
             return false;
         }
         return true;

@@ -67,7 +67,7 @@ public class Stock {
      */
     public void subStock(PType type, int quantity) { // Soustrait quantity de l'attribut quantity du Product associé à la clé type dans le dictionnaire - Réalisé par: Théo
         Product product = dico.get(type); // Récupère le Product associé à la clé type dans le dictionnaire
-        if (product != null && product.getQuantity() >= quantity) { // Vérifie si le Product existe
+        if (product != null && product.getQuantity() >= quantity) { // Vérifie si le Product existe et si la quantité est suffisante
             product.subQuantity(quantity); // Soustrait quantity de l'attribut quantity de product
         }
     }
@@ -80,7 +80,7 @@ public class Stock {
      * @author Théo
      */
     public void visuStock() { // Affiche les informations sur l'ensemble des stocks - Réalisé par: Théo
-        for (Map.Entry<PType, Product> entry : dico.entrySet()) { // Pour chaque pair clé-valeur du dictionnaire
+        for (Map.Entry<PType, Product> entry : dico.entrySet()) { // Pour chaque paire clé-valeur du dictionnaire
             PType type = entry.getKey(); // Récupère la clé (type)
             Product product = entry.getValue(); // Récupère la valeur (product) associée à la clé
             System.out.println("Type: " + type + ", Quantity: " + product.getQuantity() + ", Price: " + product.getPrice()); // Affiche le type, la quantité et le prix

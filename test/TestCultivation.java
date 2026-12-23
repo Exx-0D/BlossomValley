@@ -80,13 +80,13 @@ public class TestCultivation { // Emilie
     public void resetStatus_Test() throws InterruptedException { // Malak
         assertNotNull(cultivation);
         assertNotNull(stock);
-        cultivation.plant(new Scanner("1\n")); //on plante du mais
+        cultivation.plant(new Scanner("1\n")); //on plante du maïs
         cultivation.startProduction(CrType.CORN); //on lance la production
         Thread.sleep(cultivation.getTproduction() * 1000 + 500);
         cultivation.collect(stock);//appelle resetStatus
         assertEquals("Cultivation : not planted (2, 3)", cultivation.toString());
-        cultivation.plant(new Scanner("2\n")); //on plante des carrote pour voir si plantStatus a été reset
-        assertEquals(CrType.CARROTS, cultivation.getType()); //on vérifie qu'on a bien des carrotes
+        cultivation.plant(new Scanner("2\n")); //on plante des carottes pour voir si plantStatus a été reset
+        assertEquals(CrType.CARROTS, cultivation.getType()); //on vérifie qu'on a bien des carottes
         cultivation.startProduction(CrType.CARROTS);
         Thread.sleep(cultivation.getTproduction() * 1000 + 500);
         cultivation.collect(stock);

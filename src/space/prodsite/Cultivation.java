@@ -20,13 +20,13 @@ import java.util.TimerTask;
  * @author Iterai
  * @author Séréna
  */
-public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
+public class Cultivation extends ProdSite { // classe Cultivation - Emilie
 
     // ==================== Attributs ====================
 
     private CrType type; // crops = culture
     private boolean plantStatus = false; // indique s'il y a une culture ou pas
-    private boolean waterStatus = false; // start = culture arosée ou pas
+    private boolean waterStatus = false; // indique si la culture est arrosée ou pas
     private boolean cancelled = false;
 
     // ==================== Constructeur ====================
@@ -129,14 +129,14 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
      */
     @Override
     public void startProduction(PType p_type) { // fait par Iterai
-        if (this.plantStatus && !this.waterStatus) { // vérifie que les plantes sois planté et arosé
+        if (this.plantStatus && !this.waterStatus) { // vérifie que la culture est plantée et pas encore arrosée
             this.waterStatus = true;
-            Timer timer = new Timer(); // crée le timer en milisecond
-            timer.schedule(new TimerTask() { //instacie la tach a faire a la fin du timer
+            Timer timer = new Timer(); // crée le timer
+            timer.schedule(new TimerTask() { //instancie la tâche à faire à la fin du timer
                 @Override                                               //
                 public void run() {                                     //
                     collectStatus = true;                               //
-                    Main.refresh("Your crops " + getPosition() + " are ready to be harvested !");  //vos récoltes sont prêes
+                    Main.refresh("Your crops " + getPosition() + " are ready to be harvested !");  //vos récoltes sont prêtes
                     timer.cancel();                                     //
                 }
             }, getTproduction() * 1000L);
@@ -151,7 +151,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
      * @author Séréna
      * @param scanner le choix de culture
      */
-    public void plant(Scanner scanner) { // Serena
+    public void plant(Scanner scanner) { // Séréna
         System.out.println("What do you want to plant ?");
         System.out.println("1. Corn");
         System.out.println("2. Carrots");
@@ -181,7 +181,7 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
         this.plantStatus = true;
         System.out.println(this.type + " planted");
-    }//prints modif par Malak
+    }//traduction des prints par Malak
 
     // ------------------------------------------------------------
 
@@ -269,6 +269,6 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
                 Main.pause(scanner);
             }
         }
-    }//prints modif par Malak
+    }//traduction des prints par Malak
 
 }

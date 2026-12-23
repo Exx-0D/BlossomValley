@@ -1,7 +1,7 @@
 package src.product.type;
 //fait par Théo et Iterai
 
-//permet de lister que des méthodes. il faut ajouter IMPLEMENT "Ptype" dans les enumes.
+//interface vide : il faut ajouter "implements PType" dans les enums
 /**
  * Représente un type de produit. Cette interface regroupe les enums BuType, CaType et CrType.
  *

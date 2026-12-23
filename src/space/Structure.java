@@ -87,6 +87,6 @@ public abstract class Structure {
      * @param farm la ferme du joueur
      * @param scanner la saisie
      */
-    public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
+    public abstract void menuProdsite(Farm farm, Scanner scanner); //Séréna et Emilie
 
 }

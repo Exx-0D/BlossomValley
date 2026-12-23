@@ -88,7 +88,7 @@ public class Product { // iterai
      * @author Iterai
      * @param p_quantity la quantité à retirer
      */
-    public void subQuantity(int p_quantity) { // supprime une quantité donée de produit
+    public void subQuantity(int p_quantity) { // supprime une quantité donnée de produit
         this.quantity -= p_quantity;
     }
 

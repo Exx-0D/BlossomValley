@@ -166,7 +166,7 @@ public class TestFarm { // Théo
     public void addSpaceNotEmpty_Test() { // Malak
         farm.addSpace(cattle);
         assertTrue(farm.getStructureList().size() != 0);
-        // pour vérifier que lorsqu'on ajoute l'arraylist est non null puisqu'il désormais contient quelque chose
+        // pour vérifier que lorsqu'on ajoute l'arraylist n'est plus vide puisqu'elle contient désormais quelque chose
     }
 
     // ------------------------------------------------------------
@@ -180,7 +180,7 @@ public class TestFarm { // Théo
     public void subSpace_Test() { // Malak
         farm.addSpace(cattle);
         farm.subSpace(cattle);
-        assertFalse(farm.getStructureList().contains(cattle)); //ne le contient plus cattle car je viens de le retirer
+        assertFalse(farm.getStructureList().contains(cattle)); //ne contient plus cattle car je viens de le retirer
     }
 
     // ------------------------------------------------------------

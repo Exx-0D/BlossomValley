@@ -39,7 +39,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
      * @param p_animal le type du produit
      */
     public Cattle(Location p_position, int p_tproduction, int p_qproduction, CaType p_animal) { //constructeur (Ambre)
-        super(p_position, p_tproduction, p_qproduction); //appel position de location, appel tprod, qprod et collectstatus de prodsite (Ambre)
+        super(p_position, p_tproduction, p_qproduction); //appelle le constructeur de ProdSite avec la position, tprod et qprod (Ambre)
         this.type = p_animal;
         this.price = 300;
     }
@@ -101,16 +101,16 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
         if (feedStatus == false) {
             feedStatus = true;
 
-            Timer timer = new Timer(); //création object timer
-            TimerTask task = new TimerTask() { // task a faire a la fin du timer
+            Timer timer = new Timer(); //création de l'objet timer
+            TimerTask task = new TimerTask() { // tâche à faire à la fin du timer
                 @Override
-                public void run() { // quoi exécuté une fois timer terminé
+                public void run() { // ce qui est exécuté une fois le timer terminé
                     collectStatus = true;
                     Main.refresh("The animal " + getPosition() + " has finished producing! Its resources are ready to be harvested.");
                     timer.cancel();
                 }
             };
-            timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (seconde convertion en milisecondes)
+            timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (secondes converties en millisecondes)
         }
     }
 
@@ -135,11 +135,11 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
      */
     @Override
     public void printMenu() { // Théo
-        System.out.println("--- Cattle: " + this.type + " ---"); // this.type = milk / wool
+        System.out.println("--- Cattle: " + this.type + " ---"); // this.type = milk / eggs / wool
         System.out.println("Status: " + this.getStatus());
         System.out.println();
         System.out.println("1. Feed the animal");
-        System.out.println("2. Harvest");//re2colter
+        System.out.println("2. Harvest");//Récolter
         System.out.println("0. Exit");
         System.out.print("Your choice: ");
     }
@@ -161,7 +161,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
             Main.clearScreen();
             this.printMenu();
 
-            //enlève espaces autour (trim)
+            //lit le choix du joueur, sans les espaces autour
             choix = Main.readChoice(this, scanner);
             Main.skipLines();
 
@@ -198,6 +198,6 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
                 Main.pause(scanner);
             }
         }
-    }//prints modifiés par Malak
+    }//traduction des prints par Malak
 
 }

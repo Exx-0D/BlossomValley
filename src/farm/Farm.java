@@ -138,7 +138,7 @@ public class Farm {
 
     // ------------------------------------------------------------
 
-    // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre) //modif prints par Malak
+    // Réalisé par Séréna Affiche les informations du fermier (modif : Ambre) //traduction des prints par Malak
     /**
      * Affiche le nom, le solde et la position du fermier.
      *

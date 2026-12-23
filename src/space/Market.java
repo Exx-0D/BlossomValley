@@ -40,7 +40,7 @@ public class Market extends Structure {
      * @param p_position la position du marché sur la ferme
      */
     public Market(Location p_position) { //constructeur (Ambre)
-        super(p_position); //appel position de location
+        super(p_position); //appelle le constructeur de Structure avec la position
     }
 
     // ==================== Méthodes ====================
@@ -75,7 +75,7 @@ public class Market extends Structure {
         System.out.println("7. Cattle : Sheep farming (300 coins)");
         System.out.println("0. Cancel");
         System.out.println("=================================================================");
-    } //modifié par Malak
+    } //traduction des prints par Malak
 
     // ------------------------------------------------------------
 
@@ -89,23 +89,23 @@ public class Market extends Structure {
      * @param scanner permet de récupérer les choix et les coordonnées saisis par le joueur
      */
     public void buyFreeProdSite(Farm farm, Scanner scanner) { //Fait par Malak
-        //À revoir pr Farm en paramètre/ on peut la mettre en attribut de la classe comme on a qu'une seule ferme non ?
+        //La ferme est passée en paramètre pour accéder à la grille et au solde du fermier
 
         catalogueProdSite(); //Affichage du catalogue
 
         int choice; //variable qui contiendra le numéro choisi par le joueur
 
-        do { // do parce qu'qu'on veut obligatoirement demander un choix au joueur au moins une fois
+        do { // do parce qu'on veut obligatoirement demander un choix au joueur au moins une fois
             System.out.print("Choose a production site (0-7): ");
 
             //boucle permettant de vérifier que la saisie du joueur est bien un entier
             while (!scanner.hasNextInt()) {
                 System.out.println("Please enter a number.");
-                scanner.next(); //récupère et élimine la saisie incoreccte pr permettre une nouvelle tentaive
+                scanner.next(); //récupère et élimine la saisie incorrecte pour permettre une nouvelle tentative
                 System.out.print("Your choice: ");
             }
 
-            choice = scanner.nextInt(); //récupère le nombre choisi et le stocker dans la variable choice
+            choice = scanner.nextInt(); //récupère le nombre choisi et le stocke dans la variable choice
             if (choice < 0 || choice > 7) {
                 System.out.println("Invalid choice please try again !!");
             }
@@ -122,7 +122,7 @@ public class Market extends Structure {
         farm.printGrid();
         System.out.println();
 
-        //Demande des coordonnées du batîment choisi
+        //Demande des coordonnées du bâtiment choisi
         System.out.print("Enter the X position (column, -1 to cancel) : ");
         while (!scanner.hasNextInt()) {
             System.out.println("Please enter a number.");
@@ -149,10 +149,10 @@ public class Market extends Structure {
 
         if (x < 0 || x >= farm.getSize() || y < 0 || y >= farm.getSize()) {
             System.out.println("Invalid position!");
-            return; //on quitte la méthode si les coorodnnées de2passe la grille
+            return; //on quitte la méthode si les coordonnées dépassent la grille
         }
 
-        //si la pos est déjà occupe2e par un autre batiment
+        //si la pos est déjà occupée par un autre bâtiment
         if (!farm.isFree(x, y)) {
             System.out.println("This location is already occupied!");
             return;
@@ -191,9 +191,9 @@ public class Market extends Structure {
                 break;
         }
 
-        int price = building.getPrice(); //on récupère le prix de production et on le stocke dans la var price
+        int price = building.getPrice(); //on récupère le prix du site choisi et on le stocke dans la var price
 
-        //je vérifie s'il a suffisament d'argent
+        //je vérifie s'il a suffisamment d'argent
         if (!farm.getFarmer().verifBalance(price)) {
             System.out.println("You don't have enough money!");
             return;
@@ -201,10 +201,10 @@ public class Market extends Structure {
 
         //L'achat est fait
         farm.getFarmer().subBalance(price);
-        farm.addSpace(building); //on ajoute le batiment à la ferme
+        farm.addSpace(building); //on ajoute le bâtiment à la ferme
 
         System.out.println("Purchase successful!");
-        System.out.println("Your new balance: " + farm.getFarmer().getBalance()); //on affiche son solde dispo apre1s l'achat
+        System.out.println("Your new balance: " + farm.getFarmer().getBalance()); //on affiche son solde dispo après l'achat
     }
 
     // ------------------------------------------------------------
@@ -235,7 +235,7 @@ public class Market extends Structure {
 
         System.out.println("Sale completed: " + quantity + " " + type);
         System.out.println("Your new balance: " + p_farm.getFarmer().getBalance());
-    }//prints modifiés par Malak
+    }//traduction des prints par Malak
 
     // ------------------------------------------------------------
 
@@ -318,7 +318,7 @@ public class Market extends Structure {
             if (!choix.equals("0") && !this.cancelled) {
                 Main.pause(scanner);
             }
-        }//prints modifiés par Malak
+        }//traduction des prints par Malak
     }
 
 }
