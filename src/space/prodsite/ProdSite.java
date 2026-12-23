@@ -80,6 +80,10 @@ public abstract class ProdSite extends Structure {
 
     // ------------------------------------------------------------
 
+    public abstract void printMenu(); // Théo
+
+    // ------------------------------------------------------------
+
     public abstract void menuProdsite(Farm farm, Scanner scanner); //Serena et emilie
 
 }

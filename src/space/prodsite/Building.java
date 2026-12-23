@@ -89,12 +89,25 @@ public class Building extends ProdSite { // Emilie
         TimerTask task = new TimerTask() { // task a faire a la fin du timer
             @Override
             public void run() { // quoi exécuté une fois timer terminé
-                System.out.println("The building has finished production! The products are ready.");
                 collectStatus = true;
+                Main.refresh("The building " + getPosition() + " has finished production! The products are ready.");
                 timer.cancel();
             }
         };
         timer.schedule(task, getTproduction() * 1000); // donne un temps au timer (seconde convertion en milisecondes)
+    }
+
+    // ------------------------------------------------------------
+
+    @Override
+    public void printMenu() { // Théo
+        // Affiche le menu Building
+        System.out.println(" --- Building --- ");
+        System.out.println("Status : " + this.getStatus());
+        System.out.println("1. Start the production");
+        System.out.println("2. Harvest");//Récolter
+        System.out.println("0. Exit");
+        System.out.print("Your choice : ");
     }
 
     // ------------------------------------------------------------
@@ -106,14 +119,8 @@ public class Building extends ProdSite { // Emilie
 
         while (!choice.equals("0")) {
             Main.clearScreen();
-            // Affiche le menu Building
-            System.out.println(" --- Building --- ");
-            System.out.println("Status : " + this.getStatus());
-            System.out.println("1. Start the production");
-            System.out.println("2. Harvest");//Récolter
-            System.out.println("0. Exit");
-            System.out.print("Your choice : ");
-            choice = scanner.nextLine().trim();
+            this.printMenu();
+            choice = Main.readChoice(this, scanner);
             Main.skipLines();
 
             switch (choice) {

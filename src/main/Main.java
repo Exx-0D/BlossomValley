@@ -9,6 +9,7 @@ import src.farm.Farmer;
 import src.farm.Location;
 import src.product.Stock;
 import src.space.Market;
+import src.space.prodsite.ProdSite;
 import src.product.type.PType;
 
 public class Main {
@@ -20,42 +21,31 @@ public class Main {
     private static int day = 1;
     private static int ticketPrice = 10000;
     private static Timer timer = new Timer();
+    private static Farm openFarm = null;
+    private static ProdSite openSite = null;
+    private static boolean endStarted = false;
 
     // ==================== Menu principal ====================
 
     public static boolean mainMenu(Farm farm, Scanner scanner) { //menu générale - Théo et Ambre //modif Malak
-        // Affichage du menu principal
-        farm.printGrid();
-        System.out.println();
-        System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
-        System.out.println("2. Display available products in stock"); // affiche stock
-        System.out.println("3. Listen to the radio");
-        System.out.println("4. Buy your ticket");
-        System.out.println();
-        System.out.println("Go to:");
-        for (int i = 0; i < farm.getStructureList().size(); i++) {
-            String line = (i + 6) + ". " + farm.getStructureList().get(i);
-            if (farm.getStructureList().get(i).isReady()) {
-                line = ">>> " + line + " READY! <<<";
-            } else {
-                line = "    " + line;
-            }
-            System.out.println(line);
-        }
-        System.out.println();
-        System.out.println("5. Help");
-        System.out.println("0. Quit the game ");
-
-        System.out.print("Your choice: ");
+        printMainMenu(farm);
+        openFarm = farm;
 
         // Gestion de l'entrée utilisateur
-        while (!scanner.hasNextInt()) {
-            System.out.println("Please enter a valid number !!");
-            scanner.next(); // Consomme l'entrée invalide
-        }
-        int choice = scanner.nextInt();
-        scanner.nextLine();
+        String line = scanner.nextLine().trim();
+        openFarm = null;
         skipLines();
+
+        if (day > 30) {
+            return true;
+        }
+
+        int choice = -1;
+        for (int i = 0; i < farm.getStructureList().size() + 6; i++) {
+            if (line.equals("" + i)) {
+                choice = i;
+            }
+        }
 
         if (choice == 0) {
             System.out.print("Goodbye!");
@@ -99,6 +89,72 @@ public class Main {
     }
 
     // ==================== Affichage ====================
+
+    public static void printMainMenu(Farm farm) { // Théo
+        System.out.println("Day " + day + "/30 - Balance: " + farm.getFarmer().getBalance() + " coins");
+        System.out.println();
+        tutorial(farm);
+        // Affichage du menu principal
+        farm.printGrid();
+        System.out.println();
+        System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
+        System.out.println("2. Display available products in stock"); // affiche stock
+        System.out.println("3. Listen to the radio");
+        System.out.println("4. Buy your ticket");
+        System.out.println();
+        System.out.println("Go to:");
+        for (int i = 0; i < farm.getStructureList().size(); i++) {
+            String line = (i + 6) + ". " + farm.getStructureList().get(i);
+            if (farm.getStructureList().get(i).isReady()) {
+                line = ">>> " + line + " READY! <<<";
+            } else {
+                line = "    " + line;
+            }
+            System.out.println(line);
+        }
+        System.out.println();
+        System.out.println("5. Help");
+        System.out.println("0. Quit the game ");
+
+        System.out.print("Your choice: ");
+    }
+
+    // ------------------------------------------------------------
+
+    public static void refresh(String message) { // Théo
+        if (openFarm == null && openSite == null) {
+            return;
+        }
+        if (day > 30) {
+            startEnd();
+            return;
+        }
+        clearScreen();
+        System.out.println("*** " + message + " ***");
+        System.out.println();
+        if (openSite != null) {
+            openSite.printMenu();
+        } else {
+            printMainMenu(openFarm);
+        }
+    }
+
+    // ------------------------------------------------------------
+
+    public static String readChoice(ProdSite site, Scanner scanner) { // Théo
+        openSite = site;
+        String choice = "0";
+        if (day <= 30) {
+            choice = scanner.nextLine().trim();
+        }
+        openSite = null;
+        if (day > 30) {
+            return "0";
+        }
+        return choice;
+    }
+
+    // ------------------------------------------------------------
 
     public static void clearScreen() { // Théo
         for (int i = 0; i < 50; i++) {
@@ -297,6 +353,14 @@ public class Main {
         return true;
     }
 
+    // ==================== Fin du jour 30 ====================
+
+    public static void startEnd() { // Théo
+        endStarted = true;
+        clearScreen();
+        System.out.println("Day 30 dawns. The sky is calm, with no asteroid in sight.");
+    }
+
     // ==================== Temps ====================
 
     public static void startTime() { // Théo
@@ -304,6 +368,7 @@ public class Main {
             @Override
             public void run() {
                 day++;
+                refresh("A new day begins");
             }
         };
         timer.schedule(task, 240000, 240000);
@@ -337,9 +402,11 @@ public class Main {
         }
         while (inGame) {
             if (day > 30) {
+                if (!endStarted) {
+                    startEnd();
+                    scanner.nextLine();
+                }
                 clearScreen();
-                System.out.println("Day 30 dawns. The sky is calm, with no asteroid in sight.");
-                scanner.nextLine();
                 System.out.println("Someone knocks at your door. Two men in dark suits are standing outside.");
                 scanner.nextLine();
                 System.out.println("\"You did not buy your ticket. The government has concluded that you did not believe the announcement.\"");
@@ -362,9 +429,6 @@ public class Main {
                 scanner.nextLine();
                 inGame = false;
             } else {
-                System.out.println("Day " + day + "/30 - Balance: " + farm.getFarmer().getBalance() + " coins");
-                System.out.println();
-                tutorial(farm);
                 inGame = mainMenu(farm, scanner);
             }
         }

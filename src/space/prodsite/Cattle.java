@@ -64,8 +64,8 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
             TimerTask task = new TimerTask() { // task a faire a la fin du timer
                 @Override
                 public void run() { // quoi exécuté une fois timer terminé
-                    System.out.println("The animal has finished producing! Its resources are ready to be harvested.");
                     collectStatus = true;
+                    Main.refresh("The animal " + getPosition() + " has finished producing! Its resources are ready to be harvested.");
                     timer.cancel();
                 }
             };
@@ -83,20 +83,27 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
     // ------------------------------------------------------------
 
     @Override
+    public void printMenu() { // Théo
+        System.out.println("Animal farming: " + this.type); // this.type = milk / wool
+        System.out.println("Status : " + this.getStatus());
+        System.out.println("1. Feed the animal");
+        System.out.println("2. Harvest");//re2colter
+        System.out.println("0. Exit");
+        System.out.print("Your choice : ");
+    }
+
+    // ------------------------------------------------------------
+
+    @Override
     public void menuProdsite(Farm farm, Scanner scanner) { // Ambre
         String choix = "";
 
         while (!choix.equals("0")) {
             Main.clearScreen();
-            System.out.println("Animal farming: " + this.type); // this.type = milk / wool
-            System.out.println("Status : " + this.getStatus());
-            System.out.println("1. Feed the animal");
-            System.out.println("2. Harvest");//re2colter
-            System.out.println("0. Exit");
-            System.out.print("Your choice : ");
+            this.printMenu();
 
             //enlève espaces autour (trim)
-            choix = scanner.nextLine().trim();
+            choix = Main.readChoice(this, scanner);
             Main.skipLines();
 
             switch (choix) {

@@ -82,8 +82,8 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
             timer.schedule(new TimerTask() { //instacie la tach a faire a la fin du timer
                 @Override                                               //
                 public void run() {                                     //
-                    System.out.println("Your crops are ready to be harvested !");  //vos récoltes sont prêes
                     collectStatus = true;                               //
+                    Main.refresh("Your crops " + getPosition() + " are ready to be harvested !");  //vos récoltes sont prêes
                     timer.cancel();                                     //
                 }
             }, getTproduction() * 1000L);
@@ -122,20 +122,27 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
     // ------------------------------------------------------------
 
     @Override
+    public void printMenu() { // Théo
+        System.out.println("--- Cultivation ---");
+        System.out.println("Status : " + this.getStatus());
+        System.out.println("1. Plant");
+        System.out.println("2. Start production");
+        System.out.println("3. Harvest");
+        System.out.println("0. Exit");
+        System.out.print("Your choice: ");
+    }
+
+    // ------------------------------------------------------------
+
+    @Override
     public void menuProdsite(Farm farm, Scanner scanner) {
         String choix = "";
 
         while (!choix.equals("0")) {
             Main.clearScreen();
-            System.out.println("--- Cultivation ---");
-            System.out.println("Status : " + this.getStatus());
-            System.out.println("1. Plant");
-            System.out.println("2. Start production");
-            System.out.println("3. Harvest");
-            System.out.println("0. Exit");
-            System.out.print("Your choice: ");
+            this.printMenu();
 
-            choix = scanner.nextLine().trim();
+            choix = Main.readChoice(this, scanner);
             Main.skipLines();
 
             switch (choix) {
