@@ -293,7 +293,7 @@ public class Main {
         switch (tutoStep) {
             case 1:
                 System.out.println("TUTO 1/4 : Go to the market and buy your first production site (100 coins)");
-                System.out.println("Tip: start with a Cultivation site or a Cattle farm. Buildings (Mill, Cheese factory, Weaving factory) need an ingredient (wheat, milk or wool) that you don't have yet.");
+                System.out.println("Tip: start with a Cultivation site. Cattle farms cost more, and Buildings (Mill, Cheese factory, Weaving factory) need an ingredient (wheat, milk or wool) that you don't have yet.");
                 System.out.println();
                 break;
             case 2:

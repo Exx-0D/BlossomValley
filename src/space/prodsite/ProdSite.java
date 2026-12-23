@@ -21,7 +21,7 @@ public abstract class ProdSite extends Structure {
 
     private final int tproduction;
     private final int qproduction;
-    private static int price = 100; // Partager entre toutes les instances de ProdSite
+    protected int price = 100;
     protected boolean collectStatus = false;
 
     // ==================== Constructeur ====================
@@ -43,13 +43,13 @@ public abstract class ProdSite extends Structure {
     // ==================== Getters ====================
 
     /**
-     * Donne le prix d'achat d'un site de production, le même pour tous.
+     * Donne le prix d'achat d'un site de production : 100 par défaut, 300 pour un élevage et 600 pour un bâtiment.
      *
      * @author Théo
      * @return le prix en pièces
      */
-    public static int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
-        return price;
+    public int getPrice() { // Récupère le prix d'achat du bâtiment de production - Réalisé par: Théo
+        return this.price;
     }
 
     // ------------------------------------------------------------

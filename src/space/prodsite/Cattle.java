@@ -41,6 +41,7 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
     public Cattle(Location p_position, int p_tproduction, int p_qproduction, CaType p_animal) { //constructeur (Ambre)
         super(p_position, p_tproduction, p_qproduction); //appel position de location, appel tprod, qprod et collectstatus de prodsite (Ambre)
         this.type = p_animal;
+        this.price = 300;
     }
 
     // ==================== Méthodes ====================

@@ -26,8 +26,8 @@ public class TestBuilding { // Emilie
     @BeforeEach
     void init() {
         mill = new Building(new Location(0, 0), 10, 5, BuType.FLOUR);
-        cheeseFact = new Building(new Location(1, 1), 15, 3, BuType.CHEESE);
-        weavingFact = new Building(new Location(2, 2), 20, 2, BuType.FABRIC);
+        cheeseFact = new Building(new Location(1, 1), 15, 5, BuType.CHEESE);
+        weavingFact = new Building(new Location(2, 2), 20, 5, BuType.FABRIC);
         fastMill = new Building(new Location(3, 3), 1, 5, BuType.FLOUR); // production en 1 seconde pour pas attendre
         stock = new Stock();
     }

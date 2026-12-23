@@ -46,7 +46,7 @@ public class TestProdSite { // Théo
      */
     @Test
     public void getPrice_Test() { // Théo
-        assertEquals(100, ProdSite.getPrice());
+        assertEquals(300, cattle.getPrice());
     }
 
     // ------------------------------------------------------------

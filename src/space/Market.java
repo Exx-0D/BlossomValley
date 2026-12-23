@@ -60,14 +60,14 @@ public class Market extends Structure {
 
     public void catalogueProdSite() {
         System.out.println("=================================================================");
-        System.out.println("The available production sites for sale (" + ProdSite.getPrice() + " coins each) are :");
-        System.out.println("1. Building : Mill");
-        System.out.println("2. Building : Cheese factory");
-        System.out.println("3. Building : Weaving factory");
-        System.out.println("4. Cultivation site");
-        System.out.println("5. Cattle : Cow farming");
-        System.out.println("6. Cattle : Chicken farming");
-        System.out.println("7. Cattle : Sheep farming ");
+        System.out.println("The available production sites for sale are :");
+        System.out.println("1. Building : Mill (600 coins)");
+        System.out.println("2. Building : Cheese factory (600 coins)");
+        System.out.println("3. Building : Weaving factory (600 coins)");
+        System.out.println("4. Cultivation site (100 coins)");
+        System.out.println("5. Cattle : Cow farming (300 coins)");
+        System.out.println("6. Cattle : Chicken farming (300 coins)");
+        System.out.println("7. Cattle : Sheep farming (300 coins)");
         System.out.println("0. Cancel");
         System.out.println("=================================================================");
     } //modifié par Malak
@@ -162,11 +162,11 @@ public class Market extends Structure {
                 break;
 
             case 2:
-                building = new Building(new Location(x, y), 15, 3, BuType.CHEESE);
+                building = new Building(new Location(x, y), 15, 5, BuType.CHEESE);
                 break;
 
             case 3:
-                building = new Building(new Location(x, y), 20, 2, BuType.FABRIC);
+                building = new Building(new Location(x, y), 20, 5, BuType.FABRIC);
                 break;
 
             case 4:
@@ -186,7 +186,7 @@ public class Market extends Structure {
                 break;
         }
 
-        int price = ProdSite.getPrice(); //on récupère le prix de production et on le stocke dans la var price
+        int price = building.getPrice(); //on récupère le prix de production et on le stocke dans la var price
 
         //je vérifie s'il a suffisament d'argent
         if (!farm.getFarmer().verifBalance(price)) {

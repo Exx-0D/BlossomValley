@@ -27,6 +27,7 @@ public class Building extends ProdSite { // Emilie
     public Building(Location p_position, int p_tproduction, int p_qproduction, BuType p_function) { // Constructeur de la classe Building - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
         this.type = p_function;
+        this.price = 600;
     }
 
     // ==================== Méthodes ====================
