@@ -17,7 +17,7 @@ import java.util.Set;
  * @author Séréna
  * @author Malak
  * @author Théo
- * @author Ite
+ * @author Iterai
  * @author Ambre
  */
 public class Farm {
@@ -172,6 +172,11 @@ public class Farm {
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet d'afficher un visuel de la grille.
+     *
+     * @author Iterai
+     */
     public void printGrid() { //fait par Iterai
         System.out.print("   ");
         for (int colonne = 0; colonne < this.size; colonne++) {

@@ -6,7 +6,7 @@ package src.farm;
  *
  * @author Malak
  * @author Théo
- * @author Ite
+ * @author Iterai
  * @author Ambre
  */
 public class Farmer {
@@ -98,6 +98,13 @@ public class Farmer {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le joueur a le solde suffisant pour acheter.
+     *
+     * @author Iterai
+     * @param p_balance le prix à payer
+     * @return true si le solde est suffisant, false sinon
+     */
     public boolean verifBalance(int p_balance) { // Si le solde n'est pas suffisant
         if (this.balance < p_balance) { // retourne false, n'a plus de sous t'es pauvres - ITERAI
             return false;

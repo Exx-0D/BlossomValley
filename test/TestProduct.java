@@ -7,6 +7,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Teste la classe Product.
+ *
+ * @author Iterai
+ */
 public class TestProduct { // Iterai
 
     // ==================== Attributs ====================
@@ -15,6 +20,11 @@ public class TestProduct { // Iterai
 
     // ==================== Initialisation ====================
 
+    /**
+     * Crée un produit avant chaque test : du blé au prix de 10, en quantité 5.
+     *
+     * @author Iterai
+     */
     @BeforeEach
     void init() {
         product = new Product(10, 5, CrType.WHEAT);
@@ -22,6 +32,11 @@ public class TestProduct { // Iterai
 
     // ==================== Tests ====================
 
+    /**
+     * Ajoute une quantité et vérifie que le résultat est égal à la valeur attendue.
+     *
+     * @author Iterai
+     */
     @Test
     public void addQuantity_Test() { // Iterai
         product.addQuantity(3);
@@ -30,6 +45,11 @@ public class TestProduct { // Iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le prix retourné est égal à la valeur attendue.
+     *
+     * @author Iterai
+     */
     @Test
     public void getPrice_Test() { // Iterai
         assertEquals(10, product.getPrice());
@@ -37,6 +57,11 @@ public class TestProduct { // Iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la quantité retournée est égale à la valeur attendue.
+     *
+     * @author Iterai
+     */
     @Test
     public void getQuantity_Test() { // Iterai
         assertEquals(5, product.getQuantity());
@@ -44,6 +69,11 @@ public class TestProduct { // Iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le type retourné est égal à la valeur attendue.
+     *
+     * @author Iterai
+     */
     @Test
     public void getType_Test() { // Iterai
         assertEquals(CrType.WHEAT, product.getType());
@@ -51,6 +81,11 @@ public class TestProduct { // Iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Supprime une quantité et vérifie que le résultat est égal à la valeur attendue.
+     *
+     * @author Iterai
+     */
     @Test
     public void subQuantity_Test() { // Iterai
         product.subQuantity(2);

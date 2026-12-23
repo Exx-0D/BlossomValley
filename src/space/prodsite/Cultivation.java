@@ -11,6 +11,15 @@ import java.util.Scanner;
 import java.util.Timer;
 import java.util.TimerTask;
 
+/**
+ * Représente un site de culture où l'on plante, lance la production puis récolte.
+ *
+ * @author Emilie
+ * @author Théo
+ * @author Malak
+ * @author Iterai
+ * @author Séréna
+ */
 public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ==================== Attributs ====================
@@ -22,12 +31,26 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ==================== Constructeur ====================
 
+    /**
+     * Initialise le site de culture. Au départ, rien n'est planté ni arrosé et le type vaut null.
+     *
+     * @author Emilie
+     * @param p_position la position
+     * @param p_tproduction le temps de production en secondes
+     * @param p_qproduction la quantité produite
+     */
     public Cultivation(Location p_position, int p_tproduction, int p_qproduction) { // Constructeur de la classe Cultivation - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
     }
 
     // ==================== Méthodes ====================
 
+    /**
+     * Renvoie la culture plantée.
+     *
+     * @author Emilie
+     * @return CORN, CARROTS ou WHEAT, ou null si rien n'a encore été planté
+     */
     @Override
     public CrType getType() { // retourne le produit cultivé - Emilie
         return this.type;
@@ -98,6 +121,12 @@ public class Cultivation extends ProdSite { // fonction du Cultivation - Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Lance un timer si une culture est plantée. À la fin du timer, le joueur est prévenu et peut récolter son champ.
+     *
+     * @author Iterai
+     * @param p_type le type de produit
+     */
     @Override
     public void startProduction(PType p_type) { // fait par Iterai
         if (this.plantStatus && !this.waterStatus) { // vérifie que les plantes sois planté et arosé

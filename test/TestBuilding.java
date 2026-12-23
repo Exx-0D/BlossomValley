@@ -11,6 +11,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Test JUnit de Building : type de production, ingrédient nécessaire et production.
+ *
+ * @author Emilie
+ * @author Séréna
+ * @author Ambre
+ * @author Théo
+ */
 public class TestBuilding { // Emilie
 
     // ==================== Attributs ====================
@@ -23,6 +31,11 @@ public class TestBuilding { // Emilie
 
     // ==================== Initialisation ====================
 
+    /**
+     * Initialise avant chaque test : deux moulins, dont un qui produit plus vite pour les tests, une fromagerie, un atelier de tissage et un stock vide.
+     *
+     * @author Emilie
+     */
     @BeforeEach
     void init() {
         mill = new Building(new Location(0, 0), 10, 5, BuType.FLOUR);
@@ -34,6 +47,11 @@ public class TestBuilding { // Emilie
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie que getType renvoie FLOUR pour le moulin.
+     *
+     * @author Emilie
+     */
     @Test
     public void getTypeFlour_Test() { // Emilie
         assertEquals(BuType.FLOUR, mill.getType());
@@ -41,6 +59,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que getType renvoie CHEESE pour la fromagerie.
+     *
+     * @author Emilie
+     */
     @Test
     public void getTypeCheese_Test() { // Emilie
         assertEquals(BuType.CHEESE, cheeseFact.getType());
@@ -48,6 +71,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que getType renvoie FABRIC pour le métier à tisser.
+     *
+     * @author Emilie
+     */
     @Test
     public void getTypeFabric_Test() { // Emilie
         assertEquals(BuType.FABRIC, weavingFact.getType());
@@ -55,6 +83,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le moulin a besoin de blé (WHEAT).
+     *
+     * @author Emilie
+     */
     @Test
     public void getIngredientFlour_Test() { // Emilie - le moulin a besoin de blé
         assertEquals(CrType.WHEAT, mill.getIngredient());
@@ -62,6 +95,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la fromagerie a besoin de lait (MILK).
+     *
+     * @author Emilie
+     */
     @Test
     public void getIngredientCheese_Test() { // Emilie - la fromagerie a besoin de lait
         assertEquals(CaType.MILK, cheeseFact.getIngredient());
@@ -69,6 +107,11 @@ public class TestBuilding { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que le métier à tisser a besoin de laine (WOOL).
+     *
+     * @author Emilie
+     */
     @Test
     public void getIngredientFabric_Test() { // Emilie - le métier à tisser a besoin de laine
         assertEquals(CaType.WOOL, weavingFact.getIngredient());

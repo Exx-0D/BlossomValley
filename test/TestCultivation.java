@@ -14,6 +14,15 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+/**
+ * Test JUnit de Cultivation : plantation, type de culture et production.
+ *
+ * @author Emilie
+ * @author Malak
+ * @author Iterai
+ * @author Séréna
+ * @author Théo
+ */
 public class TestCultivation { // Emilie
 
     // ==================== Attributs ====================
@@ -23,6 +32,11 @@ public class TestCultivation { // Emilie
 
     // ==================== Initialisation ====================
 
+    /**
+     * Initialise avant chaque test : une parcelle sans culture et un stock vide.
+     *
+     * @author Emilie
+     */
     @BeforeEach
     void init() {
         cultivation = new Cultivation(new Location(2, 3), 1, 5);
@@ -31,6 +45,11 @@ public class TestCultivation { // Emilie
 
     // ==================== Tests ====================
 
+    /**
+     * Vérifie que getType vaut null tant que rien n'est planté.
+     *
+     * @author Emilie
+     */
     @Test
     public void getTypeBeforePlant_Test() { // Emilie - rien n'est planté : le type vaut null
         assertNull(cultivation.getType());
@@ -38,6 +57,11 @@ public class TestCultivation { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que getType renvoie WHEAT après avoir planté du blé (choix 3).
+     *
+     * @author Emilie
+     */
     @Test
     public void getTypeAfterPlant_Test() { // Emilie - le joueur tape "3" => blé
         cultivation.plant(new Scanner("3\n"));
@@ -71,6 +95,12 @@ public class TestCultivation { // Emilie
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que la production ne se lance pas si rien n'est planté.
+     *
+     * @author Iterai
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void startProductionSansPlantation_Test() throws InterruptedException { // Iterai
         cultivation.startProduction(CrType.WHEAT);

@@ -116,6 +116,11 @@ public class Cattle extends ProdSite { // création classe avec attributs - Emil
 
     // ------------------------------------------------------------
 
+    /**
+     * Remet le statut de nourrissage à false pour pouvoir relancer un cycle de production. Appelée par la récolte.
+     *
+     * @author Emilie
+     */
     @Override
     public void resetStatus() { // (Emilie)
         this.feedStatus = false;

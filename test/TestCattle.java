@@ -133,6 +133,12 @@ public class TestCattle { // Ambre
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie que resetStatus permet de relancer une production : deux cycles donnent 5 puis 10 unités de lait.
+     *
+     * @author Emilie
+     * @throws InterruptedException si l'attente est interrompue
+     */
     @Test
     public void resetStatus_Test() throws InterruptedException { // Emilie - resetStatus seul permet de relancer une production
         fastCow.startProduction(CaType.MILK); // feedStatus = true

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
  *
  * @author Malak
  * @author Théo
- * @author Ite
+ * @author Iterai
  */
 public class TestFarmer { //Malak
 
@@ -116,8 +116,13 @@ public class TestFarmer { //Malak
 
     // ------------------------------------------------------------
 
+    /**
+     * Vérifie qu'en fonction du prix, on peut ou on ne peut pas acheter.
+     *
+     * @author Iterai
+     */
     @Test
-    public void verifBalance_Test() { // Ite
+    public void verifBalance_Test() { // Iterai
         assertTrue(farmer.verifBalance(500));
         assertFalse(farmer.verifBalance(5000));
     }

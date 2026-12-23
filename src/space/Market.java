@@ -20,7 +20,7 @@ import src.main.Main;
  *
  * @author Ambre
  * @author Théo
- * @author Ite
+ * @author Iterai
  * @author Malak
  * @author Emilie
  */
@@ -58,6 +58,11 @@ public class Market extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Permet l'affichage des choix possibles dans le marché.
+     *
+     * @author Iterai
+     */
     public void catalogueProdSite() {
         System.out.println("=================================================================");
         System.out.println("The available production sites for sale are :");
@@ -204,6 +209,15 @@ public class Market extends Structure {
 
     // ------------------------------------------------------------
 
+    /**
+     * Vend une quantité d'un produit. Vérifie que la quantité est positive et que le stock est suffisant, retire la quantité du stock,
+     * puis ajoute prix unitaire × quantité au solde du fermier. Si la vente est impossible, rien n'est modifié.
+     *
+     * @author Emilie
+     * @param p_farm la ferme (stock et fermier)
+     * @param p_product le produit vendu (type et prix unitaire)
+     * @param quantity la quantité à vendre
+     */
     public void sellProduct(Farm p_farm, Product p_product, int quantity) { // Fait par Emilie
         PType type = p_product.getType();
 

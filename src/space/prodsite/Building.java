@@ -15,6 +15,14 @@ import src.farm.Location;
 import src.farm.Farm;
 import src.main.Main;
 
+/**
+ * Représente un bâtiment de production (moulin, fromagerie, métier à tisser) qui transforme un ingrédient en produit.
+ *
+ * @author Emilie
+ * @author Théo
+ * @author Ambre
+ * @author Séréna
+ */
 public class Building extends ProdSite { // Emilie
 
     // ==================== Attributs ====================
@@ -24,6 +32,15 @@ public class Building extends ProdSite { // Emilie
 
     // ==================== Constructeur ====================
 
+    /**
+     * Initialise le bâtiment avec sa position, son temps de production, sa quantité produite et sa fonction.
+     *
+     * @author Emilie
+     * @param p_position la position
+     * @param p_tproduction le temps de production en secondes
+     * @param p_qproduction la quantité produite
+     * @param p_function la fonction
+     */
     public Building(Location p_position, int p_tproduction, int p_qproduction, BuType p_function) { // Constructeur de la classe Building - Emilie
         super(p_position, p_tproduction, p_qproduction); // Appelle le constructeur de la classe mère ProdSite
         this.type = p_function;
@@ -32,6 +49,12 @@ public class Building extends ProdSite { // Emilie
 
     // ==================== Méthodes ====================
 
+    /**
+     * Renvoie la fonction du bâtiment.
+     *
+     * @author Emilie
+     * @return FLOUR, CHEESE ou FABRIC
+     */
     @Override
     public BuType getType() { // retourne la fonction du bâtiment - Emilie
         return this.type;

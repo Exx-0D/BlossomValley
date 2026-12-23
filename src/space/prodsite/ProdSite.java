@@ -11,7 +11,7 @@ import java.util.Scanner;
  * Représente un site de production. Classe mère de Building, Cattle et Cultivation.
  *
  * @author Théo
- * @author Ite
+ * @author Iterai
  * @author Séréna
  * @author Emilie
  */
@@ -78,10 +78,21 @@ public abstract class ProdSite extends Structure {
 
     // ==================== Méthodes ====================
 
+    /**
+     * Méthode abstraite pour être réécrite dans les classes filles.
+     *
+     * @author Iterai
+     */
     public abstract void resetStatus(); //Iterai
 
     // ------------------------------------------------------------
 
+    /**
+     * Méthode abstraite pour être réécrite dans les classes filles.
+     *
+     * @author Iterai
+     * @param type le type de produit
+     */
     public abstract void startProduction(PType type); // Iterai
 
     // ------------------------------------------------------------
