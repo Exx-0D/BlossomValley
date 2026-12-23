@@ -1,6 +1,7 @@
 package test;
 
 import src.farm.Location;
+import src.product.Stock;
 import src.product.type.CrType;
 import src.space.prodsite.Cultivation;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class TestCultivation { // Emilie
@@ -16,12 +18,14 @@ public class TestCultivation { // Emilie
     // ==================== Attributs ====================
 
     private Cultivation cultivation;
+    private Stock stock;
 
     // ==================== Initialisation ====================
 
     @BeforeEach
     void init() {
-        cultivation = new Cultivation(new Location(0, 0), 10, 5);
+        cultivation = new Cultivation(new Location(2, 3), 1, 5);
+        stock = new Stock();
     }
 
     // ==================== Tests ====================
@@ -37,6 +41,25 @@ public class TestCultivation { // Emilie
     public void getTypeAfterPlant_Test() { // Emilie - le joueur tape "3" => blé
         cultivation.plant(new Scanner("3\n"));
         assertEquals(CrType.WHEAT, cultivation.getType());
+    }
+
+    // ------------------------------------------------------------
+
+    @Test
+    public void resetStatus_Test() throws InterruptedException { // Malak
+        assertNotNull(cultivation);
+        assertNotNull(stock);
+        cultivation.plant(new Scanner("1\n")); //on plante du mais
+        cultivation.startProduction(CrType.CORN); //on lance la production
+        Thread.sleep(cultivation.getTproduction() * 1000 + 500);
+        cultivation.collect(stock);//appelle resetStatus
+        assertEquals("Cultivation : not planted (2, 3)", cultivation.toString());
+        cultivation.plant(new Scanner("2\n")); //on plante des carrote pour voir si plantStatus a été reset
+        assertEquals(CrType.CARROTS, cultivation.getType()); //on vérifie qu'on a bien des carrotes
+        cultivation.startProduction(CrType.CARROTS);
+        Thread.sleep(cultivation.getTproduction() * 1000 + 500);
+        cultivation.collect(stock);
+        assertEquals(5, stock.getQuantity(CrType.CARROTS));
     }
 
 }
