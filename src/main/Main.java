@@ -24,6 +24,8 @@ public class Main {
     private static Farm openFarm = null;
     private static ProdSite openSite = null;
     private static boolean endStarted = false;
+    private static boolean openRadio = false;
+    private static String radioMessage = "";
 
     // ==================== Menu principal ====================
 
@@ -98,7 +100,11 @@ public class Main {
         System.out.println();
         System.out.println("1. Display the farm's overview"); //stat farm, argent, fermier, ferme
         System.out.println("2. Display available products in stock"); // affiche stock
-        System.out.println("3. Listen to the radio");
+        if (!radioMessage.equals("")) {
+            System.out.println("3. Listen to the radio - Bip bip bip!");
+        } else {
+            System.out.println("3. Listen to the radio");
+        }
         System.out.println("4. Buy your ticket");
         System.out.println();
         System.out.println("Go to:");
@@ -121,7 +127,7 @@ public class Main {
     // ------------------------------------------------------------
 
     public static void refresh(String message) { // Théo
-        if (openFarm == null && openSite == null) {
+        if (openFarm == null && openSite == null && !openRadio) {
             return;
         }
         if (day > 30) {
@@ -131,7 +137,9 @@ public class Main {
         clearScreen();
         System.out.println("*** " + message + " ***");
         System.out.println();
-        if (openSite != null) {
+        if (openRadio) {
+            printRadio();
+        } else if (openSite != null) {
             openSite.printMenu();
         } else {
             printMainMenu(openFarm);
@@ -262,9 +270,14 @@ public class Main {
     //prints modifiés par Malak
 
     public static boolean radio(Scanner scanner) { // Théo
-        System.out.println("You turn on the radio... No unusual signal.");
-        System.out.print("Send a message? (leave blank to turn it off): ");
+        openRadio = true;
+        printRadio();
         String message = scanner.nextLine().trim();
+        openRadio = false;
+        radioMessage = "";
+        if (day > 30) {
+            return false;
+        }
         if (message.equals("SOS")) {
             clearScreen();
             System.out.println("... A signal responds. A light appears in the sky.");
@@ -303,6 +316,49 @@ public class Main {
             pause(scanner);
         }
         return false;
+    }
+
+    // ------------------------------------------------------------
+
+    public static void printRadio() { // Théo
+        if (radioMessage.equals("")) {
+            System.out.println("You turn on the radio... No unusual signal.");
+        } else {
+            System.out.println("You turn on the radio... Bip bip bip!");
+            System.out.println();
+            System.out.println(radioMessage);
+            System.out.println();
+        }
+        System.out.print("Send a message? (leave blank to turn it off): ");
+    }
+
+    // ------------------------------------------------------------
+
+    public static String getRadioMessage() { // Théo
+        switch (day) {
+            case 2:
+                return "NASA: \"The asteroid is still on its way. HYPERION-03 is your only chance. Buy your ticket now!\"";
+            case 4:
+            case 24:
+                return "A strange voice: \"8-5-12-12-15  8-21-13-1-14\"";
+            case 7:
+                return "A neighbour: \"I watched the sky all night... I did not see any asteroid. Is anyone listening?\"";
+            case 9:
+            case 29:
+                return "A strange voice: \"?su raeh uoy naC\"";
+            case 12:
+                return "The government: \"Your neighbour has moved away. Do not listen to rumours. Keep working.\"";
+            case 14:
+            case 22:
+                return "A strange voice: \". .- .-. - ....  .. ...  ... .- ..-. . .-.-.- .-.-.- .-.-.-  - .... .  ... - .- - .. --- -.  .. ...  -. --- - .-.-.- .-.-.- .-.-.-  -.. ---  -. --- -  --. --- .-.-.- .-.-.- .-.-.- \"";
+            case 17:
+                return "HYPERION-03: \"The alarms ring every night up here... They told us not to talk about it.\"";
+            case 19:
+            case 27:
+                return "A strange voice: \"Sfxly... Hp lcp nwzdp. Tq jzf yppo spwa, nlww fd. Escpp wpeepcd lcp pyzfrs.\"";
+            default:
+                return "";
+        }
     }
 
     // ==================== Billet ====================
@@ -368,7 +424,13 @@ public class Main {
             @Override
             public void run() {
                 day++;
-                refresh("A new day begins");
+                String message = getRadioMessage();
+                if (message.equals("")) {
+                    refresh("A new day begins");
+                } else {
+                    radioMessage = message;
+                    refresh("A new day begins. Bip bip bip! New message on the radio");
+                }
             }
         };
         timer.schedule(task, 240000, 240000);
